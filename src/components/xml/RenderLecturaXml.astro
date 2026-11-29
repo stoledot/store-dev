@@ -215,8 +215,8 @@ etiqueta === "p" ? (
 
   <li id={nodo.atributos.id} class="scroll-mt-32 rounded-lg border border-orange-300/15 p-2.5 math-exercise">
     <div class="mb-2 flex flex-wrap items-center gap-2">
-      <span class="text-[0.65rem] font-bold uppercase tracking-wider text-orange-200">Ejercicio{numeroEjercicio ? ` ${numeroEjercicio}` : ""}</span>
-      {nivel && <span class="rounded-full bg-orange-200/10 px-2 py-0.5 text-[0.65rem] font-semibold text-orange-100 ring-1 ring-orange-200/15">{nivel === "basic" ? "Básico" : nivel === "intermediate" ? "Intermedio" : nivel === "advanced" ? "Avanzado" : nivel}</span>}
+      <span class="text-[0.65rem] font-bold uppercase tracking-wider text-black">Ejercicio{numeroEjercicio ? ` ${numeroEjercicio}` : ""}</span>
+      {nivel && <span class="rounded-full bg-orange-200/10 px-2 py-0.5 text-[0.65rem] font-semibold text-black ring-1 ring-orange-200/15">{nivel === "basic" ? "Básico" : nivel === "intermediate" ? "Intermedio" : nivel === "advanced" ? "Avanzado" : nivel}</span>}
     </div>
     <div class="space-y-2 leading-7 text-black">{nodo.hijos.map((hijo) => <Astro.self nodo={hijo} planId={planId} completedTopicIds={completedTopicIds} />)}</div>
   </li>
@@ -230,8 +230,8 @@ etiqueta === "p" ? (
 
 ) : etiqueta === "math-solution" ? (
 
-  <details class="scroll-mt-32 math-solution group rounded-lg border border-white/10 open:border-cyan-300/20 ">
-    <summary class="flex min-h-10 cursor-pointer list-none items-center justify-between gap-3 rounded-lg px-3 py-2 text-sm font-semibold text-cyan-100 marker:hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400">
+  <details class="scroll-mt-32 math-solution group rounded-lg border border-white/10 open:border-cyan-300/20 text-black">
+    <summary class="flex min-h-10 cursor-pointer list-none items-center justify-between gap-3 rounded-lg px-3 py-2 text-sm font-semibold text-black marker:hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400">
       <span>Ver solución</span><span class="text-sm text-cyan-300 transition-transform group-open:rotate-180" aria-hidden="true">⌄</span>
     </summary>
     <div class="space-y-2 border-t border-white/10 px-3 py-2.5 leading-7 text-black">{nodo.hijos.map((hijo) => <Astro.self nodo={hijo} planId={planId} completedTopicIds={completedTopicIds} />)}</div>
@@ -282,7 +282,19 @@ etiqueta === "p" ? (
       {nodo.hijos.map((hijo) => <Astro.self nodo={hijo} planId={planId} completedTopicIds={completedTopicIds} />)}
     </div>
   </figure>
-): ["svg", "g", "path", "polygon", "polyline", "rect", "circle", "ellipse", "line", "text", "tspan", "defs", "marker", "use"].includes(etiqueta) ? (
+): etiqueta === "ol" ? (
+  <ol class="my-4 space-y-2.5 pl-6 list-decimal marker:text-black marker:font-semibold text-slate-700 leading-relaxed">
+  {nodo.hijos.map((hijo) => (
+    <Astro.self nodo={hijo} planId={planId} completedTopicIds={completedTopicIds} />
+  ))}
+</ol>
+) : etiqueta === "ul" ? (
+  <ul class="my-4 space-y-2.5 pl-6 list-disc marker:text-black text-slate-700 leading-relaxed">
+    {nodo.hijos.map((hijo) => (
+      <Astro.self nodo={hijo} planId={planId} completedTopicIds={completedTopicIds} />
+    ))}
+  </ul>
+) : ["svg", "g", "path", "polygon", "polyline", "rect", "circle", "ellipse", "line", "text", "tspan", "defs", "marker", "use"].includes(etiqueta) ? (
   (() => {
     const Tag = etiqueta as any;
     return (
