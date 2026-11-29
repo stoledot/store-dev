@@ -491,7 +491,7 @@ EN PROCESO
   <chapter id="introduccion" data-title="Introducción">
     <section id="antes-de-empezar" data-title="Antes de empezar">
       <sub-section id="antes-de-empezar-contenido" data-title="Orientaciones iniciales" class="tema in-one-page">
-        <p>Bienvenido al Plan Maestro Matemático. Esta guía te acompañará a lo largo de los conceptos fundamentales de las matemáticas, desde aritmética básica hasta cálculo avanzado. Aquí encontrarás explicaciones claras, ejemplos y ejercicios para reforzar tu aprendizaje.</p>
+        <p>Bienvenido al Plan Maestro Matemático. Esta guía te acompañará a lo largo de tu formación matemática desde primaria hasta el último día de preparatoria.</p>
         <p>Antes de comenzar, asegúrate de tener a mano papel, lápiz y una actitud positiva para aprender matemáticas de manera efectiva.</p>
         <p>Recuerda que el aprendizaje de las matemáticas requiere práctica constante y paciencia. No te desanimes si algún concepto no queda claro de inmediato; vuelve a los ejemplos y ejercicios hasta que lo comprendas completamente.</p>
       </sub-section>
@@ -505,10 +505,10 @@ EN PROCESO
   <!--- Primaria inicial -->
   <chapter id="primaria-inicial" data-title="Primaria inicial">
 
-    - Aritmética: los números y sus problemas
+    <!--- Aritmética: los números y sus problemas -->
     <section id="aritmetica-los-numeros-y-sus-problemas" data-title="Aritmética: los números y sus problemas">
 
-      - **+ ¿Qué son los números naturales?**
+      <!--- ¿Qué son los números naturales? -->
       <sub-section id="que-son-los-numeros-naturales" data-title="¿Qué son los números naturales?" class="tema in-one-page">
         <p>Empecemos definiendo los números naturales. Los números naturales son aquellos que usamos para contar: 
         \(0, 1, 2, 3, \dots\).</p>
@@ -520,30 +520,132 @@ EN PROCESO
         <math-exercise id="numeros-naturales-ejercicios" data-title="Ejercicios sobre números naturales">
           <question>Escribe los primeros cinco números naturales.</question>
           <question>¿Cuál es el número natural que sigue a 7?</question>
-          <question>¿Cuál es el número natural que precede a 0?</question>
         </math-exercise>
+
+        <math-remark id="numeros-naturales-remark" data-title="Observación sobre números naturales">
+          <p>El primer número natural es el \(0\). No existe número natural que lo preceda, es decir, que esté antes de él en la secuencia de números naturales. Por lo tanto, el conjunto de números naturales comienza con el \(0\) y continúa indefinidamente hacia los números mayores.</p>
+        </math-remark>
 
       </sub-section>
 
-      - **01. Lectura y escritura de números naturales**
+      <!--- 01. Lectura y escritura de números naturales -->
       <sub-section id="lectura-y-escritura-de-los-numeros-naturales" data-title="Lectura y escritura de los números naturales" class="tema in-one-page">
         <p>Para leer y escribir números naturales, es importante conocer el valor de cada cifra según su posición. Por ejemplo, en el número \(345\), el \(3\) representa tres centenas, el \(4\) representa cuatro decenas y el \(5\) representa cinco unidades.</p>
-        <p>Los números naturales se pueden escribir en forma desarrollada, 
-        descomponiéndolos según el valor de cada cifra: \(345 = 3\cdot 100 + 4\cdot 10 + 5\).</p>
-        <p>También se pueden comparar utilizando los símbolos 
-        \(\lt, \gt, =\) para determinar cuál es mayor, menor o si son iguales.</p>
-        <math-exercise id="lectura-escritura-numeros-naturales-ejercicios" data-title="Ejercicios sobre lectura y escritura de números naturales">
-          <question>Escribe el número 472 en forma desarrollada.</question>
-          <question>Compara los números 345 y 354 utilizando los símbolos \(\lt;, \gt;, =\).</question>
-          <question>Escribe el número que tiene 6 centenas, 3 decenas y 2 unidades.</question>
+
+        <p>Para escribir un número natural es necesario conocer el nombre de los símbolos y saber cómo expresar correctamente cada cifra dependiendo de cuánto vale y conforme el número se vaya haciendo grande, saber cómo escribir el número que sigue.</p>
+        <p>Empecemos dándole nombre a cada cifra según su posición en el número.</p>
+        <table>
+          <tr>
+            <th>Símbolo</th>
+            <th>Nombre</th>
+          </tr>
+          <tr>
+            <td>1</td>
+            <td>Uno</td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>Dos</td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>Tres</td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td>Cuatro</td>
+          </tr>
+          <tr>
+            <td>5</td>
+            <td>Cinco</td>
+          </tr>
+          <tr>
+            <td>6</td>
+            <td>Seis</td>
+          </tr>
+          <tr>
+            <td>7</td>
+            <td>Siete</td>
+          </tr>
+          <tr>
+            <td>8</td>
+            <td>Ocho</td>
+          </tr>
+          <tr>
+            <td>9</td>
+            <td>Nueve</td>
+          </tr>
+          <tr>
+            <td>0</td>
+            <td>Cero</td>
+          </tr>
+        </table>
+
+        <sub-sub-section data-title="Unidades, decenas, centenas, etc.">
+        <p>En un número, cada cifra tiene un valor posicional que depende de su posición. La cifra más a la derecha corresponde a las unidades, la siguiente a las decenas, luego las centenas, luego los millares y así sucesivamente.</p>
+          <math-examples id="valor-posicional-ejemplos" data-title="Ejemplos sobre valor posicional">
+            <math-example>En el número \(345\), la cifra \(5\) está en la posición de las unidades, la cifra \(4\) está en la posición de las decenas y la cifra \(3\) está en la posición de las centenas.</math-example>
+            <math-example>En el número \(710\), la cifra \(0\) está en la posición de las unidades, la cifra \(1\) está en la posición de las decenas y la cifra \(7\) está en la posición de las centenas.</math-example>
+          </math-examples>
+        </sub-sub-section>
+
+        <sub-sub-section data-title="Número siguiente">
+
+        
+          <p>¿Por qué es importante conocer el nombre de cada cifra y su valor posicional? Esto nos permite leer y escribir correctamente los números, así como comprender su magnitud y realizar operaciones matemáticas de manera más efectiva.</p>
+
+          <p>Ahora, para poder escribir el número que sigue de algún otro número debemos seguir estas reglas:</p>
+          <ol>
+            <li>Identificar el número de cifras del número dado. Por ejemplo, el número \(345\) tiene 3 cifras. Su última cifra es el \(5\) y corresponde a las unidades.</li>
+            <li>Si el número tiene más de una cifra, identificar la última cifra, que corresponde a las unidades.</li>
+            <li>Si la última cifra es 9, para obtener el número siguiente se coloca un 0 en las unidades y se suma 1 a la penúltima cifra, que corresponde a las decenas.</li>
+            <li>Si la última cifra no es 9, simplemente se le suma 1 a las unidades para obtener el número siguiente.</li>
+          </ol>
+
+          <math-examples id="numero-siguiente-ejemplos" data-title="Ejemplos sobre número siguiente">
+            <math-example>El número siguiente al \(7\) es \(8\).</math-example>
+            <math-example>El número siguiente a \(0\) es \(1\).</math-example>
+            <math-example>El número siguiente a \(9\) es \(10\).</math-example>
+            <math-example>El número siguiente a \(99\) es \(100\).</math-example>
+            <math-example>El número siguiente a \(999\) es \(1000\).</math-example>
+            <math-example>El número siguiente al \(27\) es \(28\).</math-example>
+            <math-example>El número siguiente a \(345\) es \(346\).</math-example>
+            <math-example>El número siguiente a \(123\) es \(124\).</math-example>
+            <math-example>El número siguiente a \(199\) es \(200\).</math-example>
+            <math-example>El número siguiente a \(399\) es \(400\).</math-example>
+          </math-examples>
+        </sub-sub-section>
+
+        <math-exercise id="numero-siguiente-ejercicios" data-title="Ejercicios sobre número siguiente">
+          <question>Escribe el número siguiente a \(56\).</question>
+          <question>Escribe el número siguiente a \(199\).</question>
+          <question>Escribe el número siguiente a \(999\).</question>
+          <question>Escribe el número siguiente a \(345\).</question>
+          <question>Escribe el número siguiente a \(399\).</question>
         </math-exercise>
+
+        <math-remark data-title="¿Cómo se expresa el número siguiente?">
+          <p>El número siguiente a algún número se expresa sumándole uno.</p>
+          <math-definition data-title="Definición del número siguiente"> Si \(n\) es un número natural, el número siguiente a \(n\) se expresa como \(n + 1\).</math-definition>
+          <math-example>El número siguiente al \(27\) es el \(27 + 1\).</math-example>
+        </math-remark>
       </sub-section>
 
-      - **02. Descomposición aditiva de números según su valor posicional**
+      <!--- 02. Descomposición aditiva de números según su valor posicional -->
       <sub-section id="descomposicion-aditiva" data-title="Descomposición aditiva de números según su valor posicional" class="tema in-one-page">
         <p>La descomposición aditiva consiste en expresar un número como la suma de los valores de cada una de sus cifras según su posición. Por ejemplo, el número \(345\) se puede descomponer como:</p>
-        <p>\(345 = 3\cdot 100 + 4\cdot 10 + 5\)</p>
-        <p>Esto nos permite entender mejor el valor de cada cifra dentro del número y facilita operaciones como la suma y la resta.</p>
+        <p>\(345 = 300 + 40 + 5\)</p>
+
+        <math-examples data-title="Ejemplos sobre la descomposición aditiva">
+          <math-example>El número \(710\) se puede escribir en forma desarrollada como \(710 = 700 + 10 + 0\).
+          <p>En este ejemplo, las centenas es el \(700\), las decenas es el \(10\) y las unidades es el \(0\).</p>
+          </math-example>
+          
+          <math-example>El número \(333\) se puede escribir en forma desarrollada como \(333 = 300 + 30 + 3\).
+          <p>En este ejemplo, las centenas es el \(300\), las decenas es el \(30\) y las unidades es el \(3\).</p>
+          </math-example>
+        </math-examples>
+
         <math-exercise id="descomposicion-aditiva-ejercicios" data-title="Ejercicios sobre descomposición aditiva">
           <question>Descompón el número 526 según el valor de sus cifras.</question>
           <question>Escribe en forma desarrollada el número 407.</question>
@@ -551,26 +653,30 @@ EN PROCESO
         </math-exercise>
       </sub-section>
 
-      - **03. Representación de números naturales en la recta numérica**
+      <!--- 03. Representación de números naturales en la recta numérica -->
       <sub-section id="03-representacion-numeros-recta" data-title="Representación de números naturales en la recta numérica" class="tema in-one-page">
         <p>Los números naturales se pueden representar en la recta numérica, donde cada número ocupa un punto específico en orden creciente de izquierda a derecha.</p>
-        <p>En la recta numérica, los números se colocan en orden creciente de izquierda a derecha, y cada punto representa un número natural.</p>
+        <p>En la recta numérica, cada punto representa un número natural.</p>
         <math-figure id="representacion-recta-figura" data-title="Representación en la recta numérica">
           <svg width="600" height="80" viewBox="0 0 600 80" style="font-family:Arial,sans-serif;font-size:14px;text-anchor:middle"><path d="M30 40H570M50 30V50M100 33V47M150 33V47M200 33V47M250 33V47M300 33V47M350 33V47M400 33V47M450 33V47M500 33V47M550 33V47" stroke="#333" stroke-width="2"/><polygon points="575,40 565,35 565,45" fill="#333"/><text x="50" y="68" font-weight="bold">0</text><text x="100" y="68">1</text><text x="150" y="68">2</text><text x="200" y="68">3</text><text x="250" y="68">4</text><text x="300" y="68">5</text><text x="350" y="68">6</text><text x="400" y="68">7</text><text x="450" y="68">8</text><text x="500" y="68">9</text><text x="550" y="68">10</text></svg>
         </math-figure>
         
 
-        <math-exercise id="representacion-recta-ejercicios" data-title="Ejercicios sobre representación en la recta numérica">
-          <question>Ubica los números 3, 7 y 10 en la recta numérica.</question>
-          <question>¿Qué número se encuentra entre el 5 y el 6 en la recta numérica?</question>
-          <question>Representa los números 0, 4 y 8 en la recta numérica.</question>
-        </math-exercise>
+        <math-exercises id="representacion-recta-ejercicios" data-title="Ejercicios sobre representación en la recta numérica">
+          <math-exercise>Ubica los números 3, 7 y 10 en la recta numérica.</math-exercise>
+          <math-exercise>¿Qué número se encuentra entre el 5 y el 7 en la recta numérica?</math-exercise>
+          <math-exercise>En tu cuaderno Haz una recta numérica desde el 0 hasta el 20.</math-exercise>
+        </math-exercises>
       </sub-section>
 
-      - **04. Comparación y orden de números naturales**
+      <!--- 04. Comparación y orden de números naturales -->
       <sub-section id="comparacion-orden-numeros-naturales" data-title="Comparación y orden de números naturales" class="tema in-one-page">
-        <p>Para comparar números naturales, se observa cuál es mayor o menor según su valor posicional.</p>
+        <p>Para comparar números naturales, se observa cuál es mayor o menor según su valor posicional. Se puede utilizar la recta numérica para visualizar la posición de los números.</p>
         <p>El orden de los números naturales se establece de menor a mayor o de mayor a menor.</p>
+        <math-figure data-title="Recta numérica">
+          <svg width="600" height="80" viewBox="0 0 600 80" style="font-family:Arial,sans-serif;font-size:14px;text-anchor:middle"><path d="M30 40H570M50 30V50M100 33V47M150 33V47M200 33V47M250 33V47M300 33V47M350 33V47M400 33V47M450 33V47M500 33V47M550 33V47" stroke="#333" stroke-width="2"/><polygon points="575,40 565,35 565,45" fill="#333"/><text x="50" y="68" font-weight="bold">0</text><text x="100" y="68">1</text><text x="150" y="68">2</text><text x="200" y="68">3</text><text x="250" y="68">4</text><text x="300" y="68">5</text><text x="350" y="68">6</text><text x="400" y="68">7</text><text x="450" y="68">8</text><text x="500" y="68">9</text><text x="550" y="68">10</text></svg>
+        </math-figure>
+
         <math-example id="comparacion-orden-ejemplo" data-title="Ejemplo de comparación y orden de números naturales">
           <p>Comparando 4 y 7, observamos que 7 es mayor que 4.</p>
           <p>Ordenando 3, 1 y 5 de menor a mayor, obtenemos 1, 3 y 5.</p>
@@ -593,7 +699,8 @@ EN PROCESO
         </math-exercise>
       </sub-section>
 
-      - **05. Redondeo a decenas, centenas y millares**
+
+      <!--- 05. Redondeo a decenas, centenas y millares -->
       <sub-section id="Redondeo a decenas, centenas y millares" data-title="Redondeo a decenas, centenas y millares" class="tema in-one-page">
         <p>El redondeo consiste en aproximar un número al múltiplo de 10, 100 o 1000 más cercano.</p>
         <math-example id="redondeo-ejemplo" data-title="Ejemplo de redondeo">
@@ -601,26 +708,46 @@ EN PROCESO
           <p>Redondeando 386 a la centena más cercana, obtenemos 400.</p>
           <p>Redondeando 4721 al millar más cercano, obtenemos 5000.</p>
         </math-example>
-        <math-exercise id="redondeo-ejercicios" data-title="Ejercicios sobre redondeo">
-          <question>Redondea 56 a la decena más cercana.</question>
-          <question>Redondea 742 a la centena más cercana.</question>
-          <question>Redondea 3891 al millar más cercano.</question>
-        </math-exercise>
+
+        <p>Para realizar el redondeo de un número, seguiremos los siguientes pasos:</p>
+        <ol>
+          <li>Identificar cuántas cifras tiene el número.</li>
+          <li>Si tiene una cifra, no es necesario redondear, ya que el número ya está en su forma más simple.</li>
+          <li>Si tiene dos cifras, el redondeo se realiza a la decena más cercana. Por ejemplo, 47 se redondea a 50, o 32 se redondea a 30.</li>
+          <li>Si tiene tres cifras, el redondeo se realiza a la centena más cercana. Por ejemplo, 386 se redondea a 400, o 412 se redondea a 400.</li>
+          <li>Si tiene cuatro cifras, el redondeo se realiza al millar más cercano. Por ejemplo, 4721 se redondea a 5000, o 3498 se redondea a 3000.</li>
+        </ol>
+
+        <p>¿Cómo sabemos a qué cifra es la más cercana?</p>
+        <p>Para determinarlo, observamos la cifra inmediatamente a la derecha de la que queremos redondear:</p>
+        <ul>
+          <li>Si esa cifra es 5 o mayor, aumentamos la cifra a redondear en 1 y reemplazamos las cifras a la derecha por ceros. Por ejemplo, al redondear 47 a la decena más cercana, observamos que la cifra de las unidades es 7, que es mayor que 5, por lo que aumentamos la decena en 1 y obtenemos 50.</li>
+          <li>Si esa cifra es menor que 5, dejamos la cifra a redondear igual y reemplazamos las cifras a la derecha por ceros. Por ejemplo, al redondear 32 a la decena más cercana, observamos que la cifra de las unidades es 2, que es menor que 5, por lo que la decena permanece igual y obtenemos 30.</li>
+        </ul>
+
+        <math-exercises id="redondeo-ejercicios" data-title="Ejercicios sobre redondeo">
+          <math-exercise>Redondea 56 a la decena más cercana.</math-exercise>
+          <math-exercise>Redondea 742 a la centena más cercana.</math-exercise>
+          <math-exercise>Redondea 3891 al millar más cercano.</math-exercise>
+        </math-exercises>
       </sub-section>
 
-      - **06. Aproximación de números antes de calcular**
+      <!--- 06. Aproximación de números antes de calcular -->
       <sub-section id="aproximacion-de-numeros" data-title="Aproximación de números antes de calcular" class="tema in-one-page">
         <p>La aproximación de números consiste en estimar un valor cercano antes de realizar cálculos exactos, lo que facilita la resolución rápida de problemas.</p>
+        
         <math-example id="aproximacion-ejemplo" data-title="Ejemplo de aproximación">
           <p>Si queremos sumar 48 y 37, podemos aproximar 48 a 50 y 37 a 40, obteniendo una suma aproximada de 90.</p>
         </math-example>
-        <math-exercise id="aproximacion-ejercicios" data-title="Ejercicios sobre aproximación">
-          <question>Redondea 63 y 29 antes de sumarlos y estima el resultado.</question>
-          <question>Redondea 147 y 86 antes de restarlos y estima el resultado.</question>
-        </math-exercise>
+
+        <math-exercises id="aproximacion-ejercicios" data-title="Ejercicios sobre aproximación">
+          <math-exercise>Redondea 63 y 29 antes de sumarlos y estima el resultado.</math-exercise>
+          <math-exercise>Redondea 147 y 86 antes de restarlos y estima el resultado.</math-exercise>
+        </math-exercises>
+
       </sub-section>
 
-      - **07. Estrategias de cálculo mental**
+      <!--- 07. Estrategias de cálculo mental -->
       <sub-section id="estrategias-de-calculo-mental" data-title="Estrategias de cálculo mental" class="tema in-one-page">
         <p>El cálculo mental consiste en realizar operaciones matemáticas sin ayuda de lápiz, papel o calculadora, utilizando estrategias que faciliten el proceso.</p>
         <p>Algunas estrategias comunes incluyen descomponer los números, redondear y ajustar, y utilizar propiedades de las operaciones como la conmutativa y la distributiva.</p>
@@ -642,6 +769,23 @@ EN PROCESO
             </tr>
           </table>
           <p>En este ejemplo, descomponemos cada número en decenas y unidades, sumamos las decenas y las unidades por separado, y luego combinamos los resultados para obtener la suma final.</p>
+
+          <p>Ahora para la multiplicación, podemos descomponer uno de los factores en sumas más simples. Por ejemplo, para calcular \(7 \times 13\), podemos descomponer 13 en 10 y 3:</p>
+          <table>
+            <tr>
+              <td>\(7 \times 13\)</td>
+            </tr>
+            <tr>
+              <td>\(=7 \times (10+3)\)</td>
+            </tr>
+            <tr>
+              <td>\(=70 + 21\)</td>
+            </tr>
+            <tr>
+              <td>\(=91\)</td>
+            </tr>
+          </table>
+          <p>En este ejemplo, descomponemos uno de los factores en sumas más simples, multiplicamos cada parte por el otro factor y luego sumamos los resultados parciales para obtener el producto final.</p>
         </sub-sub-section>
 
         <sub-sub-section id="estrategia-calculo-mental-redondear" data-title="Redondear y ajustar">
@@ -663,6 +807,22 @@ EN PROCESO
               <td>\(\approx 50 + 40 - 2 - 3 = 85\)</td>
             </tr>
           </table>
+          <p>Ahora para la multiplicación podemos aplicar una estrategia similar, descomponiendo uno de los factores en sumas más simples y luego multiplicando cada parte por el otro factor. Por ejemplo, para calcular \(7 \times 13\), descomponemos 13 en 10 y 3:</p>
+          <table>
+            <tr>
+              <td>\(7 \times 13\)</td>
+            </tr>
+            <tr>
+              <td>\(=7 \times (10+3)\)</td>
+            </tr>
+            <tr>
+              <td>\(=70 + 21\)</td>
+            </tr>
+            <tr>
+              <td>\(=91\)</td>
+            </tr>
+          </table>
+          <p>En este ejemplo, descomponemos uno de los factores en sumas más simples, multiplicamos cada parte por el otro factor y luego sumamos los resultados parciales para obtener el producto final.</p>
         </sub-sub-section>
 
         <sub-sub-section id="Cálculo-mental-mediante-algoritmo-de-los-renglones" data-title="Cálculo mental mediante algoritmo de los renglones">
@@ -701,13 +861,15 @@ EN PROCESO
         <math-example id="calculo-mental-ejemplo" data-title="Ejemplo de cálculo mental">
           <p>Para sumar 48 y 37 mentalmente, podemos descomponer los números: \(48+37=(40+8)+(30+7)=70+15=85\).</p>
         </math-example>
-        <math-exercise id="calculo-mental-ejercicios" data-title="Ejercicios sobre cálculo mental">
-          <question>Calcula mentalmente \(56+29\).</question>
-          <question>Calcula mentalmente \(83-47\).</question>
-        </math-exercise>
+        <math-exercises id="calculo-mental-ejercicios" data-title="Ejercicios sobre cálculo mental">
+          <math-exercise>Calcula mentalmente \(56+29\).</math-exercise>
+          <math-exercise>Calcula mentalmente \(83-47\).</math-exercise>
+          <math-exercise>Calcula mentalmente \(72+18\).</math-exercise>
+          <math-exercise>Calcula mentalmente \(60\times 3\).</math-exercise>
+        </math-exercises>
       </sub-section>
 
-      - Las cuatro operaciones
+      <!--- Las cuatro operaciones -->
       <sub-section id="capitulo-01-apartado-01-las-cuatro-operaciones" data-title="Las cuatro operaciones" class="tema in-one-page">
         <ul>
           <li>
@@ -727,14 +889,6 @@ EN PROCESO
           <math-display>\[a+b,\qquad a-b,\qquad a\cdot b,\qquad \frac{a}{b}\]</math-display>
           <p>En una división, \(b\neq 0\). Dividir entre cero no está definido.</p>
         </math-formula>
-        <math-examples>
-          <math-example id="c1-s1-ejemplo-3" data-title="Ejemplo resuelto">
-            <p>Calcula \(18+4(3-1)\).</p>
-            <p>Primero el paréntesis: \(3-1=2\).</p>
-            <p>Después la multiplicación: \(4(2)=8\).</p>
-            <p>Finalmente: \(18+8=26\).</p>
-          </math-example>
-        </math-examples>
 
         <sub-sub-section id="la-suma" data-title="La suma">
           <p>La suma es una operación que consiste en juntar cantidades. Se representa con el signo \(+\).</p>
@@ -763,7 +917,7 @@ EN PROCESO
         </sub-sub-section>
 
         <sub-sub-section id="la-multiplicacion" data-title="La multiplicación">
-          <p>La multiplicación es una operación que consiste en calcular el producto de cantidades. Se representa con el signo \(\cdot\).</p>
+          <p>La multiplicación es una operación que consiste en calcular cuántas veces se suma una cantidad. Se representa con el signo \(\cdot\), con el signo \(\times\).</p>
           <p>La multiplicación también se puede indicar mediante paréntesis, o si son letras, simplemente escribiendo las letras juntas: \(ab\) significa \(a\cdot b\).</p>
           <p>En niveles inferiores, la multiplicación se indica con una \(\times\).</p>
           <p>Por ejemplo, \(3\times 4=12\).</p>
@@ -805,7 +959,7 @@ EN PROCESO
 
       </sub-section>
 
-      - **08. Propiedades de la suma y la multiplicación**
+      <!--- **08. Propiedades de la suma y la multiplicación** -->
       <sub-section id="propiedades-conmutativa-y-asociativa-de-la-suma-y-la-multiplicación" data-title="Propiedades conmutativa y asociativa de la suma y la multiplicación" class="tema in-one-page">
         <p>La suma y la multiplicación cumplen las siguientes propiedades:</p>
         <ul>
@@ -832,198 +986,481 @@ EN PROCESO
 
       </sub-section>
 
-      - **09. Tablas de multiplicar**
+      <!--- **09. Tablas de multiplicar** -->
       <sub-section id="Tablas de multiplicar" data-title="Tablas de multiplicar" class="tema in-one-page">
-        <p>Las tablas de multiplicar son una herramienta fundamental para realizar multiplicaciones de manera rápida y eficiente. A continuación se presentan las tablas del 1 al 10:</p>
+        <p>Las tablas de multiplicar son una herramienta fundamental para realizar multiplicaciones de manera rápida y eficiente. A continuación se presentan las tablas del 1 al 20:</p>
         <table>
           <tr>
-            <th>Tabla</th>
-            <th>Resultados</th>
+            <th>\(\times 1\)</th>
+            <th>\(\times 2\)</th>
+            <th>\(\times 3\)</th>
+            <th>\(\times 4\)</th>
+            <th>\(\times 5\)</th>
+            <th>\(\times 6\)</th>
+            <th>\(\times 7\)</th>
+            <th>\(\times 8\)</th>
+            <th>\(\times 9\)</th>
+            <th>\(\times 10\)</th>
           </tr>
           <tr>
             <td>1</td>
-            <td>1, 2, 3, 4, 5, 6, 7, 8, 9, 10</td>
+            <td>2</td>
+            <td>3</td>
+            <td>4</td>
+            <td>5</td>
+            <td>6</td>
+            <td>7</td>
+            <td>8</td>
+            <td>9</td>
+            <td>10</td>
+            
           </tr>
           <tr>
             <td>2</td>
-            <td>2, 4, 6, 8, 10, 12, 14, 16, 18, 20</td>
+            <td>4</td>
+            <td>6</td>
+            <td>8</td>
+            <td>10</td>
+            <td>12</td>
+            <td>14</td>
+            <td>16</td>
+            <td>18</td>
+            <td>20</td>
           </tr>
           <tr>
             <td>3</td>
-            <td>3, 6, 9, 12, 15, 18, 21, 24, 27, 30</td>
+            <td>6</td>
+            <td>9</td>
+            <td>12</td>
+            <td>15</td>
+            <td>18</td>
+            <td>21</td>
+            <td>24</td>
+            <td>27</td>
+            <td>30</td>
           </tr>
           <tr>
             <td>4</td>
-            <td>4, 8, 12, 16, 20, 24, 28, 32, 36, 40</td>
+            <td>8</td>
+            <td>12</td>
+            <td>16</td>
+            <td>20</td>
+            <td>24</td>
+            <td>28</td>
+            <td>32</td>
+            <td>36</td>
+            <td>40</td>
           </tr>
           <tr>
             <td>5</td>
-            <td>5, 10, 15, 20, 25, 30, 35, 40, 45, 50</td>
+            <td>10</td>
+            <td>15</td>
+            <td>20</td>
+            <td>25</td>
+            <td>30</td>
+            <td>35</td>
+            <td>40</td>
+            <td>45</td>
+            <td>50</td>
           </tr>
           <tr>
             <td>6</td>
-            <td>6, 12, 18, 24, 30, 36, 42, 48, 54, 60</td>
+            <td>12</td>
+            <td>18</td>
+            <td>24</td>
+            <td>30</td>
+            <td>36</td>
+            <td>42</td>
+            <td>48</td>
+            <td>54</td>
+            <td>60</td>
           </tr>
           <tr>
             <td>7</td>
-            <td>7, 14, 21, 28, 35, 42, 49, 56, 63, 70</td>
+            <td>14</td>
+            <td>21</td>
+            <td>28</td>
+            <td>35</td>
+            <td>42</td>
+            <td>49</td>
+            <td>56</td>
+            <td>63</td>
+            <td>70</td>
           </tr>
           <tr>
             <td>8</td>
-            <td>8, 16, 24, 32, 40, 48, 56, 64, 72, 80</td>
+            <td>16</td>
+            <td>24</td>
+            <td>32</td>
+            <td>40</td>
+            <td>48</td>
+            <td>56</td>
+            <td>64</td>
+            <td>72</td>
+            <td>80</td>
           </tr>
           <tr>
             <td>9</td>
-            <td>9, 18, 27, 36, 45, 54, 63, 72, 81, 90</td>
+            <td>18</td>
+            <td>27</td>
+            <td>36</td>
+            <td>45</td>
+            <td>54</td>
+            <td>63</td>
+            <td>72</td>
+            <td>81</td>
+            <td>90</td>
           </tr>
           <tr>
             <td>10</td>
-            <td>10, 20, 30, 40, 50, 60, 70, 80, 90, 100</td>
+            <td>20</td>
+            <td>30</td>
+            <td>40</td>
+            <td>50</td>
+            <td>60</td>
+            <td>70</td>
+            <td>80</td>
+            <td>90</td>
+            <td>100</td>
           </tr>
           <tr>
             <td>11</td>
-            <td>11, 22, 33, 44, 55, 66, 77, 88, 99, 110</td>
+            <td>22</td>
+            <td>33</td>
+            <td>44</td>
+            <td>55</td>
+            <td>66</td>
+            <td>77</td>
+            <td>88</td>
+            <td>99</td>
+            <td>110</td>
           </tr>
           <tr>
             <td>12</td>
-            <td>12, 24, 36, 48, 60, 72, 84, 96, 108, 120</td>
+            <td>24</td>
+            <td>36</td>
+            <td>48</td>
+            <td>60</td>
+            <td>72</td>
+            <td>84</td>
+            <td>96</td>
+            <td>108</td>
+            <td>120</td>
           </tr>
           <tr>
             <td>13</td>
-            <td>13, 26, 39, 52, 65, 78, 91, 104, 117, 130</td>
+            <td>26</td>
+            <td>39</td>
+            <td>52</td>
+            <td>65</td>
+            <td>78</td>
+            <td>91</td>
+            <td>104</td>
+            <td>117</td>
+            <td>130</td>
           </tr>
           <tr>
             <td>14</td>
-            <td>14, 28, 42, 56, 70, 84, 98, 112, 126, 140</td>
+            <td>28</td>
+            <td>42</td>
+            <td>56</td>
+            <td>70</td>
+            <td>84</td>
+            <td>98</td>
+            <td>112</td>
+            <td>126</td>
+            <td>140</td>
           </tr>
           <tr>
             <td>15</td>
-            <td>15, 30, 45, 60, 75, 90, 105, 120, 135, 150</td>
+            <td>30</td>
+            <td>45</td>
+            <td>60</td>
+            <td>75</td>
+            <td>90</td>
+            <td>105</td>
+            <td>120</td>
+            <td>135</td>
+            <td>150</td>
           </tr>
           <tr>
             <td>16</td>
-            <td>16, 32, 48, 64, 80, 96, 112, 128, 144, 160</td>
+            <td>32</td>
+            <td>48</td>
+            <td>64</td>
+            <td>80</td>
+            <td>96</td>
+            <td>112</td>
+            <td>128</td>
+            <td>144</td>
+            <td>160</td>
           </tr>
           <tr>
             <td>17</td>
-            <td>17, 34, 51, 68, 85, 102, 119, 136, 153, 170</td>
+            <td>34</td>
+            <td>51</td>
+            <td>68</td>
+            <td>85</td>
+            <td>102</td>
+            <td>119</td>
+            <td>136</td>
+            <td>153</td>
+            <td>170</td>
           </tr>
           <tr>
             <td>18</td>
-            <td>18, 36, 54, 72, 90, 108, 126, 144, 162, 180</td>
+            <td>36</td>
+            <td>54</td>
+            <td>72</td>
+            <td>90</td>
+            <td>108</td>
+            <td>126</td>
+            <td>144</td>
+            <td>162</td>
+            <td>180</td>
           </tr>
           <tr>
             <td>19</td>
-            <td>19, 38, 57, 76, 95, 114, 133, 152, 171, 190</td>
+            <td>38</td>
+            <td>57</td>
+            <td>76</td>
+            <td>95</td>
+            <td>114</td>
+            <td>133</td>
+            <td>152</td>
+            <td>171</td>
+            <td>190</td>
           </tr>
           <tr>
             <td>20</td>
-            <td>20, 40, 60, 80, 100, 120, 140, 160, 180, 200</td>
+            <td>40</td>
+            <td>60</td>
+            <td>80</td>
+            <td>100</td>
+            <td>120</td>
+            <td>140</td>
+            <td>160</td>
+            <td>180</td>
+            <td>200</td>
           </tr>
         </table>
       </sub-section>
 
-      - **10. Multiplicación de números de varias cifras**
+      <!--- **10. Multiplicación de números de varias cifras** -->
       <sub-section id="multiplicacion-de-numeros-de-varias-cifras" data-title="Multiplicación de números de varias cifras" class="tema in-one-page">
         <p>La multiplicación de números de varias cifras se realiza utilizando el algoritmo de los renglones, donde cada cifra del multiplicador se multiplica por cada cifra del multiplicando y se suman los resultados parciales, teniendo en cuenta las posiciones correspondientes.</p>
-        <p>Por ejemplo, para multiplicar 123 por 45, se realiza de la siguiente manera:</p>
-        <math-formula id="multiplicacion-ejemplo" data-title="Ejemplo de multiplicación">
-          <math-display>
-            123 \cdot 45 = (123 \cdot 5) + (123 \cdot 40) = 615 + 4920 = 5535
-          </math-display>
-        </math-formula>
+        <p>Por ejemplo, te explicaré paso a paso cómo multiplicar 123 por 45.</p>
 
+        <table>
+          <thead>
+            <tr>
+              <th>Explicación</th>
+              <th>¿Cómo lo escribo?</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <strong>Paso 1: Acomoda los números.</strong> Escribe el número más grande arriba y el más pequeño abajo, alineados a la derecha según su valor posicional (unidades, decenas y centenas).
+              </td>
+              <td>
+                $$\begin{array}{r}
+                  123 \\
+                  \times\phantom{0}45 \\
+                  \hline
+                \end{array}$$
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <strong>Paso 2: Multiplica por las unidades (5) y entiende el "llevar".</strong><br/>
+                Cuando el resultado de una columna tiene dos dígitos (10 o más), solo cabe el último dígito abajo; el de la izquierda pasa a sumarse a la siguiente columna:<br/>
+                • <strong>Unidades:</strong> \(3 \times 5 = 15\). Como 15 es \(1\text{ decena} + 5\text{ unidades}\), escribes el <strong>5</strong> abajo y <strong>llevas 1</strong> (en rojo) a la columna de las decenas.<br/>
+                • <strong>Decenas:</strong> \(2 \times 5 = 10\), más el <strong>1</strong> que llevabas son \(11\). Escribes <strong>1</strong> abajo y <strong>llevas 1</strong> a las centenas.<br/>
+                • <strong>Centenas:</strong> \(1 \times 5 = 5\), más el <strong>1</strong> que llevabas son <strong>6</strong>.
+              </td>
+              <td>
+                $$\begin{array}{r}
+                  \color{red}{\scriptsize 1}\color{red}{\scriptsize 1}\phantom{0} \\
+                  123 \\
+                  \times\phantom{0}45 \\
+                  \hline
+                  615
+                \end{array}$$
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <strong>Paso 3: Multiplica por las decenas (4).</strong><br/>
+                Deja un espacio vacío debajo de las unidades porque estás multiplicando por decenas (40). Ignora los números que llevaste en el paso anterior y repite el proceso:<br/>
+                • \(3 \times 4 = 12\): escribes <strong>2</strong> y <strong>llevas 1</strong> (en azul) a la siguiente columna.<br/>
+                • \(2 \times 4 = 8\), más el <strong>1</strong> que llevabas son <strong>9</strong>.<br/>
+                • \(1 \times 4 = 4\): escribes <strong>4</strong>.
+              </td>
+              <td>
+                $$\begin{array}{r}
+                  \color{blue}{\scriptsize 1}\phantom{0} \\
+                  123 \\
+                  \times\phantom{0}45 \\
+                  \hline
+                  615 \\
+                  +\phantom{0}492\phantom{0} \\
+                  \hline
+                \end{array}$$
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <strong>Paso 4: Suma los resultados.</strong><br/>
+                Suma verticalmente ambos resultados (\(615 + 4920\)). En la columna de las centenas obtienes \(6 + 9 = 15\), así que escribes <strong>5</strong> y <strong>llevas 1</strong> (en verde) a los millares (\(4 + 1 = 5\)), obteniendo <strong>5535</strong>.
+              </td>
+              <td>
+                $$\begin{array}{r}
+                  123 \\
+                  \times\phantom{0}45 \\
+                  \hline
+                  \color{green}{\scriptsize 1}\phantom{000} \\
+                  615 \\
+                  +\phantom{0}492\phantom{0} \\
+                  \hline
+                  5535
+                \end{array}$$
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+
+        
         <p>Este método se puede aplicar a cualquier par de números de varias cifras, siguiendo el mismo procedimiento de multiplicar cada cifra del multiplicador por cada cifra del multiplicando y sumando los resultados parciales.</p>
-        <p>Veamos otro ejemplo:</p>
-        <math-formula id="multiplicacion-ejemplo-2" data-title="Ejemplo de multiplicación">
-          <math-display>
-            234 \cdot 56 = (234 \cdot 6) + (234 \cdot 50) = 1404 + 11700 = 13104
-          </math-display>
-        </math-formula>
+        
 
         <p>En resumen, el algoritmo consiste en multiplicar cada cifra del multiplicador por cada cifra del multiplicando, teniendo en cuenta la posición de cada cifra, y luego sumar todos los resultados parciales para obtener el producto final.</p>
         <p>Es importante practicar este método con diferentes números para familiarizarse con el proceso y evitar errores en los cálculos.</p>
 
-        <math-excersice id="multiplicacion-ejercicio" data-title="Ejercicio de multiplicación">
+        <math-exercise id="multiplicacion-ejercicio" data-title="Ejercicio de multiplicación">
           <p>Resuelve el ejercicio aplicando el algoritmo explicado anteriormente.</p>
           <math-display>
-            345 \cdot 67 = ?
+            \(345 \times 67 = ?\)
           </math-display>
-        </math-excersice>
+        </math-exercise>
         
       </sub-section>
       
-      - **11. División con cociente y residuo**
+      <!--- **11. División con cociente y residuo** -->
       <sub-section id="division-con-cociente-y-residuo" data-title="División con cociente y residuo" class="tema in-one-page">
-        <p>La división con cociente y residuo consiste en dividir un número (dividendo) entre otro número (divisor) obteniendo un cociente y un residuo. El cociente es el número de veces que el divisor cabe en el dividendo, y el residuo es lo que sobra después de realizar la división.</p>
-        <p>En otras palabras, el cociente nos indica cuántas veces el divisor cabe completamente en el dividendo, mientras que el residuo representa la parte que queda sin poder dividirse más.</p>
-
-        <p>Existe un algoritmo para realizar la división con cociente y residuo, que consiste en dividir el dividendo entre el divisor, obtener el cociente y luego calcular el residuo restando el producto del cociente por el divisor al dividendo.</p>
-
-        <p>El procedimiento se puede resumir en los siguientes pasos:</p>
-        <ol>
-          <li>Dividir el dividendo entre el divisor para obtener el cociente.</li>
-          <li>Multiplicar el cociente por el divisor.</li>
-          <li>Restar el resultado anterior al dividendo para obtener el residuo.</li>
-        </ol>
-        <p>Siguiendo estos pasos, podemos realizar la división con cociente y residuo de manera sistemática y evitar errores en los cálculos.</p>
+        <p>En una división tenemos dos elementos principales: el dividendo y el divisor. El dividendo es el número que se va a dividir, mientras que el divisor es el número entre el cual se divide el dividendo.</p>
+        <p>Por ejemplo, en la división \(17 \div 5\), el número 17 es el dividendo y el número 5 es el divisor. También se pude expresar como \(\frac{17}{5}\).</p>
         
-        <math-formula id="division-ejemplo" data-title="Ejemplo de división con cociente y residuo">
-          <math-display>
-          $$
-          \begin{array}{r@{}l}
-            &amp; \phantom{0}278 \\
-          14 \vert &amp; \overline{3,892} \\
-            &amp; \underline{-28}\phantom{,92} \\
-            &amp; \phantom{0}109 \\
-            &amp; \phantom{0}\underline{-98} \\
-            &amp; \phantom{00}112 \\
-            &amp; \phantom{0}\underline{-112} \\
-            &amp; \phantom{0000}0
-          \end{array}
-          $$
+        <p>Una división de dos números naturales se puede expresar mediante la relación:</p>
+        <p>\( \text{dividendo} = (\text{divisor} \times \text{cociente}) + \text{residuo} \)</p>
+        <p>Donde:</p>
+        <ul>
+          <li>\(\text{dividendo}\) es el número que se va a dividir.</li>
+          <li>\(\text{divisor}\) es el número entre el cual se divide el dividendo.</li>
+          <li>\(\text{cociente}\) es el resultado de la división sin considerar el residuo.</li>
+          <li>\(\text{residuo}\) es la parte que queda sin poder dividirse más.</li>
+        </ul>
+        <p>Por ejemplo, si dividimos 17 entre 5, tenemos:</p>
+        <p>\( 17 = (5 \times 3) + 2 \)</p>
+        <p>Donde 17 es el dividendo, 5 es el divisor, 3 es el cociente y 2 es el residuo.</p>
+        <p>¿Pero cómo se obtiene el cociente y el residuo en una división? Para entenderlo, consideremos nuevamente el ejemplo de dividir 17 entre 5.</p>
 
-          </math-display>
-        </math-formula>
+        <ol>
+          <li>
+            <strong>Acomoda los números:</strong> Coloca el divisor (5) a la izquierda y el dividendo (17) adentro: \(5 \vert \overline{17}\).
+          </li>
+          <li>
+            <strong>Calcula el cociente:</strong> Busca cuántas veces cabe el 5 en el 17 sin pasarse (\(5 \times 3 = 15\)). Escribe el <strong style="color: #2563eb;">3</strong> arriba (alineado con el 7); este es tu <strong>cociente</strong>.<br/>
+            $$\begin{array}{r}
+              \phantom{00}\color{blue}{3} \\
+              5 \vert \overline{17}
+            \end{array}$$
+          </li>
+          <li>
+            <strong>Multiplica y resta para hallar el residuo:</strong> Multiplica \(3 \times 5 = 15\), escríbelo debajo del 17 y réstalo (\(17 - 15 = 2\)). El <strong style="color: #dc2626;">2</strong> que sobra es tu <strong>residuo</strong>.<br/>
+            $$\begin{array}{r}
+              \phantom{00}\color{blue}{3} \\
+              5 \vert \overline{17} \\
+              \underline{-15} \\
+              \color{red}{2}
+            \end{array}$$
+          </li>
+        </ol>
 
-        <math-excersice id="division-ejercicio" data-title="Ejercicio de división con cociente y residuo">
+        <p>En resumen: el <strong>cociente es <span style="color: #2563eb;">3</span></strong> y el <strong>residuo es <span style="color: #dc2626;">2</span></strong>.</p>
+
+
+
+        <math-exercise id="division-ejercicio" data-title="Ejercicio de división con cociente y residuo">
           <p>Resuelve el ejercicio aplicando la división con cociente y residuo.</p>
           <math-display>
             $$
-            14 \vert \overline{3,892}
+            7 \vert \overline{38}
             $$
           </math-display>
-        </math-excersice>
+        </math-exercise>
       </sub-section>
 
-      - **12. Relación inversa entre multiplicación y división**
+      <!--- **12. Relación inversa entre multiplicación y división** -->
       <sub-section id="relacion-inversa-entre-multiplicacion-y-division" data-title="Relación inversa entre multiplicación y división" class="tema in-one-page">
-        <p>La multiplicación y la división son operaciones inversas. Esto significa que si conocemos el producto y uno de los factores, podemos encontrar el otro factor mediante la división.</p>
+        <p>La multiplicación y la división son operaciones inversas. Esto significa que si multiplicamos a una fracción por el divisor, podemos recuperar el numerador original mediante la división.</p>
+        <p>Por ejemplo, si tenemos la fracción \(\frac{56}{8}\) y la multiplicamos por 8, obtenemos 56. Luego, podemos dividir 56 entre 8 para recuperar el numerador original.</p>
+        <p>Utilizando el símbolo \(\div\) también funciona, por ejemplo, \(8\times (56 \div 8) = 56\).</p>
+
         <p>Por ejemplo, si sabemos que 8 multiplicado por 7 es 56, podemos usar la división para encontrar cualquiera de los factores si conocemos el producto y el otro factor.</p>
         <p>Esto nos permite resolver problemas de multiplicación y división de manera más eficiente, utilizando la relación inversa entre ambas operaciones.</p>
 
-        <math-formula id="relacion-inversa-ejemplo" data-title="Ejemplo de relación inversa">
-          <math-display>
-            Si \; 8 \cdot 7 = 56, \; entonces \; 56 \div 8 = 7 \; y \; 56 \div 7 = 8
-          </math-display>
-        </math-formula>
+        <math-examples data-title="Ejemplos de relación inversa">
+          <math-example>
+            <math-display>
+              Si \(8 \times 7 = 56,\) entonces \( 56 \div 8 = 7 \; y \; 56 \div 7 = 8\)
+            </math-display>
+            <p>Esto quiere decir que la multiplicación y la división son operaciones inversas: podemos usar la división para deshacer una multiplicación y viceversa.</p>
+          </math-example>
+          <math-example>
+            <math-display>
+              Si \(12 \times 4 = 48,\) entonces \( 48 \div 12 = 4 \; y \; 48 \div 4 = 12\)
+            </math-display>
+            <p>De nuevo, podemos ver cómo la división deshace la multiplicación y viceversa.</p>
+          </math-example>
+        </math-examples>
 
-        <math-excersice id="relacion-inversa-ejercicio" data-title="Ejercicio de relación inversa">
+        <math-exercise id="relacion-inversa-ejercicio" data-title="Ejercicio de relación inversa">
           <p>Resuelve el ejercicio aplicando la relación inversa entre multiplicación y división.</p>
+          
           <math-display>
-            Si \; 9 \cdot 5 = 45, \; entonces \; 45 \div 9 = ? \; y \; 45 \div 5 = ?
+            Si \(9 \cdot 5 = 45,\) entonces \( 45 \div 9 = ?\)  y \(45 \div 5 = ?\)
           </math-display>
-        </math-excersice>
+          
+        </math-exercise>
       </sub-section>
 
-      ELIMNINADA- **13. Comprobación de operaciones mediante la operación inversa**
+      <!--- **13. Comprobación de operaciones mediante la operación inversa** -->
       
 
-      - **14. Resolución de problemas de varios pasos con números naturales**
+      <!--- **14. Resolución de problemas de varios pasos con números naturales** -->
       <sub-section id="resolucion-de-problemas-de-varios-pasos-con-numeros-naturales" data-title="Resolución de problemas de varios pasos con números naturales" class="tema in-one-page">
         <p>Para resolver problemas de varios pasos con números naturales, 
         es importante identificar las operaciones necesarias y el orden en que deben realizarse. 
         A menudo, estos problemas requieren combinar sumas, restas, multiplicaciones y divisiones de manera estratégica.</p>
+
+        <math-examples data-title="Ejemplos de resolución de problemas de números naturales">
+          <math-example>
+            <math-display>
+              Si Juan tiene 24 manzanas y las reparte en 4 cestas, cada cesta tendrá \(24 \div 4 = 6\) manzanas. Luego, si cada cesta se divide en 3 partes iguales, cada parte tendrá \(6 \div 3 = 2\) manzanas.
+            </math-display>
+            <p>Podemos ver cómo se resuelve el problema paso a paso utilizando divisiones sucesivas.</p>
+          </math-example>
+
+          <math-example>
+            <math-display>
+              Si Ana tiene 36 caramelos y los reparte en 6 bolsas, cada bolsa tendrá \(36 \div 6 = 6\) caramelos. Luego, si cada bolsa se divide en 2 partes iguales, cada parte tendrá \(6 \div 2 = 3\) caramelos.
+            </math-display>
+            <p>Podemos ver cómo se resuelve el problema paso a paso utilizando divisiones sucesivas.</p>
+          </math-example>
+
+        </math-examples>
 
         <math-excersices id="problema-varios-pasos-ejercicio" data-title="Ejercicio de varios pasos">
           <math-excersice id="problema-varios-pasos-ejercicio-1" data-title="Ejercicio 1">
@@ -1050,7 +1487,7 @@ EN PROCESO
 
       </sub-section>
 
-      - Jerarquía de operaciones
+      <!--- **15. Jerarquía de operaciones** -->
       <sub-section id="capitulo-01-apartado-02-jerarqu-a-de-operaciones" data-title="Jerarquía de operaciones" class="tema in-one-page">
         <p>El orden usual es:</p>
         <ol>
@@ -1075,150 +1512,712 @@ EN PROCESO
           <math-display>\[2 + 3 \times 4 = 2 + 12 = 14\]</math-display>
         </math-example>
 
+        <p>Ahora veamos otro más difícil con paréntesis, sumas, multiplicaciones y divisiones.</p>
+
+        <math-example data-title="Ejemplo">
+          <p>Resuelve paso a paso la expresión \((2 + 3) \times 4 \div 2\).</p>
+          <math-display>\[(2 + 3) \times 4 \div 2 = 5 \times 4 \div 2 = 20 \div 2 = 10\]</math-display>
+          <p>Observa cómo se aplican primero los paréntesis, luego las multiplicaciones y divisiones, siguiendo la jerarquía de operaciones.</p>
+          <p>Recuerda que la jerarquía de operaciones nos ayuda a resolver expresiones complejas de manera ordenada y correcta.</p>
+        </math-example>
+
         <math-remark data-title="Advertencia">
           <p>No se resuelve necesariamente todo de izquierda a derecha.
           La jerarquía existe precisamente para evitar ese desastre.</p>
         </math-remark>
       </sub-section>
 
-      - **15. Patrones numéricos y reglas de formación**
+      <!--- **15. Patrones numéricos y reglas de formación** -->
       <sub-section id="capitulo-01-apartado-04-patrones-numericos" data-title="Patrones numéricos y reglas de formación" class="tema in-one-page">
         <p>Un patrón numérico es una secuencia de números que sigue una regla específica. La regla de formación nos permite encontrar los términos siguientes de la secuencia.</p>
         <p>Por ejemplo, en la secuencia \(2, 4, 6, 8, \dots\), la regla de formación es "sumar 2 al término anterior".</p>
-        <math-excersices>
-          <math-excersice data-title="Ejercicio">
+
+        <math-examples data-title="Ejemplos">
+          <math-example data-title="Ejemplo">
             <p>Encuentra los siguientes tres términos de la secuencia \(2, 4, 6, 8, \dots\).</p>
             <math-display>\[2, 4, 6, 8, 10, 12, 14\]</math-display>
-          </math-excersice>
-        </math-excersices>
+          </math-example>
+          <math-example data-title="Ejemplo">
+            <p>Encuentra los siguientes tres términos de la secuencia \(1, 3, 5, 7, \dots\).</p>
+            <math-display>\[1, 3, 5, 7, 9, 11, 13\]</math-display>
+          </math-example>
+          <math-example data-title="Ejemplo">
+            <p>Encuentra los siguientes tres términos de la secuencia \(3, 6, 9, 12, \dots\).</p>
+            <math-display>\[3, 6, 9, 12, 15, 18, 21\]</math-display>
+          </math-example>
+        </math-examples>
+
+        <math-exercises>
+          <math-exercise data-title="Ejercicio">
+            <p>Encuentra los siguientes tres términos de la secuencia \(2, 4, 6, 8, \dots\).</p>
+          </math-exercise>
+          <math-exercise data-title="Ejercicio">
+            <p>Encuentra los siguientes tres términos de la secuencia \(10,20,30,40 \dots\).</p>
+          </math-exercise>
+          <math-exercise data-title="Ejercicio">
+            <p>Encuentra los siguientes tres términos de la secuencia \(11,21,31,41 \dots\).</p>
+          </math-exercise>
+        </math-exercises>
+
+        
       </sub-section>
     </section>
 
     <!-- Medidas y situaciones cotidianas -->
     <section id="capitulo-01-apartado-05-medidas-y-situaciones-cotidianas" data-title="Medidas y situaciones cotidianas">
-      - **16. Lectura del reloj y cálculo de tiempo transcurrido**
+      <!--- **16. Lectura del reloj y cálculo de tiempo transcurrido** -->
       <sub-section id="capitulo-01-apartado-05-lectura-del-reloj" data-title="Lectura del reloj y cálculo de tiempo transcurrido" class="tema in-one-page">
         <p>Aprender a leer el reloj y calcular el tiempo transcurrido es fundamental en la vida cotidiana.</p>
         <p>Estos son los pasos para aprender a leer el reloj analógico:</p>
         <ol>
           <li>
-            <p>Identificar la hora en el reloj analógico.</p>
+            <p>La manecilla corta indica la hora del día.</p>
           </li>
           <li>
-            <p>Determinar los minutos transcurridos desde la hora inicial.</p>
+            <p>La manecilla larga indica los minutos transcurridos dentro de la hora. Dentro de los minutos, cada marca larga representa cinco minutos. Cada marca corta representa un minuto. Para saber cuántos minutos indica debes sumar todos los minutos empezando desde la marca de las 12 girando hacia la derecha.</p>
+          </li>
+          <li> <p>La manecilla de los segundos, si existe, indica los segundos transcurridos dentro del minuto. Cada marca representa un segundo, y se cuenta de manera similar a los minutos, empezando desde la marca de las 12 y girando hacia la derecha.</p>
           </li>
           <li>
-            <p>Sumar los minutos transcurridos a la hora inicial para obtener la hora final.</p>
+            <p>Para saber la hora del día, dice la hora que indica la manecilla corta y los minutos que indica la manecilla larga, y si existe, los segundos que indica la manecilla de los segundos.</p>
           </li>
         </ol>
 
+
         <math-figure data-title="Reloj analógico">
-          <svg width="100" height="100" viewBox="0 0 100 100">
-            <circle cx="50" cy="50" r="45" stroke="black" stroke-width="2" fill="none"/>
-            <!-- Dibujar las marcas de las horas en el reloj analógico -->
-            <line x1="50" y1="50" x2="50" y2="5" stroke="black" stroke-width="2"/>
-            <line x1="50" y1="50" x2="50" y2="95" stroke="black" stroke-width="2"/>
-            <line x1="50" y1="50" x2="5" y2="50" stroke="black" stroke-width="2"/>
-            <line x1="50" y1="50" x2="95" y2="50" stroke="black" stroke-width="2"/>
-            <line x1="50" y1="50" x2="50" y2="15" stroke="black" stroke-width="2"/>
-            <line x1="50" y1="50" x2="85" y2="50" stroke="black" stroke-width="2"/>
-            <line x1="50" y1="50" x2="50" y2="85" stroke="black" stroke-width="2"/>
-            <line x1="50" y1="50" x2="15" y2="50" stroke="black" stroke-width="2"/>
+          <svg viewBox="0 0 200 200" style="width: 100%; max-width: 350px; height: auto; display: block; margin: 0 auto;">
+            <!-- Esfera del reloj -->
+            <circle cx="100" cy="100" r="94" stroke="black" stroke-width="3" fill="white"/>
+            
+            <!-- 60 marcas de minutos (círculo punteado con precisión matemática) -->
+            <!-- Radio = 88 -> Circunferencia = 2 * pi * 88 = 552.92 | Cada minuto = 9.2153 -->
+            <circle cx="100" cy="100" r="88" fill="none" stroke="#555" stroke-width="4" 
+                    stroke-dasharray="0.8 8.4153" stroke-dashoffset="0.4"/>
+                    
+            <!-- 12 marcas de horas más gruesas y largas -->
+            <!-- Radio = 86.5 -> Circunferencia = 2 * pi * 86.5 = 543.5 | Cada hora = 45.2913 -->
+            <circle cx="100" cy="100" r="86.5" fill="none" stroke="black" stroke-width="7" 
+                    stroke-dasharray="1.8 43.4913" stroke-dashoffset="0.9"/>
 
-            <!-- Dibujar las manecillas del reloj -->
-            <line x1="50" y1="50" x2="50" y2="30" stroke="black" stroke-width="4"/>
-            <line x1="50" y1="50" x2="70" y2="50" stroke="black" stroke-width="2"/>
+            <!-- Números de las horas (1 al 12) -->
+            <g font-family="Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="black">
+              <text x="100" y="29">12</text>
+              <text x="135.5" y="38.5">1</text>
+              <text x="161.5" y="64.5">2</text>
+              <text x="171" y="100">3</text>
+              <text x="161.5" y="135.5">4</text>
+              <text x="135.5" y="161.5">5</text>
+              <text x="100" y="171">6</text>
+              <text x="64.5" y="161.5">7</text>
+              <text x="38.5" y="135.5">8</text>
+              <text x="29" y="100">9</text>
+              <text x="38.5" y="64.5">10</text>
+              <text x="64.5" y="38.5">11</text>
+            </g>
+
+            <!-- Manecillas del reloj (Hora: 3:00:40) -->
+            <!-- Horario (corto y grueso) -->
+            <line x1="100" y1="100" x2="142" y2="100" stroke="black" stroke-width="5" stroke-linecap="round"/>
+            <!-- Minutero (largo) -->
+            <line x1="100" y1="100" x2="100" y2="36" stroke="black" stroke-width="3.5" stroke-linecap="round"/>
+            <!-- Segundero (largo, fino, rojo y con contrapeso) -->
+            <line x1="100" y1="100" x2="45.8" y2="145.5" stroke="#d32f2f" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="100" y1="100" x2="112" y2="90" stroke="#d32f2f" stroke-width="2.5" stroke-linecap="round"/>
+            
+            <!-- Eje central -->
+            <circle cx="100" cy="100" r="4.5" fill="black"/>
+            <circle cx="100" cy="100" r="2" fill="#d32f2f"/>
           </svg>
-        </math-figure>
 
-        <p>En el reloj analógico, la manecilla corta indica la hora y la manecilla larga indica los minutos.</p>
-        <p>Para calcular el tiempo transcurrido entre dos horas, se restan los minutos de la hora inicial a los minutos de la hora final y se ajusta la hora según corresponda.</p>
-        <p>Por ejemplo, si la hora inicial es 3:15 y la hora final es 5:45, se calcula primero la diferencia de minutos (45 - 15 = 30) y luego la diferencia de horas (5 - 3 = 2), resultando en un tiempo transcurrido de 2 horas y 30 minutos.</p>
+          
+        </math-figure>
+        <p>En este reloj, la hora es de 3:00 con 40 segundos.</p>
+        <p>La manecilla corta indica la hora (3), la manecilla larga indica los minutos (00) y la manecilla de los segundos indica los segundos (40).</p>
+        <p>Para leer correctamente la hora en un reloj analógico con segundos, primero observa la posición de la manecilla corta para determinar la hora, luego la manecilla larga para los minutos y finalmente la manecilla de los segundos para los segundos.</p>
+
+        <math-figure data-title="Reloj analógico 5:45:20">
+          <svg viewBox="0 0 200 200" style="width: 100%; max-width: 350px; height: auto; display: block; margin: 0 auto;">
+            <!-- Esfera del reloj -->
+            <circle cx="100" cy="100" r="94" stroke="black" stroke-width="3" fill="white"/>
+            
+            <!-- 60 marcas de minutos -->
+            <circle cx="100" cy="100" r="88" fill="none" stroke="#555" stroke-width="4" 
+                    stroke-dasharray="0.8 8.4153" stroke-dashoffset="0.4"/>
+                    
+            <!-- 12 marcas de horas -->
+            <circle cx="100" cy="100" r="86.5" fill="none" stroke="black" stroke-width="7" 
+                    stroke-dasharray="1.8 43.4913" stroke-dashoffset="0.9"/>
+
+            <!-- Números de las horas (1 al 12) -->
+            <g font-family="Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="black">
+              <text x="100" y="29">12</text>
+              <text x="135.5" y="38.5">1</text>
+              <text x="161.5" y="64.5">2</text>
+              <text x="171" y="100">3</text>
+              <text x="161.5" y="135.5">4</text>
+              <text x="135.5" y="161.5">5</text>
+              <text x="100" y="171">6</text>
+              <text x="64.5" y="161.5">7</text>
+              <text x="38.5" y="135.5">8</text>
+              <text x="29" y="100">9</text>
+              <text x="38.5" y="64.5">10</text>
+              <text x="64.5" y="38.5">11</text>
+            </g>
+
+            <!-- Manecillas del reloj (Hora: 5:45:20) -->
+            <!-- Horario (entre el 5 y el 6, al 75% del recorrido hacia el 6) -->
+            <line x1="100" y1="100" x2="105.4" y2="141.7" stroke="black" stroke-width="5" stroke-linecap="round"/>
+            <!-- Minutero (en el minuto 45 + avance de 20 segundos) -->
+            <line x1="100" y1="100" x2="36.0" y2="97.8" stroke="black" stroke-width="3.5" stroke-linecap="round"/>
+            <!-- Segundero (en el segundo 20 / marca del 4) -->
+            <line x1="100" y1="100" x2="162.4" y2="136.0" stroke="#d32f2f" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="100" y1="100" x2="87.0" y2="92.5" stroke="#d32f2f" stroke-width="2.5" stroke-linecap="round"/>
+            
+            <!-- Eje central -->
+            <circle cx="100" cy="100" r="4.5" fill="black"/>
+            <circle cx="100" cy="100" r="2" fill="#d32f2f"/>
+          </svg>
+          
+        </math-figure>
+        <p>En este reloj analógico, la hora indicada es 5:45:20, porque la manecilla corta apunta entre el 5 y el 6, la manecilla larga apunta al 9 y el segundero apunta al 4.</p>
+
+        <math-exercises data-title="Ejercicios de reloj analógico">
+          <math-exercise>
+            <p>Dibuja un reloj que indique la hora 3:00:30.</p>
+          </math-exercise>
+          <math-exercise>
+            <p>Dibuja un reloj que indique la hora 7:20:45.</p>
+          </math-exercise>
+          <math-exercise>
+            <p>Di la hora que indica el siguiente reloj:</p>
+            <math-figure data-title="Reloj analógico">
+              <svg viewBox="0 0 200 200" style="width: 100%; max-width: 350px; height: auto; display: block; margin: 0 auto;">
+                <!-- Esfera del reloj -->
+                <circle cx="100" cy="100" r="94" stroke="black" stroke-width="3" fill="white"/>
+                
+                <!-- 60 marcas de minutos -->
+                <circle cx="100" cy="100" r="88" fill="none" stroke="#555" stroke-width="4" 
+                        stroke-dasharray="0.8 8.4153" stroke-dashoffset="0.4"/>
+                        
+                <!-- 12 marcas de horas -->
+                <circle cx="100" cy="100" r="86.5" fill="none" stroke="black" stroke-width="7" 
+                        stroke-dasharray="1.8 43.4913" stroke-dashoffset="0.9"/>
+
+                <!-- Números de las horas (1 al 12) -->
+                <g font-family="Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="black">
+                  <text x="100" y="29">12</text>
+                  <text x="135.5" y="38.5">1</text>
+                  <text x="161.5" y="64.5">2</text>
+                  <text x="171" y="100">3</text>
+                  <text x="161.5" y="135.5">4</text>
+                  <text x="135.5" y="161.5">5</text>
+                  <text x="100" y="171">6</text>
+                  <text x="64.5" y="161.5">7</text>
+                  <text x="38.5" y="135.5">8</text>
+                  <text x="29" y="100">9</text>
+                  <text x="38.5" y="64.5">10</text>
+                  <text x="64.5" y="38.5">11</text>
+                </g>
+
+                <!-- Manecillas del reloj (Hora: 6:25:36) -->
+                <!-- Horario (casi a la mitad entre el 6 y el 7) -->
+                <line x1="100" y1="100" x2="90.7" y2="141.0" stroke="black" stroke-width="5" stroke-linecap="round"/>
+                <!-- Minutero (pasando ligeramente el 5 / minuto 25) -->
+                <line x1="100" y1="100" x2="128.5" y2="157.3" stroke="black" stroke-width="3.5" stroke-linecap="round"/>
+                <!-- Segundero (en la marca exacta del segundo 36) -->
+                <line x1="100" y1="100" x2="57.7" y2="158.2" stroke="#d32f2f" stroke-width="1.5" stroke-linecap="round"/>
+                <line x1="100" y1="100" x2="108.8" y2="87.9" stroke="#d32f2f" stroke-width="2.5" stroke-linecap="round"/>
+                
+                <!-- Eje central -->
+                <circle cx="100" cy="100" r="4.5" fill="black"/>
+                <circle cx="100" cy="100" r="2" fill="#d32f2f"/>
+              </svg>
+            </math-figure>
+
+          </math-exercise>
+        </math-exercises>
+
+        <sub-sub-section data-title="Cálculo del tiempo transcurrido">
+          <p>Ahora, para calcular el tiempo transcurrido entre una hora y otra, debes sumar las horas por un lado y los minutos por otro</p>
+          <p>A veces, al sumar los minutos puede ocurrir que superen los 60, en cuyo caso debemos descomponer los minutos en horas y minutos adicionales, sumando las horas correspondientes al total de horas.</p>
+          <p>Por ejemplo, para calcular el tiempo transcurrido entre las 3:45 y las 6:25, primero sumamos las horas: 3 + 6 = 9 horas. Luego sumamos los minutos: 45 + 25 = 70 minutos. Como 70 minutos superan los 60, descomponemos los minutos en 1 hora y 10 minutos. Sumamos la hora adicional a las horas totales: 9 + 1 = 10 horas. Por lo tanto, el tiempo transcurrido es de 10 horas y 10 minutos.</p>
+          <math-exercises data-title="Ejercicios de cálculo del tiempo transcurrido">
+            <math-exercise>
+              <p>Calcula el tiempo transcurrido entre las 2:30 y las 5:50.</p>
+            </math-exercise>
+            <math-exercise>
+              <p>Calcula el tiempo transcurrido entre las 7:15 y las 10:45.</p>
+            </math-exercise>
+            <math-exercise>
+              <p>Calcula el tiempo transcurrido entre las 11:50 y las 2:20.</p>
+            </math-exercise>
+          </math-exercises>
+        </sub-sub-section>
       </sub-section>
 
       <!-- - **17. Uso de monedas y billetes en problemas de cambio** -->
       <sub-section id="capitulo-01-apartado-17-uso-de-monedas-y-billetes-en-problemas-de-cambio" data-title="Uso de monedas y billetes en problemas de cambio" class="tema in-one-page">
-        <p>En este apartado se estudia cómo utilizar monedas y billetes 
-        para resolver problemas de cambio en situaciones cotidianas.</p>
         <p>Empecemos con un ejemplo sencillo: si tenemos un billete de 10 unidades y queremos comprar un artículo que cuesta 7 unidades, ¿cuánto cambio debemos recibir? La respuesta es 3 unidades, que se pueden dar utilizando monedas o billetes de menor denominación.</p>
         <p>Otro ejemplo: si tenemos un billete de 20 unidades y compramos un artículo de 13 unidades, el cambio será de 7 unidades. Podemos dar este cambio con un billete de 5 unidades y dos monedas de 1 unidad, o con cualquier otra combinación que sume 7 unidades.</p>
         <p>En general, para resolver problemas de cambio, se busca la combinación de monedas y billetes que sume la cantidad de cambio requerida, utilizando la menor cantidad de piezas posible o siguiendo las restricciones del problema.</p>
 
-        <p>Es importante practicar con diferentes combinaciones de monedas y billetes para familiarizarse con el cálculo del cambio y desarrollar habilidades para resolver problemas de manera eficiente.</p>
+        <p>En México, existen monedas de 1, 2, 5 y 10 unidades, así como billetes de 20, 50, 100, 200, 500 y 1000 unidades.</p>
 
+        <p>Entonces, para calcular cuánto dinero tienes en total, debes sumar el valor de todas las monedas y billetes que posees. Por ejemplo, si tienes dos monedas de 5 unidades, una moneda de 2 unidades y un billete de 20 unidades, el total de dinero será: 5 + 5 + 2 + 20 = 32 unidades.</p>
+
+        <math-figure data-title="Monedas y billetes Mexicanos">
+          <svg viewBox="0 0 620 490" style="width: 100%; max-width: 620px; height: auto; display: block; margin: 0 auto; font-family: Arial, sans-serif;">
+            
+            <!-- TÍTULO SECCIÓN BILLETES -->
+            <text x="15" y="25" font-size="14" font-weight="bold" fill="#333">BILLETES (Familia G)</text>
+
+            <!-- Billete de $20 (Verde y rojo - Bicentenario) -->
+            <g transform="translate(15, 38)">
+              <rect width="180" height="82" rx="4" fill="#dcedc8" stroke="#558b2f" stroke-width="2"/>
+              <rect x="6" y="6" width="168" height="70" rx="2" fill="none" stroke="#c62828" stroke-width="1" stroke-dasharray="4 2"/>
+              <circle cx="90" cy="41" r="22" fill="#a5d6a7" opacity="0.7"/>
+              <text x="14" y="25" font-size="15" font-weight="bold" fill="#1b5e20">$20</text>
+              <text x="166" y="68" font-size="15" font-weight="bold" fill="#b71c1c" text-anchor="end">$20</text>
+              <text x="90" y="45" font-size="10" font-weight="bold" fill="#2e7d32" text-anchor="middle">VEINTE PESOS</text>
+            </g>
+
+            <!-- Billete de $50 (Magenta/Morado - Ajolote) -->
+            <g transform="translate(215, 38)">
+              <rect width="184" height="82" rx="4" fill="#f3e5f5" stroke="#7b1fa2" stroke-width="2"/>
+              <rect x="6" y="6" width="172" height="70" rx="2" fill="none" stroke="#ad1457" stroke-width="1"/>
+              <circle cx="92" cy="41" r="22" fill="#ce93d8" opacity="0.6"/>
+              <text x="14" y="25" font-size="15" font-weight="bold" fill="#4a148c">$50</text>
+              <text x="170" y="68" font-size="15" font-weight="bold" fill="#880e4f" text-anchor="end">$50</text>
+              <text x="92" y="45" font-size="10" font-weight="bold" fill="#6a1b9a" text-anchor="middle">CINCUENTA PESOS</text>
+            </g>
+
+            <!-- Billete de $100 (Rojo/Naranja - Sor Juana) -->
+            <g transform="translate(418, 38)">
+              <rect width="188" height="82" rx="4" fill="#ffebee" stroke="#c62828" stroke-width="2"/>
+              <rect x="6" y="6" width="176" height="70" rx="2" fill="none" stroke="#e65100" stroke-width="1"/>
+              <circle cx="94" cy="41" r="22" fill="#ef9a9a" opacity="0.6"/>
+              <text x="14" y="25" font-size="15" font-weight="bold" fill="#b71c1c">$100</text>
+              <text x="174" y="68" font-size="15" font-weight="bold" fill="#bf360c" text-anchor="end">$100</text>
+              <text x="94" y="45" font-size="10" font-weight="bold" fill="#c62828" text-anchor="middle">CIEN PESOS</text>
+            </g>
+
+            <!-- Billete de $200 (Verde - Hidalgo y Morelos) -->
+            <g transform="translate(15, 135)">
+              <rect width="180" height="82" rx="4" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+              <rect x="6" y="6" width="168" height="70" rx="2" fill="none" stroke="#1b5e20" stroke-width="1"/>
+              <circle cx="90" cy="41" r="22" fill="#81c784" opacity="0.6"/>
+              <text x="14" y="25" font-size="15" font-weight="bold" fill="#1b5e20">$200</text>
+              <text x="166" y="68" font-size="15" font-weight="bold" fill="#1b5e20" text-anchor="end">$200</text>
+              <text x="90" y="45" font-size="9.5" font-weight="bold" fill="#1b5e20" text-anchor="middle">DOSCIENTOS PESOS</text>
+            </g>
+
+            <!-- Billete de $500 (Azul - Benito Juárez) -->
+            <g transform="translate(215, 135)">
+              <rect width="184" height="82" rx="4" fill="#e3f2fd" stroke="#1565c0" stroke-width="2"/>
+              <rect x="6" y="6" width="172" height="70" rx="2" fill="none" stroke="#0d47a1" stroke-width="1"/>
+              <circle cx="92" cy="41" r="22" fill="#90caf9" opacity="0.6"/>
+              <text x="14" y="25" font-size="15" font-weight="bold" fill="#0d47a1">$500</text>
+              <text x="170" y="68" font-size="15" font-weight="bold" fill="#0d47a1" text-anchor="end">$500</text>
+              <text x="92" y="45" font-size="9.5" font-weight="bold" fill="#0d47a1" text-anchor="middle">QUINIENTOS PESOS</text>
+            </g>
+
+            <!-- Billete de $1000 (Gris/Morado - Revolución) -->
+            <g transform="translate(418, 135)">
+              <rect width="188" height="82" rx="4" fill="#eceff1" stroke="#455a64" stroke-width="2"/>
+              <rect x="6" y="6" width="176" height="70" rx="2" fill="none" stroke="#5e35b1" stroke-width="1"/>
+              <circle cx="94" cy="41" r="22" fill="#b0bec5" opacity="0.6"/>
+              <text x="14" y="25" font-size="14" font-weight="bold" fill="#263238">$1000</text>
+              <text x="174" y="68" font-size="14" font-weight="bold" fill="#263238" text-anchor="end">$1000</text>
+              <text x="94" y="45" font-size="10" font-weight="bold" fill="#37474f" text-anchor="middle">MIL PESOS</text>
+            </g>
+
+            <!-- LÍNEA DIVISORIA -->
+            <line x1="15" y1="238" x2="605" y2="238" stroke="#ccc" stroke-width="1.5"/>
+
+            <!-- TÍTULO SECCIÓN MONEDAS -->
+            <text x="15" y="262" font-size="14" font-weight="bold" fill="#333">MONEDAS (Centavos y Pesos)</text>
+
+            <!-- FILA 1 DE MONEDAS: Centavos (10¢, 20¢, 50¢) -->
+            <!-- 10 Centavos (Acero inoxidable) -->
+            <g transform="translate(75, 310)">
+              <circle r="20" fill="#cfd8dc" stroke="#607d8b" stroke-width="2"/>
+              <circle r="16" fill="none" stroke="#90a4ae" stroke-width="1" stroke-dasharray="2 2"/>
+              <text y="4" font-size="11" font-weight="bold" fill="#263238" text-anchor="middle">10¢</text>
+            </g>
+
+            <!-- 20 Centavos (Acero inoxidable) -->
+            <g transform="translate(165, 310)">
+              <circle r="23" fill="#cfd8dc" stroke="#607d8b" stroke-width="2"/>
+              <circle r="19" fill="none" stroke="#90a4ae" stroke-width="1" stroke-dasharray="2 2"/>
+              <text y="5" font-size="12" font-weight="bold" fill="#263238" text-anchor="middle">20¢</text>
+            </g>
+
+            <!-- 50 Centavos (Acero inoxidable / Bronce) -->
+            <g transform="translate(265, 310)">
+              <circle r="26" fill="#cfd8dc" stroke="#546e7a" stroke-width="2"/>
+              <circle r="21" fill="none" stroke="#90a4ae" stroke-width="1" stroke-dasharray="2 2"/>
+              <text y="5" font-size="13" font-weight="bold" fill="#263238" text-anchor="middle">50¢</text>
+            </g>
+
+            <!-- Moneda de $1 (Anillo acero, centro bronce) -->
+            <g transform="translate(385, 310)">
+              <circle r="29" fill="#cfd8dc" stroke="#546e7a" stroke-width="2"/>
+              <circle r="20" fill="#fdd835" stroke="#f57f17" stroke-width="1.5"/>
+              <text y="6" font-size="15" font-weight="bold" fill="#3e2723" text-anchor="middle">$1</text>
+            </g>
+
+            <!-- Moneda de $2 (Anillo acero, centro bronce) -->
+            <g transform="translate(505, 310)">
+              <circle r="32" fill="#cfd8dc" stroke="#546e7a" stroke-width="2"/>
+              <circle r="22" fill="#fdd835" stroke="#f57f17" stroke-width="1.5"/>
+              <text y="6" font-size="16" font-weight="bold" fill="#3e2723" text-anchor="middle">$2</text>
+            </g>
+
+            <!-- FILA 2 DE MONEDAS: $5, $10 y $20 -->
+            <!-- Moneda de $5 (Anillo acero, centro bronce) -->
+            <g transform="translate(130, 415)">
+              <circle r="35" fill="#cfd8dc" stroke="#546e7a" stroke-width="2"/>
+              <circle r="24" fill="#fdd835" stroke="#f57f17" stroke-width="1.5"/>
+              <text y="7" font-size="18" font-weight="bold" fill="#3e2723" text-anchor="middle">$5</text>
+            </g>
+
+            <!-- Moneda de $10 (Anillo bronce, centro cuproníquel - invertida) -->
+            <g transform="translate(290, 415)">
+              <circle r="39" fill="#fdd835" stroke="#f57f17" stroke-width="2"/>
+              <circle r="26" fill="#cfd8dc" stroke="#607d8b" stroke-width="1.5"/>
+              <text y="7" font-size="19" font-weight="bold" fill="#263238" text-anchor="middle">$10</text>
+            </g>
+
+            <!-- Moneda de $20 (Dodecagonal - 12 lados, anillo bronce, centro cuproníquel) -->
+            <g transform="translate(465, 415)">
+              <!-- Polígono de 12 lados (r=42) -->
+              <polygon points="42,0 36.4,21 21,36.4 0,42 -21,36.4 -36.4,21 -42,0 -36.4,-21 -21,-36.4 0,-42 21,-36.4 36.4,-21" 
+                      fill="#fdd835" stroke="#f57f17" stroke-width="2"/>
+              <circle r="28" fill="#cfd8dc" stroke="#607d8b" stroke-width="1.5"/>
+              <text y="7" font-size="20" font-weight="bold" fill="#263238" text-anchor="middle">$20</text>
+            </g>
+
+          </svg>
+        </math-figure>
+
+        <math-examples data-title="Ejemplos de uso de monedas y billetes">
+          <p>Ejemplo 1: Si tienes una moneda de $5 y una de $10, el total de dinero que tienes es $15.</p>
+          <p>Ejemplo 2: Si compras un artículo que cuesta $20 y pagas con una moneda de $20, no necesitas recibir cambio.</p>
+        </math-examples>
+
+        <p>Ahora, si un artículo cuesta $15 y pagas con una moneda de $20, recibirás un cambio de $5.</p>
+        <p>Para calcular el cambio que debes recibir al pagar con billetes y monedas, debes restar el precio del artículo del monto que entregaste.</p>
+        <math-examples data-title="Ejemplo de cálculo de cambio">
+          <p>Ejemplo: Si un artículo cuesta $15 y pagas con una moneda de $20, el cambio que recibirás se calcula así: $20 - $15 = $5.</p>
+        </math-examples>
+
+        <math-exercises data-title="Ejercicios de cálculo de cambio">
+          <math-exercise >
+            <p> Si un artículo cuesta $10 y pagas con una moneda de $20, ¿cuánto cambio recibirás?</p>
+            </math-exercise>
+          <math-exercise>
+            <p>Si un artículo cuesta $25 y pagas con un billete de $50, ¿cuánto cambio recibirás?</p>
+          </math-exercise>
+        </math-exercises>
+        <math-exercises data-title="Ejercicios adicionales de cálculo de cambio">
+          <math-exercise>
+            <p>Si un artículo cuesta $30 y pagas con un billete de $50, ¿cuánto cambio recibirás?</p>
+          </math-exercise>
+          <math-exercise>
+            <p>Si un artículo cuesta $12 y pagas con una moneda de $20, ¿cuánto cambio recibirás?</p>
+          </math-exercise>
+        </math-exercises>
 
       </sub-section>
 
 
       <!-- - **18. Medición de longitudes con instrumentos y unidades adecuadas** -->
       <sub-section id="capitulo-01-apartado-18-medicion-de-longitudes-con-instrumentos-y-unidades-adecuadas" data-title="Medición de longitudes con instrumentos y unidades adecuadas" class="tema in-one-page">
-        <p>En este apartado se estudia cómo medir longitudes utilizando instrumentos como reglas, cintas métricas y calibradores, así como la elección de unidades adecuadas según la magnitud a medir.</p>
-        <p>Por ejemplo, para medir la longitud de un lápiz se puede utilizar una regla graduada en centímetros, mientras que para medir la distancia entre dos ciudades se emplean kilómetros.</p>
-        <p>Es importante seleccionar el instrumento y la unidad de medida adecuados para obtener mediciones precisas y significativas.</p>
+        <p>Una longitud es una medida de la distancia entre dos puntos en el espacio. Por ejemplo, la longitud de un lápiz o la distancia entre dos ciudades.</p>
 
-        <sub-sub-section id ="regla-de-medicion" data-title="Regla de medición">
-          <p>La regla es un instrumento utilizado para medir longitudes pequeñas, generalmente graduada en centímetros y milímetros.</p>
-          <p>Para medir un objeto con la regla, se coloca el extremo del objeto en el cero de la regla y se lee la longitud en la graduación correspondiente al otro extremo del objeto.</p>
+        <p>Para medir longitudes se utilizan los metros, centímetros y milímetros, dependiendo de la precisión requerida y de la magnitud de la longitud a medir.</p>
+
+        <p>Un metro es aproximadamente lo que mide un paso humano.</p>
+        <p>Un centímetro es la centésima parte de un metro, y un milímetro es la milésima parte de un metro.</p>
+
+        <p>A continuación se presentan algunas unidades de medida de longitud y ejemplos de objetos que se pueden medir con ellas:</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Unidad de medida</th>
+              <th>Abreviación</th>
+              <th>Ejemplos de objetos</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1 milímetro</td>
+              <td>1 mm</td>
+              <td>El grosor de una moneda o de una tarjeta de plástico</td>
+            </tr>
+            <tr>
+              <td>5 milímetros</td>
+              <td>5 mm</td>
+              <td>El ancho de una goma de borrar o el tamaño de una hormiga</td>
+            </tr>
+            <tr>
+              <td>1 centímetro</td>
+              <td>1 cm</td>
+              <td>El ancho de la uña de tu dedo meñique o un frijol</td>
+            </tr>
+            <tr>
+              <td>5 centímetros</td>
+              <td>5 cm</td>
+              <td>El largo de un clip grande o de un sacapuntas</td>
+            </tr>
+            <tr>
+              <td>15 centímetros</td>
+              <td>15 cm</td>
+              <td>El largo de un lápiz nuevo o de un cepillo de dientes</td>
+            </tr>
+            <tr>
+              <td>30 centímetros</td>
+              <td>30 cm</td>
+              <td>Una regla escolar larga o el tamaño de una pizza mediana</td>
+            </tr>
+            <tr>
+              <td>50 centímetros</td>
+              <td>50 cm</td>
+              <td>El alto de una mochila escolar o de una almohada</td>
+            </tr>
+            <tr>
+              <td>1 metro</td>
+              <td>1 m</td>
+              <td>Un paso largo de un adulto o el alto de la perilla de una puerta</td>
+            </tr>
+            <tr>
+              <td>2 metros</td>
+              <td>2 m</td>
+              <td>La altura de una puerta o de un refrigerador grande</td>
+            </tr>
+            <tr>
+              <td>4 metros</td>
+              <td>4 m</td>
+              <td>El largo de un automóvil familiar</td>
+            </tr>
+            <tr>
+              <td>10 metros</td>
+              <td>10 m</td>
+              <td>El largo de un autobús escolar o la altura de un edificio de 3 pisos</td>
+            </tr>
+            <tr>
+              <td>25 metros</td>
+              <td>25 m</td>
+              <td>El largo de una alberca semiolímpica o de una cancha de basquetbol</td>
+            </tr>
+            <tr>
+              <td>100 metros</td>
+              <td>100 m</td>
+              <td>El largo de una cancha de fútbol o una cuadra completa de casas</td>
+            </tr>
+            <tr>
+              <td>1 kilómetro</td>
+              <td>1 km</td>
+              <td>Caminar 10 cuadras seguidas (unos 12 minutos caminando)</td>
+            </tr>
+            <tr>
+              <td>3 kilómetros</td>
+              <td>3 km</td>
+              <td>Un paseo en bicicleta de 15 minutos o la distancia de tu casa a un parque lejano</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>La tabla anterior muestra cómo diferentes unidades de medida se aplican a objetos de distintas dimensiones, desde lo más pequeño hasta lo más grande. Esto ayuda a comprender la escala y a elegir la unidad adecuada según la magnitud del objeto a medir.</p>
+
+        <sub-sub-section data-title="Instrumentos de medición de longitud">
+          <p>Existen diversos instrumentos de medición que permiten determinar la longitud de los objetos con precisión. Entre los más comunes se encuentran la regla, la cinta métrica y el calibrador.</p>
+          <math-figure data-title="Instrumentos de medición de longitud">
+            <svg viewBox="0 0 600 520" style="width: 100%; max-width: 600px; height: auto; display: block; margin: 0 auto; font-family: Arial, sans-serif;">
+              
+              <!-- 1. REGLA ESCOLAR -->
+              <g transform="translate(15, 15)">
+                <rect width="275" height="150" rx="10" fill="#fffde7" stroke="#fbc02d" stroke-width="2"/>
+                <!-- Dibujo Regla -->
+                <rect x="37" y="25" width="200" height="36" rx="3" fill="#fff59d" stroke="#f57f17" stroke-width="2"/>
+                <path d="M50 25 v12 M70 25 v8 M90 25 v12 M110 25 v8 M130 25 v12 M150 25 v8 M170 25 v12 M190 25 v8 M210 25 v12" stroke="#e65100" stroke-width="1.5"/>
+                <text x="50" y="50" font-size="9" fill="#e65100" text-anchor="middle">0</text>
+                <text x="90" y="50" font-size="9" fill="#e65100" text-anchor="middle">1</text>
+                <text x="130" y="50" font-size="9" fill="#e65100" text-anchor="middle">2</text>
+                <text x="170" y="50" font-size="9" fill="#e65100" text-anchor="middle">3</text>
+                <text x="210" y="50" font-size="9" fill="#e65100" text-anchor="middle">4</text>
+                <!-- Etiquetas -->
+                <text x="137" y="88" font-size="14" font-weight="bold" fill="#333" text-anchor="middle">Regla escolar</text>
+                <text x="137" y="108" font-size="11.5" fill="#555" text-anchor="middle">Mide objetos pequeños y</text>
+                <text x="137" y="124" font-size="11.5" fill="#555" text-anchor="middle">traza líneas rectas (mm y cm).</text>
+              </g>
+
+              <!-- 2. FLEXÓMETRO (Metro enrollable) -->
+              <g transform="translate(310, 15)">
+                <rect width="275" height="150" rx="10" fill="#fff3e0" stroke="#fb8c00" stroke-width="2"/>
+                <!-- Dibujo Flexómetro -->
+                <rect x="85" y="22" width="44" height="42" rx="8" fill="#ff9800" stroke="#e65100" stroke-width="2"/>
+                <circle cx="107" cy="43" r="10" fill="#ffe0b2" stroke="#e65100" stroke-width="1.5"/>
+                <!-- Cinta metálica extendida -->
+                <rect x="129" y="50" width="65" height="12" fill="#fff59d" stroke="#f57f17" stroke-width="1.5"/>
+                <path d="M140 50 v5 M152 50 v5 M164 50 v5 M176 50 v5 M188 50 v5" stroke="#333" stroke-width="1"/>
+                <path d="M194 50 v16" stroke="#757575" stroke-width="2.5" stroke-linecap="round"/>
+                <!-- Etiquetas -->
+                <text x="137" y="88" font-size="14" font-weight="bold" fill="#333" text-anchor="middle">Flexómetro</text>
+                <text x="137" y="108" font-size="11.5" fill="#555" text-anchor="middle">Cinta metálica para medir</text>
+                <text x="137" y="124" font-size="11.5" fill="#555" text-anchor="middle">muebles, paredes y cuartos (m).</text>
+              </g>
+
+              <!-- 3. CINTA MÉTRICA DE COSTURA -->
+              <g transform="translate(15, 185)">
+                <rect width="275" height="150" rx="10" fill="#fce4ec" stroke="#e91e63" stroke-width="2"/>
+                <!-- Dibujo Cinta flexible -->
+                <path d="M75 52 C75 24, 135 24, 135 44 C135 60, 165 60, 200 54" fill="none" stroke="#f06292" stroke-width="12" stroke-linecap="round"/>
+                <path d="M75 52 C75 24, 135 24, 135 44 C135 60, 165 60, 200 54" fill="none" stroke="white" stroke-width="1.5" stroke-dasharray="2 6"/>
+                <!-- Etiquetas -->
+                <text x="137" y="88" font-size="14" font-weight="bold" fill="#333" text-anchor="middle">Cinta métrica flexible</text>
+                <text x="137" y="108" font-size="11.5" fill="#555" text-anchor="middle">Mide superficies curvas, como</text>
+                <text x="137" y="124" font-size="11.5" fill="#555" text-anchor="middle">la cintura, la cabeza o un balón (cm).</text>
+              </g>
+
+              <!-- 4. METRO DE MADERA / PLEGABLE -->
+              <g transform="translate(310, 185)">
+                <rect width="275" height="150" rx="10" fill="#efebe9" stroke="#795548" stroke-width="2"/>
+                <!-- Dibujo Metro plegable -->
+                <g transform="translate(75, 22)">
+                  <rect x="0" y="25" width="125" height="12" rx="2" fill="#d7ccc8" stroke="#5d4037" stroke-width="1.5" transform="rotate(-12 0 25)"/>
+                  <rect x="0" y="25" width="125" height="12" rx="2" fill="#ffe082" stroke="#5d4037" stroke-width="1.5" transform="rotate(8 0 25)"/>
+                  <circle cx="8" cy="30" r="3" fill="#5d4037"/>
+                  <path d="M25 29 v5 M45 32 v5 M65 35 v5 M85 38 v5 M105 40 v5" stroke="#3e2723" stroke-width="1.2"/>
+                </g>
+                <!-- Etiquetas -->
+                <text x="137" y="88" font-size="14" font-weight="bold" fill="#333" text-anchor="middle">Metro plegable</text>
+                <text x="137" y="108" font-size="11.5" fill="#555" text-anchor="middle">Regla rígida que se dobla para</text>
+                <text x="137" y="124" font-size="11.5" fill="#555" text-anchor="middle">medir tablas o telas largas (1 m).</text>
+              </g>
+
+              <!-- 5. VERNIER / PIE DE REY -->
+              <g transform="translate(15, 355)">
+                <rect width="275" height="150" rx="10" fill="#eceff1" stroke="#607d8b" stroke-width="2"/>
+                <!-- Dibujo Vernier -->
+                <rect x="65" y="34" width="145" height="10" fill="#cfd8dc" stroke="#455a64" stroke-width="1.5"/>
+                <!-- Mordaza fija -->
+                <path d="M65 22 v38 h8 v-16 h6 v-22 z" fill="#b0bec5" stroke="#455a64" stroke-width="1.5"/>
+                <!-- Mordaza móvil -->
+                <path d="M105 22 v38 h8 v-16 h12 v-10 h-12 v-12 z" fill="#90a4ae" stroke="#37474f" stroke-width="1.5"/>
+                <!-- Etiquetas -->
+                <text x="137" y="88" font-size="14" font-weight="bold" fill="#333" text-anchor="middle">Calibrador (Vernier)</text>
+                <text x="137" y="108" font-size="11.5" fill="#555" text-anchor="middle">Mide con mucha precisión el grosor</text>
+                <text x="137" y="124" font-size="11.5" fill="#555" text-anchor="middle">de tornillos, tubos o monedas (mm).</text>
+              </g>
+
+              <!-- 6. ODÓMETRO / RUEDA DE MEDICIÓN -->
+              <g transform="translate(310, 355)">
+                <rect width="275" height="150" rx="10" fill="#e8f5e9" stroke="#43a047" stroke-width="2"/>
+                <!-- Dibujo Odómetro -->
+                <circle cx="120" cy="48" r="18" fill="#a5d6a7" stroke="#2e7d32" stroke-width="3"/>
+                <circle cx="120" cy="48" r="5" fill="#1b5e20"/>
+                <line x1="120" y1="48" x2="155" y2="18" stroke="#37474f" stroke-width="3" stroke-linecap="round"/>
+                <line x1="148" y1="18" x2="162" y2="18" stroke="#e53935" stroke-width="3.5" stroke-linecap="round"/>
+                <!-- Etiquetas -->
+                <text x="137" y="88" font-size="14" font-weight="bold" fill="#333" text-anchor="middle">Odómetro (Rueda medidora)</text>
+                <text x="137" y="108" font-size="11.5" fill="#555" text-anchor="middle">Mide distancias muy largas en el</text>
+                <text x="137" y="124" font-size="11.5" fill="#555" text-anchor="middle">suelo, calles o canchas (m y km).</text>
+              </g>
+
+            </svg>
+          </math-figure>
+
         </sub-sub-section>
 
-        <sub-sub-section id="cinta-metrica" data-title="Cinta métrica">
-          <p>La cinta métrica es un instrumento flexible utilizado para medir longitudes mayores, como muebles o habitaciones.</p>
-          <p>Se extiende la cinta a lo largo del objeto a medir y se lee la longitud en la graduación correspondiente.</p>
-        </sub-sub-section>
-
-        <sub-sub-section id="bascula" data-title="Báscula">
-          <p>La báscula es un instrumento utilizado para medir masas o pesos de objetos.</p>
-          <p>Se coloca el objeto sobre la báscula y se lee la masa en la unidad correspondiente, como kilogramos o gramos.</p>
-        </sub-sub-section>
-
+        <math-exercises data-title="Ejercicios de Instrumentos de medición de longitud">
+          <math-exercise>
+            <p>1. Mide la longitud de tu escritorio utilizando una regla graduada en centímetros.</p>
+          </math-exercise>
+          <math-exercise>
+            <p>2. Mide la distancia entre dos puntos de tu salón de clases utilizando una cinta métrica.</p>
+          </math-exercise>
+          <math-exercise>
+            <p>3. Compara las longitudes medidas con diferentes instrumentos y analiza cuál es más precisa.</p>
+          </math-exercise>
+        </math-exercises>
       </sub-section>
-
-
-
-
     </section>
 
-    - Geometría y datos iniciales
-    <section id="capitulo-01-apartado-19-geometria-y-datos-iniciales" data-title="Geometría y datos iniciales">
-      <p>En este apartado se estudian conceptos básicos de geometría y cómo utilizar datos iniciales para resolver problemas geométricos.</p>
 
+    <!-- - Geometría y datos iniciales-->
+    <section id="capitulo-01-apartado-19-geometria-y-datos-iniciales" data-title="Geometría y datos iniciales">
       <!--- **19. Reconocimiento y clasificación de figuras planas y cuerpos**-->
       <sub-section id="capitulo-01-apartado-19-reconocimiento-y-clasificacion-de-figuras-planas-y-cuerpos" data-title="Reconocimiento y clasificación de figuras planas y cuerpos" class="tema in-one-page">
-        <p>Para reconocer y clasificar figuras planas y cuerpos geométricos, se deben observar sus propiedades, como el número de lados, vértices y caras.</p>
-        <p>Por ejemplo, un triángulo tiene tres lados y tres vértices, mientras que un cubo tiene seis caras cuadradas y ocho vértices.</p>
+        <p>Una figura plana es una que se puede dibujar en papel y no tiene grosor. Por ejemplo, una figura plana puede ser un cuadrado.</p>
+        <p>Un cuerpo es aquella figura que sí tiene grosor. Sí se puede dibujar, pero termina siendo una representación de la figura. Un ejemplo sería una mochila.</p>
+        <p>En matemáticas se estudian figuras sencillas que se pueden dibujar con líneas rectas o curvas sencillas.</p>
+
 
         <sub-sub-section id="capitulo-01-apartado-19-figuras-planas" data-title="Figuras planas">
           <p>Las figuras planas son aquellas que tienen solo dos dimensiones: largo y ancho. Son aquellas que se encuentran en un solo plano y no tienen volumen. Por ejemplo, todo lo que puedas dibujar en una hoja de papel es una figura plana.</p>
-          <p>Ejemplos incluyen triángulos, cuadrados, rectángulos y círculos.</p>
-          <math-figure id="figura-triangulo" data-title="Triángulo">
-            <math>
-              <mi>A</mi><mo>&#x2212;</mo><mi>B</mi><mo>&#x2212;</mo><mi>C</mi>
-            </math>
-            <p>Triángulo con vértices A, B y C.</p>
+          <p>Las figuras planas se pueden clasificar según el número de lados que tengan. Por ejemplo, los triángulos tienen tres lados, los cuadrados y rectángulos tienen cuatro lados, y los círculos no tienen lados.</p>
+          <p>Algunas figuras planas comunes incluyen:</p>
+          <ul>
+            <li>Triángulo: tiene tres lados.</li>
+            <li>Cuadrado: tiene cuatro lados iguales y ángulos rectos.</li>
+            <li>Rectángulo: tiene cuatro lados, con lados opuestos iguales y ángulos rectos.</li>
+            <li>Círculo: no tiene lados, solo un borde curvo.</li>
+          </ul>
+          <p>Cuando tienes figuras planas formadas por líneas, a las líneas se les llama lados y a los puntos donde se encuentran se les llama vértices. Por ejemplo, un triángulo tiene tres lados y tres vértices, mientras que un cuadrado tiene cuatro lados y cuatro vértices.</p>
+          <math-figure id="figura-triangulo" data-title="Triángulo con vértices A,B,C">
+            <svg viewBox="0 0 300 260" style="width: 100%; max-width: 300px; height: auto; display: block; margin: 0 auto; font-family: Arial, sans-serif;">
+              
+              <!-- Cuerpo del triángulo -->
+              <polygon points="150,40 45,215 255,215" fill="#e3f2fd" stroke="#1565c0" stroke-width="3" stroke-linejoin="round"/>
+
+              <!-- Arcos interiores de los ángulos -->
+              <path d="M 137 61 A 25 25 0 0 0 163 61" fill="none" stroke="#1976d2" stroke-width="1.5"/>
+              <path d="M 70 215 A 25 25 0 0 0 58 193" fill="none" stroke="#1976d2" stroke-width="1.5"/>
+              <path d="M 242 193 A 25 25 0 0 0 230 215" fill="none" stroke="#1976d2" stroke-width="1.5"/>
+
+              <!-- Puntos de los vértices -->
+              <circle cx="150" cy="40" r="4.5" fill="#d32f2f"/>
+              <circle cx="45" cy="215" r="4.5" fill="#d32f2f"/>
+              <circle cx="255" cy="215" r="4.5" fill="#d32f2f"/>
+
+              <!-- Etiquetas de los vértices A, B, C -->
+              <text x="150" y="25" font-size="18" font-weight="bold" fill="#1a237e" text-anchor="middle">A</text>
+              <text x="28" y="226" font-size="18" font-weight="bold" fill="#1a237e" text-anchor="middle">B</text>
+              <text x="272" y="226" font-size="18" font-weight="bold" fill="#1a237e" text-anchor="middle">C</text>
+
+            </svg>
           </math-figure>
+
 
           <p>Otro ejemplo de figura plana es el cuadrado, que tiene cuatro lados iguales y cuatro vértices.</p>
 
-          <math-figure id="figura-cuadrado" data-title="Cuadrado">
-            <svg>
-              <rect x="0" y="0" width="100" height="100" />
-              <line x1="0" y1="0" x2="100" y2="0" stroke="black" />
-              <line x1="100" y1="0" x2="100" y2="100" stroke="black" />
-              <line x1="100" y1="100" x2="0" y2="100" stroke="black" />
-              <line x1="0" y1="100" x2="0" y2="0" stroke="black" />
-              <!--Vértices A,B,C, D-->
-              <circle cx="0" cy="-10" r="2" fill="black" />
-              <circle cx="100" cy="0" r="2" fill="black" />
-              <circle cx="100" cy="100" r="2" fill="black" />
-              <circle cx="0" cy="100" r="2" fill="black" />
-              <text x="0" y="-15" font-size="10" fill="black">A</text>
-              <text x="100" y="-15" font-size="10" fill="black">B</text>
-              <text x="100" y="105" font-size="10" fill="black">C</text>
-              <text x="0" y="105" font-size="10" fill="black">D</text>
+          <math-figure id="figura-cuadrado" data-title="Cuadrado con vértices A, B, C y D">
+            <svg viewBox="0 0 280 280" style="width: 100%; max-width: 280px; height: auto; display: block; margin: 0 auto; font-family: Arial, sans-serif;">
+              
+              <!-- Cuerpo del cuadrado -->
+              <rect x="55" y="55" width="170" height="170" fill="#e8f5e9" stroke="#2e7d32" stroke-width="3" stroke-linejoin="round"/>
+
+              <!-- Marcas de ángulos rectos (90°) en cada esquina -->
+              <path d="M 55 73 H 73 V 55" fill="none" stroke="#388e3c" stroke-width="1.5"/>
+              <path d="M 207 55 V 73 H 225" fill="none" stroke="#388e3c" stroke-width="1.5"/>
+              <path d="M 225 207 H 207 V 225" fill="none" stroke="#388e3c" stroke-width="1.5"/>
+              <path d="M 73 225 V 207 H 55" fill="none" stroke="#388e3c" stroke-width="1.5"/>
+
+              <!-- Puntos de los vértices -->
+              <circle cx="55" cy="55" r="4.5" fill="#d32f2f"/>
+              <circle cx="225" cy="55" r="4.5" fill="#d32f2f"/>
+              <circle cx="225" cy="225" r="4.5" fill="#d32f2f"/>
+              <circle cx="55" cy="225" r="4.5" fill="#d32f2f"/>
+
+              <!-- Etiquetas de los vértices A, B, C y D -->
+              <text x="38" y="45" font-size="18" font-weight="bold" fill="#1b5e20" text-anchor="middle">A</text>
+              <text x="242" y="45" font-size="18" font-weight="bold" fill="#1b5e20" text-anchor="middle">B</text>
+              <text x="242" y="242" font-size="18" font-weight="bold" fill="#1b5e20" text-anchor="middle">C</text>
+              <text x="38" y="242" font-size="18" font-weight="bold" fill="#1b5e20" text-anchor="middle">D</text>
 
             </svg>
-            <p>Cuadrado con vértices A, B, C y D.</p>
           </math-figure>
+
           
         </sub-sub-section>
         
@@ -1226,17 +2225,40 @@ EN PROCESO
           <p>Los cuerpos geométricos son aquellos que tienen tres dimensiones: largo, ancho y alto. Tienen volumen y ocupan espacio.</p>
           <p>Ejemplos incluyen cubos, esferas, prismas y pirámides.</p>
           <math-figure id="figura-cubo" data-title="Cubo">
-            <svg>
-              <rect x="20" y="20" width="60" height="60" stroke="black" fill="none" />
-              <line x1="20" y1="20" x2="40" y2="0" stroke="black" />
-              <line x1="80" y1="20" x2="100" y2="0" stroke="black" />
-              <line x1="100" y1="0" x2="40" y2="0" stroke="black" />
-              <line x1="100" y1="0" x2="100" y2="60" stroke="black" />
-              <line x1="100" y1="60" x2="80" y2="80" stroke="black" />
-              <line x1="80" y1="80" x2="20" y2="80" stroke="black" />
-              <line x1="20" y1="80" x2="20" y2="20" stroke="black" />
+            <svg viewBox="0 0 300 290" style="width: 100%; max-width: 300px; height: auto; display: block; margin: 0 auto; font-family: Arial, sans-serif;">
+              
+              <!-- Caras visibles con tonos suaves para dar volumen 3D -->
+              <!-- Cara superior -->
+              <polygon points="60,95 115,45 245,45 190,95" fill="#bbdefb" stroke="none"/>
+              <!-- Cara lateral derecha -->
+              <polygon points="190,95 245,45 245,175 190,225" fill="#90caf9" stroke="none"/>
+              <!-- Cara frontal -->
+              <rect x="60" y="95" width="130" height="130" fill="#e3f2fd" stroke="none"/>
+
+              <!-- Aristas ocultas (líneas punteadas interiores) -->
+              <line x1="115" y1="45" x2="115" y2="175" stroke="#1565c0" stroke-width="2" stroke-dasharray="5 5"/>
+              <line x1="60" y1="225" x2="115" y2="175" stroke="#1565c0" stroke-width="2" stroke-dasharray="5 5"/>
+              <line x1="115" y1="175" x2="245" y2="175" stroke="#1565c0" stroke-width="2" stroke-dasharray="5 5"/>
+
+              <!-- Aristas visibles (contorno sólido) -->
+              <!-- Cuadrado frontal -->
+              <rect x="60" y="95" width="130" height="130" fill="none" stroke="#1565c0" stroke-width="3" stroke-linejoin="round"/>
+              <!-- Bordes exteriores posteriores -->
+              <polyline points="60,95 115,45 245,45 245,175 190,225" fill="none" stroke="#1565c0" stroke-width="3" stroke-linejoin="round"/>
+              <!-- Arista superior derecha -->
+              <line x1="190" y1="95" x2="245" y2="45" stroke="#1565c0" stroke-width="3" stroke-linecap="round"/>
+
+              <!-- Puntos en los 8 vértices -->
+              <circle cx="60" cy="95" r="4" fill="#d32f2f"/>
+              <circle cx="190" cy="95" r="4" fill="#d32f2f"/>
+              <circle cx="190" cy="225" r="4" fill="#d32f2f"/>
+              <circle cx="60" cy="225" r="4" fill="#d32f2f"/>
+              <circle cx="115" cy="45" r="4" fill="#d32f2f"/>
+              <circle cx="245" cy="45" r="4" fill="#d32f2f"/>
+              <circle cx="245" cy="175" r="4" fill="#d32f2f"/>
+              <circle cx="115" cy="175" r="3.5" fill="#d32f2f" opacity="0.7"/>
+
             </svg>
-            <p>Cubo con vértices A, B, C, D, E, F, G y H.</p>
           </math-figure>
 
           <p>El cubo es un ejemplo de cuerpo geométrico con seis caras cuadradas, doce aristas y ocho vértices.</p>
@@ -1244,11 +2266,136 @@ EN PROCESO
 
           <p>Otro ejemplo de cuerpo geométrico es la esfera, que tiene todos sus puntos de la superficie a la misma distancia del centro y no tiene aristas ni vértices.</p>
           <math-figure id="figura-esfera" data-title="Esfera">
-            <svg>
-              <circle cx="50" cy="50" r="40" stroke="black" fill="none" />
+            <svg viewBox="0 0 280 280" style="width: 100%; max-width: 280px; height: auto; display: block; margin: 0 auto; font-family: Arial, sans-serif;">
+              
+              <!-- Sombra proyectada en la base -->
+              <ellipse cx="140" cy="242" rx="75" ry="12" fill="#cfd8dc"/>
+
+              <!-- Cuerpo base de la esfera (color sólido) -->
+              <circle cx="140" cy="135" r="95" fill="#90caf9" stroke="#1565c0" stroke-width="3"/>
+
+              <!-- Capas de luz y brillo para efecto 3D sin usar <defs> -->
+              <circle cx="122" cy="115" r="68" fill="#bbdefb"/>
+              <circle cx="108" cy="100" r="42" fill="#e3f2fd"/>
+              <ellipse cx="95" cy="85" rx="18" ry="11" transform="rotate(-35 95 85)" fill="#ffffff"/>
+
+              <!-- Contorno exterior limpio encima -->
+              <circle cx="140" cy="135" r="95" fill="none" stroke="#1565c0" stroke-width="3"/>
+
+              <!-- Línea trasera punteada (mitad oculta del ecuador) -->
+              <path d="M 45 135 A 95 28 0 0 1 235 135" fill="none" stroke="#1565c0" stroke-width="2" stroke-dasharray="5 5"/>
+
+              <!-- Línea delantera continua (mitad visible del ecuador) -->
+              <path d="M 45 135 A 95 28 0 0 0 235 135" fill="none" stroke="#1565c0" stroke-width="2.5"/>
+
+              <!-- Centro y radio de referencia -->
+              <circle cx="140" cy="135" r="4" fill="#d32f2f"/>
+              <line x1="140" y1="135" x2="235" y2="135" stroke="#d32f2f" stroke-width="2" stroke-dasharray="4 3"/>
+              <text x="188" y="128" font-size="14" font-weight="bold" fill="#b71c1c" text-anchor="middle">r</text>
+
             </svg>
-            <p>Esfera con centro O y radio r.</p>
           </math-figure>
+
+          <p>La figura siguiente muestra una pirámide cuadrangular con sus aristas visibles y ocultas, así como los vértices destacados.</p>
+
+          <math-figure id="figura-piramide" data-title="Pirámide cuadrangular">
+            <svg viewBox="0 0 280 280" style="width: 100%; max-width: 280px; height: auto; display: block; margin: 0 auto; font-family: Arial, sans-serif;">
+              
+              <!-- Caras visibles con diferentes tonos para efecto 3D -->
+              <!-- Cara triangular frontal -->
+              <polygon points="140,35 45,220 185,235" fill="#e3f2fd" stroke="none"/>
+              <!-- Cara triangular lateral derecha -->
+              <polygon points="140,35 185,235 235,185" fill="#90caf9" stroke="none"/>
+
+              <!-- Aristas ocultas de la base y cara trasera (punteadas) -->
+              <line x1="45" y1="220" x2="95" y2="170" stroke="#1565c0" stroke-width="2" stroke-dasharray="5 5"/>
+              <line x1="95" y1="170" x2="235" y2="185" stroke="#1565c0" stroke-width="2" stroke-dasharray="5 5"/>
+              <line x1="140" y1="35" x2="95" y2="170" stroke="#1565c0" stroke-width="2" stroke-dasharray="5 5"/>
+
+              <!-- Aristas visibles (contorno sólido) -->
+              <!-- Contorno exterior de la pirámide -->
+              <polygon points="140,35 45,220 185,235 235,185" fill="none" stroke="#1565c0" stroke-width="3" stroke-linejoin="round"/>
+              <!-- Arista frontal central -->
+              <line x1="140" y1="35" x2="185" y2="235" stroke="#1565c0" stroke-width="3" stroke-linecap="round"/>
+
+              <!-- Puntos en los 5 vértices -->
+              <!-- Cúspide / Ápice -->
+              <circle cx="140" cy="35" r="4.5" fill="#d32f2f"/>
+              <!-- Vértices de la base -->
+              <circle cx="45" cy="220" r="4" fill="#d32f2f"/>
+              <circle cx="185" cy="235" r="4" fill="#d32f2f"/>
+              <circle cx="235" cy="185" r="4" fill="#d32f2f"/>
+              <circle cx="95" cy="170" r="3.5" fill="#d32f2f" opacity="0.7"/>
+
+            </svg>
+          </math-figure>
+
+          <p>La figura siguiente muestra un poliedro (dodecaedro) con sus caras visibles y ocultas, representadas mediante distintos tonos y líneas punteadas para dar un efecto tridimensional.</p>
+
+          <math-figure id="figura-poliedro" data-title="Poliedro (Dodecaedro)">
+            <svg viewBox="0 0 280 280" style="width: 100%; max-width: 280px; height: auto; display: block; margin: 0 auto; font-family: Arial, sans-serif;">
+              
+              <!-- Caras visibles con distintos tonos para dar efecto 3D -->
+              <!-- Cara central (pentágono frontal) -->
+              <polygon points="140,86 191,123 172,184 108,184 89,123" fill="#e3f2fd"/>
+              <!-- Cara superior -->
+              <polygon points="140,35 198,68 191,123 140,86 89,123 82,68" fill="#bbdefb"/>
+              <!-- Cara superior derecha -->
+              <polygon points="198,68 242,126 221,182 172,184 191,123" fill="#90caf9"/>
+              <!-- Cara inferior derecha -->
+              <polygon points="221,182 182,236 140,245 108,184 172,184" fill="#64b5f6"/>
+              <!-- Cara inferior izquierda -->
+              <polygon points="108,184 140,245 98,236 59,182 89,123" fill="#90caf9"/>
+              <!-- Cara superior izquierda -->
+              <polygon points="82,68 89,123 59,182 38,126" fill="#bbdefb"/>
+
+              <!-- Aristas ocultas posteriores (líneas punteadas) -->
+              <g stroke="#1565c0" stroke-width="1.8" stroke-dasharray="4 4" fill="none">
+                <line x1="140" y1="35" x2="140" y2="95"/>
+                <line x1="38" y1="126" x2="96" y2="128"/>
+                <line x1="242" y1="126" x2="184" y2="128"/>
+                <line x1="98" y1="236" x2="114" y2="182"/>
+                <line x1="182" y1="236" x2="166" y2="182"/>
+                <polygon points="140,95 184,128 166,182 114,182 96,128"/>
+              </g>
+
+              <!-- Aristas visibles (contorno sólido) -->
+              <g stroke="#1565c0" stroke-width="2.5" stroke-linejoin="round" fill="none">
+                <!-- Pentágono frontal -->
+                <polygon points="140,86 191,123 172,184 108,184 89,123"/>
+                <!-- Contorno exterior (decágono) -->
+                <polygon points="140,35 198,68 242,126 221,182 182,236 140,245 98,236 59,182 38,126 82,68"/>
+                <!-- Aristas que conectan el pentágono central con el borde exterior -->
+                <line x1="140" y1="86" x2="140" y2="35"/>
+                <line x1="191" y1="123" x2="242" y2="126"/>
+                <line x1="172" y1="184" x2="182" y2="236"/>
+                <line x1="108" y1="184" x2="98" y2="236"/>
+                <line x1="89" y1="123" x2="38" y2="126"/>
+              </g>
+
+              <!-- Puntos en los vértices visibles -->
+              <g fill="#d32f2f">
+                <circle cx="140" cy="86" r="3.5"/>
+                <circle cx="191" cy="123" r="3.5"/>
+                <circle cx="172" cy="184" r="3.5"/>
+                <circle cx="108" cy="184" r="3.5"/>
+                <circle cx="89" cy="123" r="3.5"/>
+                <circle cx="140" cy="35" r="3.5"/>
+                <circle cx="198" cy="68" r="3.5"/>
+                <circle cx="242" cy="126" r="3.5"/>
+                <circle cx="221" cy="182" r="3.5"/>
+                <circle cx="182" cy="236" r="3.5"/>
+                <circle cx="140" cy="245" r="3.5"/>
+                <circle cx="98" cy="236" r="3.5"/>
+                <circle cx="59" cy="182" r="3.5"/>
+                <circle cx="38" cy="126" r="3.5"/>
+                <circle cx="82" cy="68" r="3.5"/>
+              </g>
+
+            </svg>
+          </math-figure>
+
+
         </sub-sub-section>
 
       </sub-section>
@@ -1258,38 +2405,181 @@ EN PROCESO
         <p>Los pictogramas y las tablas son herramientas para representar información de manera visual y organizada.</p>
         <p>Un pictograma utiliza imágenes o símbolos para representar datos, mientras que una tabla organiza los datos en filas y columnas.</p>
         <p>Ejemplo de un pictograma que representa la cantidad de frutas consumidas en una semana:</p>
-        <math-figure id="figura-pictograma-frutas" data-title="Pictograma de frutas">
-          <svg>
-            <rect x="10" y="40" width="20" height="10" stroke="black" fill="none" />
-            <rect x="40" y="30" width="20" height="20" stroke="black" fill="none" />
-            <rect x="70" y="20" width="20" height="30" stroke="black" fill="none" />
+        <math-figure id="figura-pictograma" data-title="Pictograma: Frutas favoritas del grupo">
+          <svg viewBox="0 0 540 360" style="width: 100%; max-width: 540px; height: auto; display: block; margin: 0 auto; font-family: Arial, sans-serif;">
+            
+            <!-- Fondo y borde de la tabla -->
+            <rect x="10" y="10" width="520" height="340" rx="10" fill="#ffffff" stroke="#1565c0" stroke-width="2.5"/>
+
+            <!-- Encabezado de la tabla -->
+            <path d="M 10 20 Q 10 10 20 10 H 520 Q 530 10 530 20 V 55 H 10 Z" fill="#1565c0"/>
+            <text x="90" y="38" font-size="15" font-weight="bold" fill="#ffffff" text-anchor="middle">Fruta</text>
+            <text x="330" y="38" font-size="15" font-weight="bold" fill="#ffffff" text-anchor="middle">Cantidad de alumnos</text>
+
+            <!-- Línea divisoria vertical -->
+            <line x1="170" y1="10" x2="170" y2="290" stroke="#1565c0" stroke-width="2"/>
+
+            <!-- FILA 1: MANZANA (4 dibujos = 8 alumnos) -->
+            <line x1="10" y1="113" x2="530" y2="113" stroke="#bbdefb" stroke-width="1.5"/>
+            <text x="90" y="90" font-size="15" font-weight="bold" fill="#333333" text-anchor="middle">Manzana</text>
+            
+            <!-- 4 Caritas felices (cada una vale 2 alumnos) -->
+            <g transform="translate(215, 84)">
+              <circle r="16" fill="#ffd54f" stroke="#f57f17" stroke-width="2"/>
+              <circle cx="-5" cy="-4" r="2" fill="#333"/>
+              <circle cx="5" cy="-4" r="2" fill="#333"/>
+              <path d="M -6 4 Q 0 11 6 4" fill="none" stroke="#333" stroke-width="2" stroke-linecap="round"/>
+            </g>
+            <g transform="translate(265, 84)">
+              <circle r="16" fill="#ffd54f" stroke="#f57f17" stroke-width="2"/>
+              <circle cx="-5" cy="-4" r="2" fill="#333"/>
+              <circle cx="5" cy="-4" r="2" fill="#333"/>
+              <path d="M -6 4 Q 0 11 6 4" fill="none" stroke="#333" stroke-width="2" stroke-linecap="round"/>
+            </g>
+            <g transform="translate(315, 84)">
+              <circle r="16" fill="#ffd54f" stroke="#f57f17" stroke-width="2"/>
+              <circle cx="-5" cy="-4" r="2" fill="#333"/>
+              <circle cx="5" cy="-4" r="2" fill="#333"/>
+              <path d="M -6 4 Q 0 11 6 4" fill="none" stroke="#333" stroke-width="2" stroke-linecap="round"/>
+            </g>
+            <g transform="translate(365, 84)">
+              <circle r="16" fill="#ffd54f" stroke="#f57f17" stroke-width="2"/>
+              <circle cx="-5" cy="-4" r="2" fill="#333"/>
+              <circle cx="5" cy="-4" r="2" fill="#333"/>
+              <path d="M -6 4 Q 0 11 6 4" fill="none" stroke="#333" stroke-width="2" stroke-linecap="round"/>
+            </g>
+
+            <!-- FILA 2: PLÁTANO (3 dibujos = 6 alumnos) -->
+            <line x1="10" y1="172" x2="530" y2="172" stroke="#bbdefb" stroke-width="1.5"/>
+            <text x="90" y="148" font-size="15" font-weight="bold" fill="#333333" text-anchor="middle">Plátano</text>
+
+            <g transform="translate(215, 142)">
+              <circle r="16" fill="#ffd54f" stroke="#f57f17" stroke-width="2"/>
+              <circle cx="-5" cy="-4" r="2" fill="#333"/>
+              <circle cx="5" cy="-4" r="2" fill="#333"/>
+              <path d="M -6 4 Q 0 11 6 4" fill="none" stroke="#333" stroke-width="2" stroke-linecap="round"/>
+            </g>
+            <g transform="translate(265, 142)">
+              <circle r="16" fill="#ffd54f" stroke="#f57f17" stroke-width="2"/>
+              <circle cx="-5" cy="-4" r="2" fill="#333"/>
+              <circle cx="5" cy="-4" r="2" fill="#333"/>
+              <path d="M -6 4 Q 0 11 6 4" fill="none" stroke="#333" stroke-width="2" stroke-linecap="round"/>
+            </g>
+            <g transform="translate(315, 142)">
+              <circle r="16" fill="#ffd54f" stroke="#f57f17" stroke-width="2"/>
+              <circle cx="-5" cy="-4" r="2" fill="#333"/>
+              <circle cx="5" cy="-4" r="2" fill="#333"/>
+              <path d="M -6 4 Q 0 11 6 4" fill="none" stroke="#333" stroke-width="2" stroke-linecap="round"/>
+            </g>
+
+            <!-- FILA 3: UVA (5 dibujos = 10 alumnos) -->
+            <line x1="10" y1="231" x2="530" y2="231" stroke="#bbdefb" stroke-width="1.5"/>
+            <text x="90" y="207" font-size="15" font-weight="bold" fill="#333333" text-anchor="middle">Uva</text>
+
+            <g transform="translate(215, 201)">
+              <circle r="16" fill="#ffd54f" stroke="#f57f17" stroke-width="2"/>
+              <circle cx="-5" cy="-4" r="2" fill="#333"/>
+              <circle cx="5" cy="-4" r="2" fill="#333"/>
+              <path d="M -6 4 Q 0 11 6 4" fill="none" stroke="#333" stroke-width="2" stroke-linecap="round"/>
+            </g>
+            <g transform="translate(265, 201)">
+              <circle r="16" fill="#ffd54f" stroke="#f57f17" stroke-width="2"/>
+              <circle cx="-5" cy="-4" r="2" fill="#333"/>
+              <circle cx="5" cy="-4" r="2" fill="#333"/>
+              <path d="M -6 4 Q 0 11 6 4" fill="none" stroke="#333" stroke-width="2" stroke-linecap="round"/>
+            </g>
+            <g transform="translate(315, 201)">
+              <circle r="16" fill="#ffd54f" stroke="#f57f17" stroke-width="2"/>
+              <circle cx="-5" cy="-4" r="2" fill="#333"/>
+              <circle cx="5" cy="-4" r="2" fill="#333"/>
+              <path d="M -6 4 Q 0 11 6 4" fill="none" stroke="#333" stroke-width="2" stroke-linecap="round"/>
+            </g>
+            <g transform="translate(365, 201)">
+              <circle r="16" fill="#ffd54f" stroke="#f57f17" stroke-width="2"/>
+              <circle cx="-5" cy="-4" r="2" fill="#333"/>
+              <circle cx="5" cy="-4" r="2" fill="#333"/>
+              <path d="M -6 4 Q 0 11 6 4" fill="none" stroke="#333" stroke-width="2" stroke-linecap="round"/>
+            </g>
+            <g transform="translate(415, 201)">
+              <circle r="16" fill="#ffd54f" stroke="#f57f17" stroke-width="2"/>
+              <circle cx="-5" cy="-4" r="2" fill="#333"/>
+              <circle cx="5" cy="-4" r="2" fill="#333"/>
+              <path d="M -6 4 Q 0 11 6 4" fill="none" stroke="#333" stroke-width="2" stroke-linecap="round"/>
+            </g>
+
+            <!-- FILA 4: FRESA (2 dibujos = 4 alumnos) -->
+            <text x="90" y="266" font-size="15" font-weight="bold" fill="#333333" text-anchor="middle">Fresa</text>
+
+            <g transform="translate(215, 260)">
+              <circle r="16" fill="#ffd54f" stroke="#f57f17" stroke-width="2"/>
+              <circle cx="-5" cy="-4" r="2" fill="#333"/>
+              <circle cx="5" cy="-4" r="2" fill="#333"/>
+              <path d="M -6 4 Q 0 11 6 4" fill="none" stroke="#333" stroke-width="2" stroke-linecap="round"/>
+            </g>
+            <g transform="translate(265, 260)">
+              <circle r="16" fill="#ffd54f" stroke="#f57f17" stroke-width="2"/>
+              <circle cx="-5" cy="-4" r="2" fill="#333"/>
+              <circle cx="5" cy="-4" r="2" fill="#333"/>
+              <path d="M -6 4 Q 0 11 6 4" fill="none" stroke="#333" stroke-width="2" stroke-linecap="round"/>
+            </g>
+
+            <!-- LEYENDA / ESCALA INFERIOR -->
+            <rect x="10" y="290" width="520" height="60" rx="0" fill="#e3f2fd"/>
+            <line x1="10" y1="290" x2="530" y2="290" stroke="#1565c0" stroke-width="2"/>
+            
+            <!-- Ícono de escala -->
+            <g transform="translate(155, 320)">
+              <circle r="13" fill="#ffd54f" stroke="#f57f17" stroke-width="2"/>
+              <circle cx="-4" cy="-3" r="1.6" fill="#333"/>
+              <circle cx="4" cy="-3" r="1.6" fill="#333"/>
+              <path d="M -5 3 Q 0 9 5 3" fill="none" stroke="#333" stroke-width="1.6" stroke-linecap="round"/>
+            </g>
+            <text x="180" y="325" font-size="15" font-weight="bold" fill="#0d47a1">Clave: Cada carita representa 2 alumnos</text>
+
           </svg>
-          <p>Cada rectángulo representa la cantidad de frutas consumidas: manzanas, plátanos y naranjas.</p>
         </math-figure>
 
-        <p>Ejemplo de una tabla que representa la cantidad de frutas consumidas en una semana:</p>
+
+        <p>La siguiente tabla muestra la cantidad de dibujos de cada fruta y el total de alumnos representados por cada carita:</p>
         <table>
           <thead>
             <tr>
               <th>Fruta</th>
-              <th>Cantidad</th>
+              <th>Cantidad de dibujos (caritas)</th>
+              <th>Total de alumnos (cada carita = 2)</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td>Manzanas</td>
+              <td>Manzana</td>
+              <td>4</td>
+              <td>8</td>
+            </tr>
+            <tr>
+              <td>Plátano</td>
+              <td>3</td>
+              <td>6</td>
+            </tr>
+            <tr>
+              <td>Uva</td>
+              <td>5</td>
               <td>10</td>
             </tr>
             <tr>
-              <td>Plátanos</td>
-              <td>15</td>
-            </tr>
-            <tr>
-              <td>Naranjas</td>
-              <td>20</td>
+              <td>Fresa</td>
+              <td>2</td>
+              <td>4</td>
             </tr>
           </tbody>
+          <tfoot>
+            <tr>
+              <th>Total</th>
+              <th>14</th>
+              <th>28</th>
+            </tr>
+          </tfoot>
         </table>
+
       </sub-section>
 
 
@@ -1303,10 +2593,20 @@ EN PROCESO
 
     <!--- Aritmética y divisibilidad-->
     <section id="capitulo-01-apartado-01-aritmetica-y-divisibilidad" data-title="Aritmética y divisibilidad">
-      <!--- Contenido de aritmética y divisibilidad -->
-      <p>La aritmética estudia las operaciones con números: suma, resta, multiplicación y división. La divisibilidad se refiere a cuándo un número puede dividirse exactamente entre otro.</p>
-      <p>Por ejemplo, 12 es divisible entre 3 porque 12 ÷ 3 = 4, que es un número entero.</p>
 
+      <sub-section data-title="¿Qué es la aritmética?" id="capitulo-01-apartado-02-que-es-la-aritmetica" class="tema in-one-page">
+        <p>La aritmética es la rama de las matemáticas que se encarga del estudio de los números y las operaciones básicas entre ellos: suma, resta, multiplicación y división.</p>
+        <p>Ejemplos de temas que estudia la aritmética:</p>
+        <ul>
+          <li>Suma y resta de números naturales.</li>
+          <li>Multiplicación y división de números naturales.</li>
+          <li>Propiedades de las operaciones aritméticas.</li>
+          <li>Fracciones y decimales.</li>
+          <li>Problemas de aplicación de las operaciones básicas.</li>
+        </ul>
+      </sub-section>
+
+      
       <!--- Divisibilidad y números primos -->
       <sub-section id="capitulo-01-apartado-03-divisibilidad-y-n-meros-primos" data-title="Divisibilidad y números primos" class="tema in-one-page">
         <p>Un número es divisible entre otro si la división da un entero sin residuo.</p>
@@ -1340,8 +2640,50 @@ EN PROCESO
             </tr>
           </tbody>
         </table>
-        <p>Un número primo tiene exactamente dos divisores positivos: 
-        1 y él mismo. El 1 no es primo.</p>
+
+        <math-definition data-title="Definición de número primo">
+          <p>Un número primo es aquel que tiene exactamente dos divisores positivos: 1 y él mismo.</p> 
+          <p>Ejemplos de números primos incluyen 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, etc.</p>
+        </math-definition>
+
+        <math-examples data-title="Ejemplos de números primos">
+          <math-example>
+            <p>2 es primo porque sus únicos divisores positivos son 1 y 2.</p>
+          </math-example>
+          <math-example>
+            <p>3 es primo porque sus únicos divisores positivos son 1 y 3.</p>
+          </math-example>
+          <math-example>
+            <p>5 es primo porque sus únicos divisores positivos son 1 y 5.</p>
+          </math-example>
+        </math-examples>
+
+        <p>Los divisores de un número se conocen a través de las tablas de multiplicar. Por ejemplo, para saber cuáles son los divisores de 12, se revisan los números que multiplicados entre sí dan 12:</p>
+        <p>
+        $$\begin{array}{rclcr}
+        1 & \times & 12 & = & 12 \\
+        2 & \times & 6 & = & 12 \\
+        3 & \times & 4 & = & 12
+        \end{array}$$
+        Por lo tanto, los divisores de 12 son 1, 2, 3, 4, 6 y 12.</p>
+
+        <math-exercises data-title="Ejercicios sobre divisores">
+          <math-exercise>
+            <p>Encuentra todos los divisores de 15.</p>
+          </math-exercise>
+          <math-exercise>
+            <p>Encuentra todos los divisores de 20.</p>
+          </math-exercise>
+        </math-exercises>
+
+        <math-exercises data-title="Ejercicios sobre números primos">
+          <math-exercise>
+            <p>Determina si 7 es un número primo.</p>
+          </math-exercise>
+          <math-exercise>
+            <p>Determina si 9 es un número primo.</p>
+          </math-exercise>
+        </math-exercises>
       </sub-section>
 
       <!--- Mínimo común múltiplo -->
