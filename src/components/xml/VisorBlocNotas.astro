@@ -440,7 +440,7 @@ const {
     }
 
     /** Divide el árbol renderizado en bloques de contenido y conserva íntegros los .in-one-page. */
-    function buildNotepadSheets() {
+    async function buildNotepadSheets() {
       let rootContainer = rawSource!.firstElementChild as HTMLElement | null;
       if (
         rootContainer &&
@@ -514,6 +514,7 @@ const {
         parent.appendChild(clone);
       };
 
+      let processedBlocks = 0;
       for (const block of blocks) {
         if (block.structural && active.body.children.length) startNewSheet();
         appendBlock(block);
@@ -524,6 +525,12 @@ const {
           appendBlock(block);
         }
         if (block.keepTogether) startNewSheet();
+
+        // Cede el hilo principal periódicamente para que el navegador pueda pintar y responder.
+        // La paginación y sus medidas siguen siendo las mismas, solo se reparten entre fotogramas.
+        if (++processedBlocks % 80 === 0) {
+          await new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
+        }
       }
 
       active.sheet.classList.remove('measuring-sheet');
@@ -573,7 +580,8 @@ const {
           }
 
           const heading = htmlEl.querySelector('h1, h2, h3, h4, strong');
-          const rawText = (htmlEl.innerText || '').replace(/\s+/g, ' ').trim();
+          // textContent evita disparar cálculos de layout como puede hacer innerText.
+          const rawText = (htmlEl.textContent || '').replace(/\s+/g, ' ').trim();
           const title = heading ? (heading.textContent || '').trim() : rawText.slice(0, 55) + '...';
           const snippet = rawText.slice(0, 130) + (rawText.length > 130 ? '...' : '');
 
@@ -906,49 +914,63 @@ const {
       }
     });
 
-    // Buscador en vivo con cards rectangulares
+    // Buscador en vivo con debounce para no filtrar el índice en cada pulsación.
+    let searchTimer: number | null = null;
     searchInput?.addEventListener('input', () => {
+      if (searchTimer !== null) window.clearTimeout(searchTimer);
+      searchTimer = window.setTimeout(() => {
       const query = searchInput.value.trim().toLowerCase();
       if (!searchList || !searchDropdown) return;
 
       if (query.length < 2) {
         searchDropdown.classList.add('hidden');
-        searchList.innerHTML = '';
+        searchList.replaceChildren();
         return;
       }
 
       const matches = searchIndex.filter(
         (item) => item.title.toLowerCase().includes(query) || item.snippet.toLowerCase().includes(query)
-      );
+      ).slice(0, 12);
 
       searchDropdown.classList.remove('hidden');
 
       if (matches.length === 0) {
-        searchList.innerHTML = `<p class="p-3 text-center text-xs text-stone-500">No se encontraron coincidencias para "${searchInput.value}".</p>`;
+        searchList.replaceChildren();
+        const empty = document.createElement('p');
+        empty.className = 'p-3 text-center text-xs text-stone-500';
+        empty.textContent = `No se encontraron coincidencias para "${searchInput.value}".`;
+        searchList.appendChild(empty);
         return;
       }
 
-      searchList.innerHTML = matches
-        .slice(0, 12)
-        .map(
-          (item) => `
-          <button
-            type="button"
-            data-jump-sheet="${item.sheetIndex}"
-            data-jump-id="${item.id}"
-            class="flex w-full flex-col gap-1 rounded-lg border border-stone-200 bg-stone-50/80 p-2.5 text-left transition hover:border-amber-400 hover:bg-amber-50/70"
-          >
-            <div class="flex items-center justify-between gap-2">
-              <span class="truncate text-xs font-bold text-amber-950">${item.title}</span>
-              <span class="shrink-0 rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-semibold text-amber-900">
-                Página ${item.sheetIndex + 1}
-              </span>
-            </div>
-            <p class="line-clamp-2 text-xs text-stone-600">${item.snippet}</p>
-          </button>
-        `
-        )
-        .join('');
+      const fragment = document.createDocumentFragment();
+      for (const item of matches) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.dataset.jumpSheet = String(item.sheetIndex);
+        button.dataset.jumpId = item.id;
+        button.className = 'flex w-full flex-col gap-1 rounded-lg border border-stone-200 bg-stone-50/80 p-2.5 text-left transition hover:border-amber-400 hover:bg-amber-50/70';
+
+        const row = document.createElement('div');
+        row.className = 'flex items-center justify-between gap-2';
+        const title = document.createElement('span');
+        title.className = 'truncate text-xs font-bold text-amber-950';
+        title.textContent = item.title;
+        const page = document.createElement('span');
+        page.className = 'shrink-0 rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-semibold text-amber-900';
+        page.textContent = `Página ${item.sheetIndex + 1}`;
+        row.appendChild(title);
+        row.appendChild(page);
+
+        const snippet = document.createElement('p');
+        snippet.className = 'line-clamp-2 text-xs text-stone-600';
+        snippet.textContent = item.snippet;
+        button.appendChild(row);
+        button.appendChild(snippet);
+        fragment.appendChild(button);
+      }
+      searchList.replaceChildren(fragment);
+      }, 120);
     });
 
     searchList?.addEventListener('click', (e: MouseEvent) => {

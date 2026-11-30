@@ -1,0 +1,150 @@
+---
+import { env } from 'cloudflare:workers';
+import { getProductBySlug } from '../features/products/db';
+import Layout from '../layouts/Layout.astro';
+
+const product = await getProductBySlug(env.DB, 'ejercicios-invierno-2026');
+const imagen_evento_url = 'https://ik.imagekit.io/b03zfm4wd/Im%C3%A1genes%20mates/ejercicios-invierno-2026';
+const precio = '$1,300 MXN';
+const productoUrl = product ? `/products/${product.slug}` : '#inscripcion';
+---
+
+<Layout
+  title="Ejercicios Matemáticos de Invierno 2026"
+  description="30 minutos diarios de retos matemáticos en vivo por Zoom. Ejercita tu mente y descubre el gusto de resolver problemas no triviales."
+>
+  <main class="bg-stone-50 text-slate-900">
+    <section class="relative isolate overflow-hidden">
+      <div class="absolute inset-0 -z-10 bg-gradient-to-br from-amber-50 via-stone-50 to-sky-100"></div>
+      <div class="mx-auto grid max-w-7xl items-center gap-12 px-6 py-16 sm:px-10 lg:grid-cols-[1.05fr_.95fr] lg:px-12 lg:py-24">
+        <div class="max-w-2xl">
+          <p class="mb-5 text-sm font-semibold uppercase tracking-[0.2em] text-teal-800">Una pausa diaria para pensar</p>
+          <h1 class="text-4xl font-semibold leading-tight tracking-tight sm:text-5xl lg:text-6xl">Ejercicios Matemáticos <span class="text-teal-800">de Invierno 2026</span></h1>
+          <p class="mt-6 max-w-xl text-lg leading-8 text-slate-600">Treinta minutos para enfrentarte a un reto, probar ideas y disfrutar ese momento en que una solución por fin aparece. Elige desde el inicio uno de los dos horarios fijos; si un día no puedes conectarte, tendrás acceso a la grabación.</p>
+          <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+            <a href="#inscripcion" class="inline-flex items-center justify-center rounded-full bg-teal-800 px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-teal-900/15 transition hover:bg-teal-900 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2">Quiero inscribirme</a>
+            <a href="#experiencia" class="inline-flex items-center justify-center rounded-full border border-slate-300 bg-white/70 px-7 py-3.5 text-sm font-semibold text-slate-700 transition hover:border-slate-400 hover:bg-white">Conoce la dinámica</a>
+          </div>
+          <p class="mt-5 text-sm text-slate-500">En línea por Zoom · 30 minutos diarios · Inscripción: {precio}</p>
+        </div>
+
+        <div class="relative mx-auto w-full max-w-xl">
+          <div class="absolute -inset-5 rounded-[2rem] bg-teal-900/5 blur-2xl"></div>
+          <div class="relative overflow-hidden rounded-[1.75rem] border border-white/80 bg-white p-3 shadow-2xl shadow-slate-900/10">
+            <img src={imagen_evento_url} alt="Material de los Ejercicios Matemáticos de Invierno" class="aspect-square w-full rounded-[1.25rem] object-cover" />
+            
+            <!-- <div class="absolute bottom-7 left-7 right-7 rounded-2xl border border-white/70 bg-white/90 p-5 shadow-lg backdrop-blur">
+              <p class="text-xs font-semibold uppercase tracking-[0.18em] text-teal-800">El reto de cada día</p>
+              <p class="mt-2 text-lg font-medium text-slate-900">Una idea breve. Un problema que vale la pena pensar.</p>
+            </div> -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="experiencia" class="mx-auto max-w-7xl px-6 py-16 sm:px-10 lg:px-12 lg:py-20">
+      <div class="grid gap-12 lg:grid-cols-[.8fr_1.2fr] lg:items-start">
+        <div>
+          <p class="text-sm font-semibold uppercase tracking-[0.2em] text-teal-800">La experiencia</p>
+          <h2 class="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">Pensar también se disfruta.</h2>
+          <p class="mt-5 leading-7 text-slate-600">Cada sesión propone un ejercicio matemático no trivial, explicado con claridad y presentado para que puedas entrarle a tu manera. El objetivo es ejercitar la mente y descubrir el gusto de avanzar por cuenta propia.</p>
+        </div>
+        <div class="grid gap-4 sm:grid-cols-3">
+          <article class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+            <p class="text-sm font-semibold text-teal-800">01 · Entiende</p>
+            <h3 class="mt-4 text-lg font-semibold">Una explicación breve</h3>
+            <p class="mt-2 text-sm leading-6 text-slate-600">Presentamos la idea y las herramientas necesarias para empezar.</p>
+          </article>
+          <article class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+            <p class="text-sm font-semibold text-teal-800">02 · Intenta</p>
+            <h3 class="mt-4 text-lg font-semibold">Quince minutos de reto</h3>
+            <p class="mt-2 text-sm leading-6 text-slate-600">Tiempo para ensayar estrategias, equivocarte y encontrar pistas.</p>
+          </article>
+          <article class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+            <p class="text-sm font-semibold text-teal-800">03 · Descubre</p>
+            <h3 class="mt-4 text-lg font-semibold">La satisfacción de resolver</h3>
+            <p class="mt-2 text-sm leading-6 text-slate-600">Cerramos compartiendo razonamientos y nuevas formas de mirar el problema.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-teal-950 text-white">
+      <div class="mx-auto grid max-w-7xl gap-8 px-6 py-14 sm:px-10 md:grid-cols-[.8fr_1.2fr] md:items-center lg:px-12">
+        <div>
+          <p class="text-sm font-semibold uppercase tracking-[0.2em] text-teal-300">Elige tu horario</p>
+          <h2 class="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">Un horario fijo para todo el curso.</h2>
+          <p class="mt-4 leading-7 text-teal-100/80">Al inscribirte, elige el grupo que mejor te acomode. Mantendrás ese mismo horario durante el curso para que podamos trabajar juntos cada día.</p>
+        </div>
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div class="rounded-2xl border border-white/15 bg-white/5 p-6">
+            <p class="text-sm text-teal-200">Grupo 1 · Hora CDMX</p>
+            <p class="mt-2 text-3xl font-semibold">11:00 a. m.</p>
+          </div>
+          <div class="rounded-2xl border border-white/15 bg-white/5 p-6">
+            <p class="text-sm text-teal-200">Grupo 2 · Hora CDMX</p>
+            <p class="mt-2 text-3xl font-semibold">7:00 p. m.</p>
+          </div>
+          <p class="text-sm leading-6 text-teal-100/80 sm:col-span-2">El horario elegido queda fijo; no es posible alternar entre los dos grupos. Si alguna vez no puedes asistir en vivo, podrás ponerte al día con la grabación de la sesión.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="border-y border-slate-200 bg-white">
+      <div class="mx-auto grid max-w-7xl gap-8 px-6 py-14 sm:px-10 md:grid-cols-3 lg:px-12">
+        <div><p class="text-sm text-slate-500">Formato</p><p class="mt-2 text-xl font-semibold">En vivo por Zoom</p></div>
+        <div><p class="text-sm text-slate-500">Horarios</p><p class="mt-2 text-xl font-semibold">11:00 a. m. o 7:00 p. m. · CDMX</p></div>
+        <div><p class="text-sm text-slate-500">Inversión</p><p class="mt-2 text-xl font-semibold">{precio}</p></div>
+      </div>
+    </section>
+
+    <section id="inscripcion" class="mx-auto max-w-7xl px-6 py-16 sm:px-10 lg:px-12 lg:py-20">
+      <div class="mx-auto max-w-3xl text-center">
+        <p class="text-sm font-semibold uppercase tracking-[0.2em] text-teal-800">Inscripción</p>
+        <h2 class="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">Hazle espacio a las matemáticas este invierno.</h2>
+        <p class="mx-auto mt-5 max-w-2xl leading-7 text-slate-600">La inscripción cuesta <strong class="font-semibold text-slate-900">{precio}</strong>. Puedes pagar por transferencia en México o usar el pago seguro de la plataforma desde cualquier país.</p>
+      </div>
+
+      <div class="mx-auto mt-10 grid max-w-5xl gap-5 md:grid-cols-2">
+        <article class="rounded-3xl border border-slate-200 bg-white p-7 shadow-sm sm:p-8">
+          <p class="text-sm font-semibold uppercase tracking-[0.16em] text-teal-800">Opción 1</p>
+          <h3 class="mt-3 text-2xl font-semibold">Transferencia bancaria</h3>
+          <p class="mt-2 text-sm leading-6 text-slate-600">Realiza el pago de {precio} y envía tu comprobante al correo de contacto para confirmar tu lugar.</p>
+          <dl class="mt-6 space-y-4 border-t border-slate-100 pt-5 text-sm">
+            <div class="flex justify-between gap-4"><dt class="text-slate-500">Titular</dt><dd class="text-right font-medium">Samuel Toledo</dd></div>
+            <div class="flex justify-between gap-4"><dt class="text-slate-500">Banco</dt><dd class="text-right font-medium">SPIN BY OXXO</dd></div>
+            <div class="flex justify-between gap-4"><dt class="text-slate-500">CLABE</dt><dd class="text-right font-medium">72 8969 0000 4785 8104</dd></div>
+            <div class="flex justify-between gap-4"><dt class="text-slate-500">Concepto</dt><dd class="text-right font-medium">Invierno 2026 + tu nombre</dd></div>
+          </dl>
+          <a href="mailto:hola@matebrillinuryysamuel.strore?subject=Inscripci%C3%B3n%20Ejercicios%20de%20Invierno%202026" class="mt-7 inline-flex w-full items-center justify-center rounded-full border border-slate-300 px-6 py-3 text-sm font-semibold text-slate-800 transition hover:bg-slate-50">Enviar comprobante</a>
+        </article>
+
+        <article class="flex flex-col rounded-3xl bg-slate-900 p-7 text-white shadow-xl shadow-slate-900/10 sm:p-8">
+          <p class="text-sm font-semibold uppercase tracking-[0.16em] text-teal-300">Opción 2</p>
+          <h3 class="mt-3 text-2xl font-semibold">Pago en la plataforma</h3>
+          <p class="mt-2 text-sm leading-6 text-slate-300">Ideal si prefieres pagar con los métodos disponibles en la tienda o si estás fuera de México. El producto se consulta desde tu catálogo.</p>
+          {product ? (
+            <div class="mt-6 rounded-2xl border border-white/10 bg-white/5 p-5">
+              <p class="text-xs uppercase tracking-[0.16em] text-slate-400">Producto disponible</p>
+              <p class="mt-2 text-lg font-semibold">{product.name}</p>
+              {product.description && <p class="mt-2 text-sm leading-6 text-slate-300">{product.description}</p>}
+              <p class="mt-4 text-sm font-medium text-teal-300">{(product.price_cents / 100).toLocaleString('es-MX', { style: 'currency', currency: product.currency || 'MXN' })}</p>
+            </div>
+          ) : (
+            <div class="mt-6 rounded-2xl border border-amber-300/30 bg-amber-300/10 p-5 text-sm leading-6 text-amber-100">El producto no está disponible ahora. Puedes escribirnos para completar tu inscripción.</div>
+          )}
+          <a href={productoUrl} class="mt-auto inline-flex w-full items-center justify-center rounded-full bg-teal-400 px-6 py-3 text-sm font-semibold text-slate-950 transition hover:bg-teal-300 focus:outline-none focus:ring-2 focus:ring-teal-200 focus:ring-offset-2 focus:ring-offset-slate-900">{product ? 'Pagar en la plataforma' : 'Consultar por correo'}</a>
+          <p class="mt-4 text-center text-xs text-slate-400">El precio final y las opciones de pago se muestran al continuar.</p>
+        </article>
+      </div>
+      <p class="mt-8 text-center text-sm text-slate-500">¿Tienes alguna duda? Escríbenos a <a class="font-medium text-teal-800 underline decoration-teal-300 underline-offset-4" href="mailto:hola@matebrillinuryysamuel.strore">hola@matebrillinuryysamuel.strore</a>.</p>
+    </section>
+
+    <footer class="border-t border-slate-200 bg-white">
+      <div class="mx-auto flex max-w-7xl flex-col gap-2 px-6 py-7 text-sm text-slate-500 sm:flex-row sm:items-center sm:justify-between sm:px-10 lg:px-12">
+        <p>Ejercicios Matemáticos de Invierno 2026</p>
+        <p>Una sesión diaria para pensar, intentar y disfrutar las matemáticas.</p>
+      </div>
+    </footer>
+  </main>
+</Layout>
