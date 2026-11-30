@@ -7,6 +7,70 @@ const product = await getProductBySlug(env.DB, 'ejercicios-invierno-2026');
 const imagen_evento_url = 'https://ik.imagekit.io/b03zfm4wd/Im%C3%A1genes%20mates/ejercicios-invierno-2026';
 const precio = '$1,300 MXN';
 const productoUrl = product ? `/products/${product.slug}` : '#inscripcion';
+
+// Renderiza el Markdown común de la descripción sin permitir HTML arbitrario.
+function renderMarkdown(markdown: string) {
+  const escapeHtml = (value: string) => value
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+    .replaceAll("'", '&#39;');
+
+  const inline = (value: string) => escapeHtml(value)
+    .replace(/`([^`]+)`/g, '<code>$1</code>')
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/__(.+?)__/g, '<strong>$1</strong>')
+    .replace(/\*(.+?)\*/g, '<em>$1</em>')
+    .replace(/_(.+?)_/g, '<em>$1</em>');
+
+  const lines = markdown.replace(/\r\n?/g, '\n').split('\n');
+  const blocks: string[] = [];
+  let paragraph: string[] = [];
+  let list: string[] = [];
+  let listTag: 'ul' | 'ol' | null = null;
+
+  const flushParagraph = () => {
+    if (paragraph.length) blocks.push(`<p>${inline(paragraph.join(' '))}</p>`);
+    paragraph = [];
+  };
+  const flushList = () => {
+    if (listTag && list.length) blocks.push(`<${listTag}>${list.map((item) => `<li>${inline(item)}</li>`).join('')}</${listTag}>`);
+    list = [];
+    listTag = null;
+  };
+
+  for (const line of lines) {
+    const trimmed = line.trim();
+    const heading = trimmed.match(/^(#{1,6})\s+(.+)$/);
+    const unordered = trimmed.match(/^[-*+]\s+(.+)$/);
+    const ordered = trimmed.match(/^\d+[.)]\s+(.+)$/);
+
+    if (!trimmed) {
+      flushParagraph();
+      flushList();
+    } else if (heading) {
+      flushParagraph();
+      flushList();
+      const level = heading[1].length;
+      blocks.push(`<h${level}>${inline(heading[2])}</h${level}>`);
+    } else if (unordered || ordered) {
+      flushParagraph();
+      const nextTag = unordered ? 'ul' : 'ol';
+      if (listTag && listTag !== nextTag) flushList();
+      listTag = nextTag;
+      list.push((unordered || ordered)![1]);
+    } else {
+      flushList();
+      paragraph.push(trimmed);
+    }
+  }
+  flushParagraph();
+  flushList();
+  return blocks.join('');
+}
+
+const productDescriptionHtml = product?.description ? renderMarkdown(product.description) : '';
 ---
 
 <Layout
@@ -32,11 +96,10 @@ const productoUrl = product ? `/products/${product.slug}` : '#inscripcion';
           <div class="absolute -inset-5 rounded-[2rem] bg-teal-900/5 blur-2xl"></div>
           <div class="relative overflow-hidden rounded-[1.75rem] border border-white/80 bg-white p-3 shadow-2xl shadow-slate-900/10">
             <img src={imagen_evento_url} alt="Material de los Ejercicios Matemáticos de Invierno" class="aspect-square w-full rounded-[1.25rem] object-cover" />
-            
-            <!-- <div class="absolute bottom-7 left-7 right-7 rounded-2xl border border-white/70 bg-white/90 p-5 shadow-lg backdrop-blur">
+            <div class="absolute bottom-7 left-7 right-7 rounded-2xl border border-white/70 bg-white/90 p-5 shadow-lg backdrop-blur">
               <p class="text-xs font-semibold uppercase tracking-[0.18em] text-teal-800">El reto de cada día</p>
               <p class="mt-2 text-lg font-medium text-slate-900">Una idea breve. Un problema que vale la pena pensar.</p>
-            </div> -->
+            </div>
           </div>
         </div>
       </div>
@@ -111,9 +174,9 @@ const productoUrl = product ? `/products/${product.slug}` : '#inscripcion';
           <h3 class="mt-3 text-2xl font-semibold">Transferencia bancaria</h3>
           <p class="mt-2 text-sm leading-6 text-slate-600">Realiza el pago de {precio} y envía tu comprobante al correo de contacto para confirmar tu lugar.</p>
           <dl class="mt-6 space-y-4 border-t border-slate-100 pt-5 text-sm">
-            <div class="flex justify-between gap-4"><dt class="text-slate-500">Titular</dt><dd class="text-right font-medium">Samuel Toledo</dd></div>
-            <div class="flex justify-between gap-4"><dt class="text-slate-500">Banco</dt><dd class="text-right font-medium">SPIN BY OXXO</dd></div>
-            <div class="flex justify-between gap-4"><dt class="text-slate-500">CLABE</dt><dd class="text-right font-medium">72 8969 0000 4785 8104</dd></div>
+            <div class="flex justify-between gap-4"><dt class="text-slate-500">Titular</dt><dd class="text-right font-medium">[Nombre del titular]</dd></div>
+            <div class="flex justify-between gap-4"><dt class="text-slate-500">Banco</dt><dd class="text-right font-medium">[Nombre del banco]</dd></div>
+            <div class="flex justify-between gap-4"><dt class="text-slate-500">CLABE</dt><dd class="text-right font-medium">[CLABE interbancaria]</dd></div>
             <div class="flex justify-between gap-4"><dt class="text-slate-500">Concepto</dt><dd class="text-right font-medium">Invierno 2026 + tu nombre</dd></div>
           </dl>
           <a href="mailto:hola@matebrillinuryysamuel.strore?subject=Inscripci%C3%B3n%20Ejercicios%20de%20Invierno%202026" class="mt-7 inline-flex w-full items-center justify-center rounded-full border border-slate-300 px-6 py-3 text-sm font-semibold text-slate-800 transition hover:bg-slate-50">Enviar comprobante</a>
@@ -127,7 +190,7 @@ const productoUrl = product ? `/products/${product.slug}` : '#inscripcion';
             <div class="mt-6 rounded-2xl border border-white/10 bg-white/5 p-5">
               <p class="text-xs uppercase tracking-[0.16em] text-slate-400">Producto disponible</p>
               <p class="mt-2 text-lg font-semibold">{product.name}</p>
-              {product.description && <p class="mt-2 text-sm leading-6 text-slate-300">{product.description}</p>}
+              {productDescriptionHtml && <div class="product-description mt-2 text-sm leading-6 text-slate-300" set:html={productDescriptionHtml} />}
               <p class="mt-4 text-sm font-medium text-teal-300">{(product.price_cents / 100).toLocaleString('es-MX', { style: 'currency', currency: product.currency || 'MXN' })}</p>
             </div>
           ) : (
@@ -148,3 +211,20 @@ const productoUrl = product ? `/products/${product.slug}` : '#inscripcion';
     </footer>
   </main>
 </Layout>
+
+<style>
+  .product-description :global(p) { margin-top: 0.75rem; }
+  .product-description :global(h1),
+  .product-description :global(h2),
+  .product-description :global(h3),
+  .product-description :global(h4) { margin-top: 1rem; font-weight: 600; color: white; }
+  .product-description :global(h1) { font-size: 1.25rem; }
+  .product-description :global(h2) { font-size: 1.125rem; }
+  .product-description :global(ul),
+  .product-description :global(ol) { margin: 0.75rem 0; padding-left: 1.25rem; }
+  .product-description :global(ul) { list-style: disc; }
+  .product-description :global(ol) { list-style: decimal; }
+  .product-description :global(li + li) { margin-top: 0.35rem; }
+  .product-description :global(strong) { color: white; font-weight: 600; }
+  .product-description :global(code) { border-radius: 0.25rem; background: rgb(255 255 255 / 0.1); padding: 0.1rem 0.3rem; }
+</style>

@@ -15,6 +15,7 @@ import { getAllLecturasWithoutXmlHtml } from '../features/lecturas/db';
 import ProductosLecturasHero from '../components/ProductsLecturasHero.astro';
 import type { D1Database } from '@cloudflare/workers-types';
 import { getAllProductLecturasWithFeatures } from '../features/lecturas/db';
+import AnuncioEjerciciosInvierno from '../components/AnuncioEjerciciosInvierno.astro';
 
 const config = getConfig();
 const configuredName = Astro.locals.settings?.storeName ?? config.storeName;
@@ -38,6 +39,8 @@ const productsLecturas = await getAllProductLecturasWithFeatures(env.DB);
 
   <!-- <ProductosLecturasIndex lecturas={allLecturas} />-->
   <ProductosLecturasHero productsLecturas={productsLecturas} />
+
+  <AnuncioEjerciciosInvierno />
 
   <section
   aria-labelledby="home-hero-title"
