@@ -1,0 +1,86 @@
+---
+import BottomNavPages from "./BottomNavPages.astro";
+import RenderXmlElements from "./RenderXmlElements.astro";
+import type { NodoXML } from "../../features/xml/xmlParser";
+import ButtonMarkCompleted from "./ButtonMarkCompleted.astro";
+
+interface Props {
+  pageNumber: number;
+  xmlId: string;
+  isBuscable: boolean;
+  titulo: string;
+  tipo: string;
+  nodo?: NodoXML;
+  isTema?: boolean | undefined;
+  temaId?: number | undefined;
+  planId?: number | undefined;
+}
+
+const pageNumber = Astro.props.pageNumber;
+const isBuscable = Astro.props.isBuscable;
+const xmlId = Astro.props.xmlId;
+const titulo = Astro.props.titulo;
+const tipo = Astro.props.tipo;
+const nodo = Astro.props.nodo;
+const isTema = Astro.props.isTema;
+const temaId = Astro.props.temaId;
+const planId = Astro.props.planId;
+
+const LABELS_BY_TIPO: Record<string, string> = {
+  chapter: "Capítulo",
+  section: "Sección",
+  "sub-section": "",
+  "sub-sub-section": "",
+  "sub-sub-sub-section": ""
+};
+
+---
+
+<div id={xmlId} data-xml-id={xmlId} data-page-number={pageNumber} class={`lectura-page ${isBuscable ? 'scroll-mt-32 buscable' : ''}`}>
+  <div>
+    <h2>{pageNumber}</h2>
+  </div>
+    {titulo && (
+    <header class="fb-structural-heading mx-auto max-w-2xl px-4 py-12 text-center text-stone-900 sm:py-16">
+        {/* Etiqueta superior estilo libro */}
+        <p class="font-serif text-xs font-semibold uppercase tracking-[0.3em] text-stone-500">
+        {LABELS_BY_TIPO[tipo] ?? "Capítulo"}
+        </p>
+
+        {/* Ornamento divisorio sutil */}
+        <div class="my-4 flex items-center justify-center gap-3 text-stone-300" aria-hidden="true">
+        <span class="h-px w-10 bg-current"></span>
+        <span class="text-[10px]">❖</span>
+        <span class="h-px w-10 bg-current"></span>
+        </div>
+
+        {/* Título principal */}
+        <h2
+        id={xmlId ? `${xmlId}-heading` : undefined}
+        class="font-serif text-3xl font-normal leading-tight tracking-tight text-stone-950 sm:text-4xl"
+        >
+        {titulo}
+        </h2>
+    </header>
+    )}
+    
+    {nodo && 
+    <div class="content-lectura-container ">
+      <RenderXmlElements nodo={nodo} />
+    </div>
+    }
+
+    {
+    isTema && temaId !== undefined && planId !== undefined && (
+      <div class="mt-3">
+      <ButtonMarkCompleted temaId={temaId} planId={planId} />
+      </div>
+    )
+    }
+
+    <div class="mt-4">
+      <BottomNavPages pageNumber={pageNumber}/>
+    </div>
+    
+
+</div>

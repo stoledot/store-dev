@@ -1,0 +1,280 @@
+---
+//src/components/xml/RenderLecturaXml.astro
+import type { TemaLectura } from "../../features/lecturas/planes-lecturas";
+import type { NodoXML } from "../../features/xml/xmlParser";
+import BottomNavPages from "./BottomNavPages.astro";
+import ButtonMarkCompleted from "./ButtonMarkCompleted.astro";
+import LecturaPage from "./LecturaPage.astro";
+
+interface Props {
+  nodo: NodoXML;
+}
+
+const { nodo } = Astro.props;
+
+const esElemento = nodo.tipo === "elemento";
+
+const etiqueta = esElemento ? nodo.etiqueta : "";
+
+const atributos = esElemento ? nodo.atributos : {};
+
+const classes = esElemento ? (nodo.atributos.class?.split(" ") ?? []) : [];
+
+function hasClass(className: string) {
+  return classes.includes(className);
+}
+
+const titulo = esElemento 
+  ? nodo.atributos["data-title"] ?? nodo.atributos.title ?? ""
+  : "";
+
+const nivel = esElemento && nodo.atributos["data-difficulty"]
+  ? nodo.atributos["data-difficulty"].toLowerCase()
+  : "";
+
+const numeroEjercicio = esElemento
+  ? nodo.atributos.id?.match(/-ej-(\d+)$/)?.[1]
+  : undefined;
+
+const STRUCTURAL_TAGS = [
+  "chapter", 
+  "section", 
+  "sub-section", 
+  "sub-sub-section", 
+  "sub-sub-sub-section", 
+  "meta",
+  "lectura",
+  "parte"
+];
+
+const id = esElemento ? nodo.atributos.id : undefined;
+
+const classesString = esElemento ? nodo.atributos.class ?? "" : "";
+
+const atributosInsert = atributos ? Object.fromEntries(Object.entries(atributos).filter(([key]) => ["class", "id"].includes(key) === false)) : {};
+
+---
+
+{!esElemento ? (
+  nodo.valor
+) : STRUCTURAL_TAGS.includes(etiqueta) ? (
+  <>
+  {nodo.hijos.map((hijo) => <Astro.self nodo={hijo} />)}
+  </>
+) : 
+etiqueta === "p" ? (
+
+  <p class={`scroll-mt-32 buscable text-[0.96rem] leading-7 text-black ${classesString}`} {...atributosInsert}>
+    {nodo.hijos.map((hijo) => <Astro.self nodo={hijo}/>)}</p>
+
+) : etiqueta === "ul" ? (
+
+  <ul class={`scroll-mt-32 buscable my-2 space-y-1 pl-5 text-black ${classesString}`} {...atributosInsert}>{nodo.hijos.map((hijo) => <Astro.self nodo={hijo}/>)}</ul>
+
+) : etiqueta === "li" ? (
+
+  <li class={`pl-0.5 leading-7 text-black ${classesString}`} {...atributosInsert}>{nodo.hijos.map((hijo) => <Astro.self nodo={hijo}/>)}</li>
+
+) : etiqueta === "math-definition" ? (
+
+  <aside class={`scroll-mt-32 buscable math-definition rounded-lg border border-emerald-300/15 p-2.5 ${classesString}`} aria-label={titulo || "Definición"} {...atributosInsert}>
+    <div class="mb-1.5 flex items-center gap-2 text-sm font-bold text-black"><span class="grid size-6 place-items-center rounded-md bg-emerald-300/10 text-black" aria-hidden="true">✓</span>{titulo || "Definición"}</div>
+    <div class="space-y-2 leading-7 text-black">{nodo.hijos.map((hijo) => <Astro.self nodo={hijo}/>)}</div>
+  </aside>
+
+) : etiqueta === "math-remark" ? (
+
+  <aside class={`scroll-mt-32 buscable math-remark rounded-lg border border-amber-300/15 bg-amber-200/[0.055] p-2.5 ${classesString}`} aria-label={titulo || "Observación"} {...atributosInsert}>
+    <p class="mb-1.5 text-sm font-bold text-black">{titulo || "Para tener en cuenta"}</p>
+    <div class="space-y-2 leading-7 text-black">{nodo.hijos.map((hijo) => <Astro.self nodo={hijo}/>)}</div>
+  </aside>
+
+) : etiqueta === "math-formula" ? (
+
+  <figure class={`scroll-mt-32 buscable math-formula my-2 overflow-x-auto rounded-lg border border-violet-300/15 bg-violet-300/[0.055] px-2.5 py-2 text-center ${classesString}`} {...atributosInsert}>
+    {titulo && <figcaption class="mb-1.5 text-[0.65rem] font-bold uppercase tracking-wider text-black">{titulo}</figcaption>}
+    <div class="min-w-max font-mono text-base leading-7 text-black sm:text-lg" role="math" aria-label={titulo || "Fórmula matemática"}>
+      {nodo.hijos.map((hijo) => <Astro.self nodo={hijo}/>)}
+    </div>
+  </figure>
+
+) : etiqueta === "math-example" ? (
+
+  <div id={nodo.atributos.id} class={`scroll-mt-32 buscable math-example overflow-hidden rounded-lg border border-sky-300/15 ${classesString}`} {...atributosInsert}>
+    <header class="flex items-center gap-2 border-b border-sky-300/10 bg-sky-300/[0.04] px-2.5 py-2">
+      <span class="grid size-6 place-items-center rounded-md bg-sky-300/10 text-xs font-bold text-black" aria-hidden="true">✓</span>
+      <h5 class="text-sm font-bold text-black">{titulo || "Ejemplo resuelto"}</h5>
+    </header>
+    <div class="space-y-2 p-2.5 leading-7 text-black">{nodo.hijos.map((hijo) => <Astro.self nodo={hijo}/>)}</div>
+  </div>
+
+) : etiqueta === "math-examples" ? (
+
+  <div class={`scroll-mt-32 buscable space-y-2 math-examples ${classesString}`} aria-label={titulo || "Ejemplos"} {...atributosInsert}>
+    {titulo && <h5 class="text-sm font-bold text-black">{titulo}</h5>}
+    {nodo.hijos.map((hijo) => <Astro.self nodo={hijo}/>)}
+  </div>
+
+) : etiqueta === "math-exercises" ? (
+
+  <section class={`scroll-mt-32 buscable space-y-2 math-exercises ${classesString}`} aria-label={titulo || "Ejercicios"} {...atributosInsert}>
+    <h5 class="flex items-center gap-2 text-sm font-bold text-black"><span class="grid size-6 place-items-center rounded-md bg-orange-300/10 text-black" aria-hidden="true">✎</span>{titulo || "Practica lo aprendido"}</h5>
+    <ol class="space-y-2">{nodo.hijos.map((hijo) => <Astro.self nodo={hijo}/>)}</ol>
+  </section>
+
+) : etiqueta === "math-exercise" ? (
+
+  <li id={nodo.atributos.id} class={`scroll-mt-32 buscable rounded-lg border border-orange-300/15 p-2.5 math-exercise ${classesString}`} {...atributosInsert}>
+    <div class="mb-2 flex flex-wrap items-center gap-2">
+      <span class="text-[0.65rem] font-bold uppercase tracking-wider text-black">Ejercicio{numeroEjercicio ? ` ${numeroEjercicio}` : ""}</span>
+      {nivel && <span class="rounded-full bg-orange-200/10 px-2 py-0.5 text-[0.65rem] font-semibold text-black ring-1 ring-orange-200/15">{nivel === "basic" ? "Básico" : nivel === "intermediate" ? "Intermedio" : nivel === "advanced" ? "Avanzado" : nivel}</span>}
+    </div>
+    <div class="space-y-2 leading-7 text-black">{nodo.hijos.map((hijo) => <Astro.self nodo={hijo}/>)}</div>
+  </li>
+
+) : etiqueta === "math-solutions" ? (
+
+  <div class={`scroll-mt-32 buscable space-y-2 math-solutions ${classesString}`} aria-label={titulo || "Soluciones"} {...atributosInsert}>
+    <h5 class="text-sm font-bold text-black">{titulo || "Soluciones"}</h5>
+    {nodo.hijos.map((hijo) => <Astro.self nodo={hijo}/>)}
+  </div>
+
+) : etiqueta === "math-solution" ? (
+
+  <details class={`scroll-mt-32 buscable math-solution group rounded-lg border border-white/10 open:border-cyan-300/20 text-black ${classesString}`} {...atributosInsert}>
+    <summary class="flex min-h-10 cursor-pointer list-none items-center justify-between gap-3 rounded-lg px-3 py-2 text-sm font-semibold text-black marker:hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400">
+      <span>Ver solución</span><span class="text-sm text-cyan-300 transition-transform group-open:rotate-180" aria-hidden="true">⌄</span>
+    </summary>
+    <div class="space-y-2 border-t border-white/10 px-3 py-2.5 leading-7 text-black">{nodo.hijos.map((hijo) => <Astro.self nodo={hijo}/>)}</div>
+  </details>
+
+) : etiqueta === "table" ? (
+
+  <div class={`scroll-mt-32 buscable my-3 overflow-x-auto rounded-lg border border-white/10 shadow-sm ${classesString}`} {...atributosInsert}>
+    <table class="w-full border-collapse text-left text-sm text-black">
+      {nodo.hijos.map((hijo) => <Astro.self nodo={hijo}/>)}
+    </table>
+  </div>
+
+) : etiqueta === "thead" ? (
+
+  <thead class={`border-b border-white/10 text-xs font-bold uppercase tracking-wider text-black ${classesString}`} {...atributosInsert}>
+    {nodo.hijos.map((hijo) => <Astro.self nodo={hijo}/>)}
+  </thead>
+
+) : etiqueta === "tbody" ? (
+  <tbody class={`divide-y divide-white/[0.06] text-black ${classesString}`} {...atributosInsert}>
+    {nodo.hijos.map((hijo) => <Astro.self nodo={hijo}/>)}
+  </tbody>
+) : etiqueta === "tr" ? (
+  <tr class={`transition-colors hover:bg-white/[0.035] ${classesString}`} {...atributosInsert}>
+    {nodo.hijos.map((hijo) => <Astro.self nodo={hijo}/>)}
+  </tr>
+) : etiqueta === "th" ? (
+  <th scope="col" class={`whitespace-nowrap px-2.5 py-2 font-bold ${classesString}`} {...atributosInsert}>
+    {nodo.hijos.map((hijo) => <Astro.self nodo={hijo}/>)}
+  </th>
+) : etiqueta === "td" ? (
+  <td class={`px-2.5 py-2 leading-relaxed ${classesString}`} {...atributosInsert}>
+    {nodo.hijos.map((hijo) => <Astro.self nodo={hijo}/>)}
+  </td>
+ 
+): etiqueta === "math-figure" ? (
+  <figure
+    id={nodo.atributos.id}
+    class={`scroll-mt-32 buscable math-figure my-3 rounded-lg border border-sky-300/15 bg-sky-300/[0.035] p-2.5 shadow-sm text-black ${classesString}`} {...atributosInsert}
+  >
+    {titulo && (
+      <figcaption class="mb-2 text-center text-[0.65rem] font-bold uppercase tracking-wider text-black">
+        {titulo}
+      </figcaption>
+    )}
+    <div class="flex min-h-24 w-full items-center justify-center overflow-x-auto rounded-lg border border-white/[0.06] bg-black/10 p-2 text-black [&_svg]:h-auto [&_svg]:max-w-full">
+      {nodo.hijos.map((hijo) => <Astro.self nodo={hijo}/>)}
+    </div>
+  </figure>
+): etiqueta === "ol" ? (
+  <ol class={`my-4 space-y-2.5 pl-6 list-decimal marker:text-black marker:font-semibold text-slate-700 leading-relaxed ${classesString}`} {...atributosInsert}>
+  {nodo.hijos.map((hijo) => (
+    <Astro.self nodo={hijo}/>
+  ))}
+</ol>
+) : etiqueta === "ul" ? (
+  <ul class={`my-4 space-y-2.5 pl-6 list-disc marker:text-black text-slate-700 leading-relaxed ${classesString}`} {...atributosInsert}>
+    {nodo.hijos.map((hijo) => (
+      <Astro.self nodo={hijo}/>
+    ))}
+  </ul>
+) : ["svg", "g", "path", "polygon", "polyline", "rect", "circle", "ellipse", "line", "text", "tspan", "defs", "marker", "use"].includes(etiqueta) ? (
+  (() => {
+    const Tag = etiqueta as any;
+    return (
+      <Tag {...nodo.atributos} {...atributosInsert}>
+        {nodo.hijos.map((hijo) => <Astro.self nodo={hijo}/>)}
+      </Tag>
+    );
+  })()
+
+
+) : (
+  <div class={`scroll-mt-32 buscable rounded-md border border-dashed border-white/15 px-2.5 py-2 ${classesString}`}>
+    <span class="sr-only">Contenido: </span>
+    {nodo.hijos.map((hijo) => <Astro.self nodo={hijo}/>)}
+  </div>
+)
+
+}
+
+<script>
+
+
+  document.querySelectorAll<HTMLButtonElement>('[data-plan-topic]').forEach(button => {
+    button.addEventListener('click', async () => {
+      const planId = button.dataset.planId;
+      const topicId = button.dataset.planTopic;
+      if (!planId || !topicId) return;
+      button.disabled = true;
+      try {
+        const response = await fetch(`/api/planes-estudio/${planId}/temas/${encodeURIComponent(topicId)}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ completed: true }) });
+        if (!response.ok) throw new Error('No se pudo guardar el avance.');
+        button.textContent = 'TEMA COMPLETADO ✓';
+        button.classList.add('bg-emerald-100');
+        button.dataset.completed = 'true';
+        document.dispatchEvent(new CustomEvent('plan-topic-completed'));
+      } catch (error) { window.alert(error instanceof Error ? error.message : 'Error al guardar.'); }
+      finally { button.disabled = button.dataset.completed === 'true'; }
+    });
+  });
+
+</script>
+
+<style is:global>
+  /* El contenido conserva un tono cálido y limpio dentro de las hojas oscuras del visor. */
+  .render-lectura-content,
+  .render-lectura-content * {
+    color: #111 !important;
+    border: 0 !important;
+    outline: 0 !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  .render-lectura-content * {
+    background-color: transparent !important;
+    background-image: none !important;
+  }
+
+  .render-lectura-content h2,
+  .render-lectura-content h3,
+  .render-lectura-content h5,
+  .render-lectura-content .fb-structural-heading p {
+    font-weight: 700 !important;
+    letter-spacing: -0.015em;
+  }
+
+  .render-lectura-content h2 { font-size: 1.35rem; line-height: 1.3; }
+  .render-lectura-content h3 { font-size: 1.15rem; line-height: 1.35; }
+  .render-lectura-content h5 { font-size: 1rem; line-height: 1.4; }
+
+  .render-lectura-content summary { cursor: pointer; }
+</style>

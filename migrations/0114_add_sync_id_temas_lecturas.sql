@@ -1,0 +1,5 @@
+ALTER TABLE temas_planes_estudio_customers_lecturas
+ADD COLUMN sync_id TEXT;
+
+ALTER TABLE temas_planes_estudio_customers_lecturas
+DROP COLUMN id_html_tema_lectura;

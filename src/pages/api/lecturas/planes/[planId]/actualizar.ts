@@ -23,13 +23,13 @@ export const POST: APIRoute = async ({ request }) => {
         planId: number;
         name: string;
         description: string;
-        temas: string[];
+        temas: number[];
     }
 
     try {
         const { customerId, lecturaId, planId, name, description, temas } = plan as Plan;
         
-        const success = await updatePlanConTemas(env.DB, Number(planId), Number(customerId), Number(lecturaId), String(name), String(description), Array.isArray(temas) ? temas : []);
+        const success = await updatePlanConTemas(env.DB, Number(planId), Number(lecturaId), String(name), String(description), Array.isArray(temas) ? temas : []);
         if (!success) {
             return Response.json({ error: "No se pudo actualizar el plan de lecturas." }, { status: 502 });
         }

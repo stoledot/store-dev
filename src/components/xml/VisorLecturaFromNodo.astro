@@ -1,0 +1,268 @@
+---
+import RenderLecturaXml from './RenderLecturaXml.astro';
+import RenderIndiceTemario from './RenderIndiceTemario.astro';
+import type { NodoXML } from '../../features/xml/xmlParser';
+import type { PlanLectura } from '../../features/lecturas/planes-lecturas';
+
+interface Props {
+  nodo: NodoXML;
+  tituloLibro?: string;
+  planLectura?: PlanLectura;
+}
+
+const { nodo, tituloLibro = 'Cuaderno de Estudio', planLectura } = Astro.props;
+---
+
+<main class="mx-auto min-h-screen w-full max-w-6xl px-4 pb-16 pt-5 text-slate-800 sm:px-6 lg:px-8">
+  <header class="sticky top-3 z-40 mb-8 rounded-2xl border border-white/70 bg-white/90 p-3 shadow-[0_12px_40px_-24px_rgba(15,23,42,0.32)] backdrop-blur-xl sm:p-4">
+    <div class="flex flex-wrap items-center gap-3 sm:gap-4">
+      <div class="shrink-0">
+        <RenderIndiceTemario nodo={nodo} />
+      </div>
+      <div class="min-w-0 flex-1">
+        <p class="text-[0.65rem] font-semibold uppercase tracking-[0.22em] text-teal-700">Espacio de lectura</p>
+        <h1 class="truncate font-serif text-xl font-medium tracking-tight text-slate-900 sm:text-2xl">{tituloLibro}</h1>
+      </div>
+      <form data-reading-search class="order-3 flex w-full items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 focus-within:border-teal-600 focus-within:ring-2 focus-within:ring-teal-600/15 sm:order-none sm:w-auto sm:min-w-64">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" class="size-4 shrink-0 text-slate-400"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.2 4.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <label class="sr-only" for="reading-search-input">Buscar en la lectura</label>
+        <input id="reading-search-input" data-reading-search-input type="search" placeholder="Buscar en la lectura…" autocomplete="off" class="min-w-0 flex-1 bg-transparent text-sm text-slate-800 outline-none placeholder:text-slate-400" />
+        <span data-reading-search-count aria-live="polite" class="shrink-0 text-xs tabular-nums text-slate-500"></span>
+        <button type="submit" class="rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-teal-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700">Buscar</button>
+      </form>
+    </div>
+    <p data-reading-search-status role="status" class="sr-only"></p>
+  </header>
+
+  {planLectura && (
+    <section aria-label="Progreso del plan de lectura" class="mb-6 rounded-2xl border border-teal-100 bg-gradient-to-r from-teal-50 to-white px-5 py-4">
+      <div class="flex items-center justify-between gap-4">
+        <div class="min-w-0"><p class="text-xs font-semibold uppercase tracking-[0.16em] text-teal-800">Plan de lectura</p><h2 class="mt-1 truncate text-sm font-semibold text-slate-800">{planLectura.name}</h2></div>
+        <span class="text-sm font-semibold tabular-nums text-teal-900">{Math.max(0, Math.min(100, planLectura.porcentaje))}%</span>
+      </div>
+      <div class="mt-3 h-1.5 overflow-hidden rounded-full bg-teal-100"><div class="h-full rounded-full bg-teal-700 transition-[width]" style={`width:${Math.max(0, Math.min(100, planLectura.porcentaje))}%`}></div></div>
+      {planLectura.description && <p class="mt-2 text-xs leading-5 text-slate-600">{planLectura.description}</p>}
+    </section>
+  )}
+
+  <nav data-page-navigation aria-label="Hojas de lectura" class="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white/90 px-3 py-2.5 shadow-sm sm:px-4">
+    <div class="flex items-center gap-2">
+      <button type="button" data-page-previous aria-label="Hoja anterior" class="grid size-9 place-items-center rounded-xl border border-slate-200 text-slate-700 transition hover:border-teal-300 hover:bg-teal-50 disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700">
+        <svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor" class="size-4"><path fill-rule="evenodd" d="M12.78 15.53a.75.75 0 0 1-1.06 0l-5-5a.75.75 0 0 1 0-1.06l5-5a.75.75 0 1 1 1.06 1.06L8.31 10l4.47 4.47a.75.75 0 0 1 0 1.06Z" clip-rule="evenodd"/></svg>
+      </button>
+      <span data-page-label class="min-w-20 text-center text-sm font-medium tabular-nums text-slate-600">Hoja 1</span>
+      <button type="button" data-page-next aria-label="Hoja siguiente" class="grid size-9 place-items-center rounded-xl border border-slate-200 text-slate-700 transition hover:border-teal-300 hover:bg-teal-50 disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700">
+        <svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor" class="size-4"><path fill-rule="evenodd" d="M7.22 4.47a.75.75 0 0 1 1.06 0l5 5a.75.75 0 0 1 0 1.06l-5 5a.75.75 0 1 1-1.06-1.06L11.69 10 7.22 5.53a.75.75 0 0 1 0-1.06Z" clip-rule="evenodd"/></svg>
+      </button>
+    </div>
+    <div data-page-list aria-label="Elegir hoja" class="flex max-w-full flex-1 flex-wrap items-center justify-end gap-1.5"></div>
+  </nav>
+
+  <section data-search-results hidden aria-label="Resultados de búsqueda" class="mb-5 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
+    <div class="mb-3 flex items-center justify-between gap-3">
+      <div><p class="text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-teal-800">Coincidencias</p><h2 data-search-results-title class="mt-0.5 text-sm font-semibold text-slate-800"></h2></div>
+      <button type="button" data-search-close class="rounded-lg px-2.5 py-1.5 text-xs font-medium text-slate-500 transition hover:bg-slate-100 hover:text-slate-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700">Cerrar</button>
+    </div>
+    <div data-search-results-list class="grid gap-2 sm:grid-cols-2"></div>
+  </section>
+
+  <section id="lectura-content" data-reading-content aria-label={`Contenido de ${tituloLibro}`} class="rounded-[1.75rem] border border-stone-200/80 bg-[#f4f1e8] px-4 py-5 shadow-sm sm:px-8 sm:py-9 lg:px-12">
+    <RenderLecturaXml nodo={nodo} planId={planLectura?.id} temasLectura={planLectura?.temas} />
+  </section>
+</main>
+
+<script>
+  /**
+   * Procedimiento:
+   * 1. Al iniciar la página, verificar si existe un número de página guardado en localStorage y mostrar esa página.
+   * 2. Al cambiar de página, actualizar el número de página en localStorage.
+   * 3. Al cargar la página, mostrar la página correspondiente al número guardado en localStorage.
+   */
+  const content = document.querySelector<HTMLElement>('[data-reading-content]');
+  const pageNav = document.querySelector<HTMLElement>('[data-page-navigation]');
+  const pageLabel = pageNav?.querySelector<HTMLElement>('[data-page-label]');
+  const searchForm = document.querySelector<HTMLFormElement>('[data-reading-search]');
+  const searchInput = searchForm?.querySelector<HTMLInputElement>('[data-reading-search-input]');
+  const searchCount = searchForm?.querySelector<HTMLElement>('[data-reading-search-count]');
+  const searchStatus = document.querySelector<HTMLElement>('[data-reading-search-status]');
+  const resultsPanel = document.querySelector<HTMLElement>('[data-search-results]');
+  const resultsTitle = resultsPanel?.querySelector<HTMLElement>('[data-search-results-title]');
+  const resultsList = resultsPanel?.querySelector<HTMLElement>('[data-search-results-list]');
+  const closeResults = resultsPanel?.querySelector<HTMLButtonElement>('[data-search-close]');
+
+  
+  
+
+  
+  const numeroPaginaInicio = localStorage.getItem('pageNumberActual') ? parseInt(localStorage.getItem('pageNumberActual') as string, 10) : 1;
+  let numeroPaginaActual = numeroPaginaInicio;
+  const pages = Array.from(document.querySelectorAll<HTMLElement>('.lectura-page'));
+  const totalPages = pages.length;
+
+  function setPageLabel(pNumber: number)
+  {
+    if(pageLabel) pageLabel.textContent = `Hoja ` + pNumber;
+  }
+  
+  function mostrarPagina(pNumber: number ,scroll = true) {
+
+    if(pNumber < 1 || pNumber > totalPages) {
+      mostrarPagina(1);
+      return;
+    }
+
+    pages.forEach((page, index) => {
+      const pageNumber = Number(page.dataset.pageNumber) || index + 1;
+      page.hidden = pageNumber !== pNumber;
+    });
+
+    const paginaActual = pages.find(page => Number(page.dataset.pageNumber) === pNumber);
+
+    if(paginaActual) {
+      if(scroll) {
+        paginaActual.scrollIntoView({ behavior: 'smooth' });
+      }
+      paginaActual.querySelector<HTMLButtonElement>('[data-button-page-next]')?.addEventListener('click', () => mostrarPagina(numeroPaginaActual + 1));
+      paginaActual.querySelector<HTMLButtonElement>('[data-button-page-previous]')?.addEventListener('click', () => mostrarPagina(numeroPaginaActual - 1));
+    }
+
+    localStorage.setItem('pageNumberActual', pNumber.toString());
+    numeroPaginaActual = pNumber;
+    setPageLabel(pNumber);
+  }
+
+  function buscarNumberPagina(idHtml: string): number 
+  {
+
+    return 1;
+  }
+
+  /*
+  const indice = Array.from(document.querySelectorAll<HTMLElement>('[data-section-link]'));
+  indice.forEach((sec,index) =>{
+    
+  });*/
+
+  function manejarNavegacionAId(idHTML: string) {
+    if (window.location.hash === idHTML) {
+      const destino = document.querySelector<HTMLElement>(idHTML);
+      // Ejecuta aquí tu lógica (por ejemplo, cambiar de página, resaltar o abrir algo)
+      const pNumber = Number(destino?.dataset.pageNumber) || 1;
+      mostrarPagina(pNumber);
+    }
+  }
+
+  document.querySelector<HTMLElement>('[data-page-next]')?.
+    addEventListener('click', () => 
+    {
+      mostrarPagina(numeroPaginaActual + 1);
+
+    });
+  document.querySelector<HTMLElement>('[data-page-previous]')?.
+    addEventListener('click', () => mostrarPagina(numeroPaginaActual - 1));
+
+
+  if(totalPages > 0 && numeroPaginaActual >= 1 && numeroPaginaActual <= totalPages) {
+    mostrarPagina(numeroPaginaActual);
+  }
+  else
+  {
+    mostrarPagina(1);
+  }
+
+
+
+  
+  
+
+  if (content && pageNav && pageLabel ) {
+
+    const inferPage = (element: HTMLElement) => {
+      const page = element.closest<HTMLElement>('.lectura-page');
+      return page ? Number(page.dataset.pageNumber) || numeroPaginaActual : numeroPaginaActual;
+    };
+
+    const sectionFor = (element: HTMLElement) => element.closest<HTMLElement>('.chapter-lectura, .section-lectura, .sub-section-lectura, .sub-sub-section-lectura, .sub-sub-sub-section-lectura') ?? element.closest<HTMLElement>('.lectura-page') ?? element;
+
+    const sectionTitle = (section: HTMLElement) => section.querySelector<HTMLElement>('.fb-structural-heading h2, h2, h3, h5')?.innerText.trim() || section.querySelector<HTMLElement>('.fb-structural-heading')?.innerText.trim() || 'Apartado de lectura';
+
+    const clearSearchResults = () => {
+      if (resultsList) resultsList.replaceChildren();
+      if (resultsPanel) resultsPanel.hidden = true;
+      if (searchCount) searchCount.textContent = '';
+    };
+      
+
+    searchForm?.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const query = searchInput?.value.trim().toLocaleLowerCase() ?? '';
+      clearSearchResults();
+      if (!query || !resultsList || !resultsPanel || !resultsTitle) {
+        if (!query) searchStatus && (searchStatus.textContent = 'Escribe una palabra o frase para buscar.');
+        return;
+      }
+      const candidates = Array.from(content.querySelectorAll<HTMLElement>('.scroll-mt-32, [id], p, li, h2, h3, h5, aside, figure, td'))
+        .filter((element) => element.textContent?.toLocaleLowerCase().includes(query));
+      const leafMatches = candidates.filter((element) => !candidates.some((other) => other !== element && element.contains(other)));
+      const grouped = new Map<HTMLElement, { target: HTMLElement; snippets: string[]; page: number }>();
+      leafMatches.forEach((element) => {
+        const section = sectionFor(element);
+        const group = grouped.get(section) ?? { target: element, snippets: [], page: inferPage(element) };
+        const excerpt = (element.innerText || element.textContent || '').replace(/\s+/g, ' ').trim();
+        if (excerpt && !group.snippets.includes(excerpt)) group.snippets.push(excerpt.slice(0, 150));
+        grouped.set(section, group);
+      });
+      const groups = Array.from(grouped.entries());
+      searchCount && (searchCount.textContent = groups.length ? `${groups.length} apartados` : '0 resultados');
+      resultsTitle.textContent = groups.length ? `${groups.length} ${groups.length === 1 ? 'apartado' : 'apartados'} con “${searchInput?.value.trim()}”` : `No se encontraron resultados para “${searchInput?.value.trim()}”.`;
+      if (searchStatus) searchStatus.textContent = groups.length ? `La búsqueda encontró coincidencias en ${groups.length} apartados.` : 'No se encontraron coincidencias.';
+      if (!groups.length) return;
+      resultsPanel.hidden = false;
+      groups.forEach(([section, group]) => {
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'rounded-xl border border-slate-200 bg-slate-50/70 p-3 text-left transition hover:border-teal-300 hover:bg-teal-50/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700';
+        const heading = document.createElement('span');
+        heading.className = 'block text-sm font-semibold text-slate-800';
+        heading.textContent = sectionTitle(section);
+        const location = document.createElement('span');
+        location.className = 'mt-1 block text-[0.65rem] font-semibold uppercase tracking-[0.12em] text-teal-800';
+        location.textContent = `Hoja ${Math.max(1, group.page + 1)} · ${group.snippets.length} ${group.snippets.length === 1 ? 'coincidencia' : 'coincidencias'}`;
+        const excerpt = document.createElement('span');
+        excerpt.className = 'mt-2 block text-xs leading-5 text-slate-500';
+        excerpt.textContent = group.snippets[0] ?? '';
+        card.appendChild(heading);
+        card.appendChild(location);
+        card.appendChild(excerpt);
+        card.addEventListener('click', () => {
+          mostrarPagina(group.page, false);
+          requestAnimationFrame(() => {
+            group.target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            group.target.classList.add('ring-2', 'ring-teal-600', 'ring-offset-4', 'rounded-lg');
+            window.setTimeout(() => group.target.classList.remove('ring-2', 'ring-teal-600', 'ring-offset-4', 'rounded-lg'), 1800);
+            if (group.target.id) history.replaceState(null, '', `#${encodeURIComponent(group.target.id)}`);
+          });
+          clearSearchResults();
+        });
+        resultsList.appendChild(card);
+      });
+    });
+    searchInput?.addEventListener('input', () => {
+      if (!searchInput.value.trim()) clearSearchResults();
+    });
+    closeResults?.addEventListener('click', clearSearchResults);
+  }
+
+
+  
+  
+  // 1. Detecta cuando cambia el #hash en la URL (clics en <a href="#este-id"> o historial)
+  window.addEventListener('hashchange', () => {
+    const hash = window.location.hash;
+    manejarNavegacionAId(hash);
+  });
+
+  const hash = window.location.hash;
+  // 2. Detecta si el usuario entró directo con la URL ya teniendo #este-id
+  manejarNavegacionAId(hash);
+</script>

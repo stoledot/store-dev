@@ -1,0 +1,499 @@
+---
+// src/pages/lecturas/[id].astro (o componente integrado)
+import { env } from 'cloudflare:workers';
+export const prerender = false;
+import Layout from '../../../../layouts/Layout.astro';
+import { type NodoXML } from '../../../../features/xml/xmlParser';
+import {getLecturasTemas, getPlanesEstudioConTemasLecturasByCustomerId, getLecturasByCustomerId, getLecturasCustomerByCustomerId, getLecturaById } from '../../../../features/lecturas/db';
+import { type TemaLectura } from '../../../../features/lecturas/planes-lecturas';
+import {getPlanConTemasCustomer} from '../../../../features/lecturas/db';
+import { getCustomerByEmail } from '../../../../features/customers_new/db';
+import { getCustomerEmail} from '../../../../features/auth/customer';
+
+const {id, planId} = Astro.params;
+
+const email=await getCustomerEmail(Astro.cookies); 
+if(!email) return Astro.redirect('/account/login',303);
+const customerId = (await getCustomerByEmail(env.DB, email))?.id;
+if (customerId === 0) return Astro.redirect('/account/lecturas', 303);
+
+const temasLecturas = await getLecturasTemas(env.DB, Number(id));
+const planConTemas = await getPlanConTemasCustomer(env.DB, Number(planId));
+
+interface TemaPropioView
+{
+    id: number,
+    idhtml: string,
+    titulo: string,
+    isCompleted: boolean
+}
+
+
+interface TemaView
+{
+    id: number,
+    idhtml: string,
+    titulo: string,
+    isSelected: boolean
+}
+
+interface Plan 
+{
+  id: number,
+  name: string,
+  description: string,
+  created: Date,
+  updated: Date,
+}
+
+
+const temasPropios: TemaPropioView[] = planConTemas.temas.map((tema) => {
+  return  {
+    id: tema.id,
+    idhtml: tema.html_id,
+    titulo: tema.full_name,
+    isCompleted: tema.is_completed
+  }
+});
+
+
+const todosTemas: TemaView[] = temasLecturas.map((tema) => {
+  return {
+    id: tema.id,
+    idhtml: tema.html_id,
+    titulo: tema.full_name,
+    isSelected: temasPropios.some(x => x.id === tema.id)
+  }
+});
+
+const plan : Plan = {
+  id: planConTemas.id,
+  name: planConTemas.name,
+  description: planConTemas.description,
+  created: planConTemas.created_at,
+  updated: planConTemas.updated_at
+}
+
+const total = temasPropios.length;
+const completados = temasPropios.filter(t => t.isCompleted).length;
+const porcentajeInicial = total > 0 ? Math.round((completados / total) * 100) : 0;
+
+---
+<Layout title="Editar plan de estudio">
+
+    <a
+      href=`/lecturas/${id}`
+      class="mb-6 inline-flex items-center gap-2 text-sm font-medium text-muted transition hover:text-brand"
+    >
+      <span aria-hidden="true">←</span>
+      Regresar al estudio
+    </a>
+
+
+<section 
+  id="planes-lectura-wrapper" 
+  data-customer-id={customerId} 
+  data-lectura-id={id}
+  class="mx-auto flex w-full max-w-5xl flex-col gap-6"
+>
+  {/* Listado de planes en una sola columna */}
+  <div id="planes-grid" class="flex flex-col gap-6">
+    <article 
+      id={`plan-${plan.id}`} 
+      data-plan-id={plan.id}
+      class="flex w-full flex-col gap-5 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-shadow hover:shadow-md sm:p-6 lg:p-8"
+    >
+      {/* Cabecera adaptable: apilada en móvil, horizontal en escritorio */}
+      <div class="flex flex-col justify-between gap-4 border-b border-slate-100 pb-5 lg:flex-row lg:items-start lg:gap-8">
+        {/* Columna izquierda: Título, descripción y fechas */}
+        <div class="flex min-w-0 flex-1 flex-col gap-2">
+          <div class="flex flex-wrap items-center gap-3">
+            <h2 
+              data-plan-field="title" 
+              data-plan-id={plan.id} 
+              title="Doble clic para editar" 
+              class="cursor-text rounded text-xl font-bold leading-snug text-slate-900 sm:text-2xl"
+            >
+              {plan.name?.trim() ? plan.name : (
+                <span class="inline-flex items-center gap-1.5 text-base font-medium italic text-slate-400">
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="m16.862 4.487 2.651 2.651M4 20l4.5-1 11-11a1.875 1.875 0 0 0-2.65-2.65l-11 11L4 20Z" />
+                  </svg>
+                  <span>Editar nombre</span>
+                </span>
+              )}
+            </h2>
+          </div>
+
+          <p 
+            data-plan-field="description" 
+            data-plan-id={plan.id} 
+            title="Doble clic para editar" 
+            class="max-w-3xl cursor-text rounded text-sm leading-relaxed text-slate-600 sm:text-base"
+          >
+            {plan.description?.trim() ? plan.description : (
+              <span class="inline-flex items-center gap-1.5 italic text-slate-400">
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="m16.862 4.487 2.651 2.651M4 20l4.5-1 11-11a1.875 1.875 0 0 0-2.65-2.65l-11 11L4 20Z" />
+                </svg>
+                <span>Editar descripción</span>
+              </span>
+            )}
+          </p>
+
+          {/* Fechas */}
+          <div class="mt-1 flex flex-wrap items-center gap-x-6 gap-y-1 text-xs text-slate-500">
+            <span>
+              Creado: <strong id={`created-${plan.id}`} class="font-medium text-slate-700">{plan.created ?? 'No disponible'}</strong>
+            </span>
+            <span>
+              Actualizado: <strong id={`updated-${plan.id}`} class="font-medium text-slate-700">{plan.updated ?? 'No disponible'}</strong>
+            </span>
+          </div>
+        </div>
+
+        {/* Columna derecha: Progreso y botón Actualizar */}
+        <div class="flex w-full shrink-0 flex-col gap-3 rounded-xl border border-slate-100 bg-slate-50/80 p-4 lg:w-72">
+          <div class="flex items-center justify-between text-xs font-medium text-slate-600">
+            <span>Progreso del plan</span>
+            <span 
+              id={`porcentaje-avance-${plan.id}`}
+              class="rounded-full bg-indigo-50 px-2.5 py-0.5 text-xs font-bold text-indigo-600 ring-1 ring-inset ring-indigo-500/20"
+            >
+              {porcentajeInicial}%
+            </span>
+          </div>
+
+          <div class="h-2.5 w-full overflow-hidden rounded-full bg-slate-200/70">
+            <div 
+              id={`barra-avance-${plan.id}`}
+              class="h-full rounded-full bg-gradient-to-r from-indigo-500 to-emerald-500 transition-all duration-300"
+              style={`width: ${porcentajeInicial}%`}
+            ></div>
+          </div>
+
+          <button
+            type="button"
+            data-plan-id={plan.id}
+            data-title={plan.name ?? ''}
+            data-description={plan.description ?? ''}
+            class="btn-actualizar mt-1 w-full rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-indigo-700 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60"
+          >
+            Actualizar
+          </button>
+        </div>
+      </div>
+
+      {/* Contenedor de desplegables: apilados en móvil, lado a lado en escritorio */}
+      <div class="grid grid-cols-1 items-start gap-4 lg:grid-cols-2">
+        {/* Desplegable 1: Temas del Plan */}
+        <details class="group overflow-hidden rounded-xl border border-slate-200 bg-slate-50" open>
+          <summary class="flex cursor-pointer list-none items-center justify-between px-4 py-3.5 text-sm font-semibold text-slate-800 select-none hover:bg-slate-100/70 [&::-webkit-details-marker]:hidden">
+            <span>Temas del Plan ({temasPropios.length})</span>
+            <svg class="h-4 w-4 text-slate-500 transition-transform duration-200 group-open:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </summary>
+
+          <ul id={`lista-propios-${plan.id}`} class="flex max-h-80 flex-col gap-2 overflow-y-auto border-t border-slate-200 bg-white p-3.5">
+            {temasPropios.length === 0 ? (
+              <li class="py-4 text-center text-xs text-slate-400">Sin temas asignados</li>
+            ) : (
+              temasPropios.map(tema => (
+                <li class={`flex items-start justify-between gap-3 rounded-lg px-3 py-2.5 text-sm leading-snug ${tema.isCompleted ? 'bg-emerald-50/60 text-slate-800' : 'bg-slate-50 text-slate-600'}`}>
+                  <div class="flex min-w-0 items-start gap-2.5">
+                    <span class={`mt-1.5 h-2 w-2 shrink-0 rounded-full ${tema.isCompleted ? 'bg-emerald-500' : 'bg-slate-300'}`}></span>
+                    <span class="break-words">{tema.titulo}</span>
+                  </div>
+                  <span class={`shrink-0 rounded-md px-2 py-0.5 text-[11px] font-medium ${tema.isCompleted ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-200/70 text-slate-600'}`}>
+                    {tema.isCompleted ? 'Completado' : 'Pendiente'}
+                  </span>
+                </li>
+              ))
+            )}
+          </ul>
+        </details>
+
+        {/* Desplegable 2: Editar Temas */}
+        <details class="group overflow-hidden rounded-xl border border-slate-200 bg-slate-50" open>
+          <summary class="flex cursor-pointer list-none items-center justify-between px-4 py-3.5 text-sm font-semibold text-slate-800 select-none hover:bg-slate-100/70 [&::-webkit-details-marker]:hidden">
+            <span>Editar Temas</span>
+            <svg class="h-4 w-4 text-slate-500 transition-transform duration-200 group-open:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </summary>
+
+          <div class="border-t border-slate-200 bg-white p-3.5">
+            <label class="mb-3 block">
+              <span class="sr-only">Buscar tema</span>
+              <input
+                type="search"
+                data-topic-search={plan.id}
+                placeholder="Buscar tema..."
+                class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20"
+              />
+            </label>
+            <ul class="flex max-h-64 flex-col gap-2 overflow-y-auto pr-1">
+              {todosTemas.map(tema => (
+                <li data-topic-name={tema.titulo.toLowerCase()}>
+                  <label 
+                    class={`flex cursor-pointer items-start gap-2.5 rounded-lg border px-3 py-2.5 text-sm leading-snug transition-colors ${
+                      tema.isSelected 
+                        ? 'border-indigo-200 bg-indigo-50/70 font-medium text-indigo-950' 
+                        : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
+                    }`}
+                  >
+                    <input 
+                      type="checkbox" 
+                      name="temas" 
+                      value={tema.id + "|" + tema.idhtml} 
+                      checked={tema.isSelected}
+                      data-titulo={tema.titulo}
+                      class="mt-0.5 h-4 w-4 shrink-0 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500"
+                    />
+                    <span class="break-words">{tema.titulo}</span>
+                  </label>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </details>
+      </div>
+    </article>
+  </div>
+</section>
+
+
+</Layout>
+
+<script>
+  const planesGrid = document.getElementById('planes-grid');
+
+  function renderPlanField(field: HTMLElement, value: string) {
+    field.dataset.value = value;
+    if (value) {
+      field.textContent = value;
+      return;
+    }
+
+    const hint = document.createElement('span');
+    hint.className = 'inline-flex items-center gap-1.5 text-sm font-medium italic text-slate-400';
+    hint.innerHTML = '<svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m16.862 4.487 2.651 2.651M4 20l4.5-1 11-11a1.875 1.875 0 0 0-2.65-2.65l-11 11L4 20Z" /></svg>';
+    const label = document.createElement('span');
+    label.textContent = field.dataset.planField === 'title' ? 'Editar nombre' : 'Editar descripción';
+    hint.appendChild(label);
+    field.replaceChildren(hint);
+  }
+
+  planesGrid?.addEventListener('dblclick', (event) => {
+    const field = (event.target as HTMLElement).closest<HTMLElement>('[data-plan-field]');
+    if (!field || field.querySelector('[data-inline-editor]')) return;
+
+    const isDescription = field.dataset.planField === 'description';
+    const editor = document.createElement(isDescription ? 'textarea' : 'input');
+    editor.dataset.inlineEditor = 'true';
+    editor.value = field.textContent?.trim() ?? '';
+    editor.dataset.originalValue = editor.value;
+    editor.className = 'w-full rounded-md border border-indigo-400 bg-white px-2 py-1 text-inherit outline-none focus:ring-2 focus:ring-indigo-500/20';
+    if (editor instanceof HTMLTextAreaElement) {
+      editor.rows = 3;
+      editor.classList.add('resize-y');
+    }
+
+    field.replaceChildren(editor);
+    editor.focus();
+    editor.select();
+  });
+
+  planesGrid?.addEventListener('focusout', (event) => {
+    const editor = event.target as HTMLInputElement | HTMLTextAreaElement;
+    if (!editor.matches('[data-inline-editor]')) return;
+
+    const field = editor.closest<HTMLElement>('[data-plan-field]');
+    if (!field) return;
+    const value = editor.value.trim();
+    renderPlanField(field, value);
+
+    field.closest<HTMLElement>('[data-plan-id]')?.dispatchEvent(new CustomEvent('plan:field-updated', {
+      bubbles: true,
+      detail: {
+        planId: field.dataset.planId,
+        field: field.dataset.planField,
+        value
+      }
+    }));
+  });
+
+  planesGrid?.addEventListener('keydown', (event) => {
+    const editor = event.target as HTMLInputElement | HTMLTextAreaElement;
+    if (!editor.matches('[data-inline-editor]')) return;
+    const field = editor.closest<HTMLElement>('[data-plan-field]');
+    const shouldSave = editor instanceof HTMLInputElement
+      ? event.key === 'Enter'
+      : event.key === 'Enter' && (event.ctrlKey || event.metaKey);
+
+    if (shouldSave) {
+      event.preventDefault();
+      editor.blur();
+    } else if (event.key === 'Escape') {
+      event.preventDefault();
+      editor.value = editor.dataset.originalValue ?? editor.value;
+      editor.blur();
+    }
+  });
+</script>
+
+
+
+
+<script>
+  document.querySelectorAll<HTMLInputElement>('[data-topic-search]').forEach((input) => {
+    input.addEventListener('input', () => {
+      const query = input.value.trim().toLocaleLowerCase();
+      const list = input.closest('div')?.querySelector('ul');
+      list?.querySelectorAll<HTMLLIElement>(':scope > li[data-topic-name]').forEach((item) => {
+        item.hidden = !item.dataset.topicName?.toLocaleLowerCase().includes(query);
+      });
+    });
+  });
+</script>
+
+<script>
+import { idText } from "typescript";
+
+  const wrapper = document.getElementById('planes-lectura-wrapper');
+  const customerId = wrapper?.dataset.customerId;
+  const lecturaId = wrapper?.dataset.lecturaId;
+
+  document.getElementById('planes-grid')?.addEventListener('plan:field-updated', (event) => {
+    const detail = (event as CustomEvent<{ planId: string; field: string; value: string }>).detail;
+    const button = document.querySelector<HTMLButtonElement>(`#plan-${detail.planId} .btn-actualizar`);
+    if (!button) return;
+
+    if (detail.field === 'title') button.dataset.title = detail.value;
+    if (detail.field === 'description') button.dataset.description = detail.value;
+  });
+
+  // Función auxiliar para alternar clases Tailwind en checkboxes
+  function bindCheckboxStyles(selector: string) {
+    document.querySelectorAll<HTMLInputElement>(selector).forEach(input => {
+      input.addEventListener('change', (e) => {
+        const target = e.target as HTMLInputElement;
+        const label = target.closest('label');
+        if (!label) return;
+
+        if (target.checked) {
+          label.classList.remove('border-slate-200', 'bg-white', 'text-slate-700', 'hover:bg-slate-50');
+          label.classList.add('border-indigo-200', 'bg-indigo-50/70', 'font-medium', 'text-indigo-950');
+        } else {
+          label.classList.remove('border-indigo-200', 'bg-indigo-50/70', 'font-medium', 'text-indigo-950');
+          label.classList.add('border-slate-200', 'bg-white', 'text-slate-700', 'hover:bg-slate-50');
+        }
+      });
+    });
+  }
+
+  bindCheckboxStyles('input[name="temas"]');
+  bindCheckboxStyles('input[name="nuevos_temas"]');
+
+  // 2. Machote POST para ACTUALIZAR un plan existente
+  document.querySelectorAll<HTMLButtonElement>('.btn-actualizar').forEach(btn => {
+    btn.addEventListener('click', async (e) => {
+      const button = e.currentTarget as HTMLButtonElement;
+      const planId = button.dataset.planId;
+      const card = document.getElementById(`plan-${planId}`);
+      if (!card || !planId) return;
+
+      const checkboxes = card.querySelectorAll<HTMLInputElement>('input[name="temas"]:checked');
+      const temasSeleccionados = Array.from(checkboxes).map(cb => 
+        {
+          const vals = cb.value.split("|");
+          const id = Number(vals[0]);
+          const idhtml = String(vals[1]);
+          return {
+            id: id,
+            idhtml: idhtml,
+            titulo: cb.dataset.titulo,
+            isCompleted: cb.dataset.completed === 'true'
+          }
+        }
+      );
+
+      const textoOriginal = button.textContent;
+      button.disabled = true;
+      button.textContent = 'Actualizando...';
+
+      const name = button.dataset.title ?? '';
+      const description = button.dataset.description ?? '';
+
+
+      try {
+        // --- AQUÍ VA TU ENDPOINT REAL PARA ACTUALIZAR ---
+        const response = await fetch(`/api/lecturas/planes/${planId}/actualizar`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            customerId: Number(customerId),
+            lecturaId: Number(lecturaId),
+            planId: Number(planId),
+            name: name,
+            description: description,
+            temas: temasSeleccionados.map(t => t.id)
+          })
+        });
+
+        if (!response.ok) throw new Error('Error en la petición');
+        
+        //return Response.json({ success: true }, { status: 200 });
+        interface DataResponse {
+            success: boolean;
+            porcentaje?: number;
+            updated?: string;
+            created?: string;
+        }
+        
+
+        const data: DataResponse = await response.json();
+
+        if (!data.success) throw new Error('Error al actualizar el plan');
+
+        const total = temasSeleccionados.length;
+        const completados = temasSeleccionados.filter(t => t.isCompleted).length;
+        const porcentajeCalculado = total > 0 ? Math.round((completados / total) * 100) : 0;
+
+        const nuevoPorcentaje = data.porcentaje ?? porcentajeCalculado;
+        const nuevaFechaUpdated = data.updated ?? new Date().toLocaleDateString('es-MX');
+
+        // Actualizar fechas y porcentaje en el DOM
+        if (data.created) {
+          const elCreated = document.getElementById(`created-${planId}`);
+          if (elCreated) elCreated.textContent = data.created;
+        }
+        const elUpdated = document.getElementById(`updated-${planId}`);
+        if (elUpdated) elUpdated.textContent = nuevaFechaUpdated;
+
+        const elPorcentaje = document.getElementById(`porcentaje-avance-${planId}`);
+        const elBarra = document.getElementById(`barra-avance-${planId}`);
+        if (elPorcentaje) elPorcentaje.textContent = `${nuevoPorcentaje}%`;
+        if (elBarra) elBarra.style.width = `${nuevoPorcentaje}%`;
+
+        button.textContent = '¡Actualizado!';
+        setTimeout(() => {
+          button.textContent = textoOriginal;
+          button.disabled = false;
+        }, 1500);
+
+        //Recargar página
+        location.reload();
+
+      } catch (error) {
+        console.error(error);
+        button.textContent = 'Error al actualizar';
+        setTimeout(() => {
+          button.textContent = textoOriginal;
+          button.disabled = false;
+        }, 2000);
+      }
+    });
+  });
+</script>

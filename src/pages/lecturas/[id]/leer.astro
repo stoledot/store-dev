@@ -17,7 +17,7 @@ import {
 import { parsearXML } from "../../../features/xml/xmlParser";
 import { extractMetaXml } from "../../../features/lecturas/utils";
 
-import VisorBlocNotas from "../../../components/xml/VisorBlocNotas.astro";
+import VisorLecturaFromNodo from "../../../components/xml/VisorLecturaFromNodo.astro";
 
 const { id } = Astro.params;
 
@@ -99,5 +99,5 @@ const autor = metaXml?.author ?? "Autor desconocido";
 ---
 
 <Layout title={pageTitle} fullWidth={true}>
-  <VisorBlocNotas nodo={nodo} tituloLibro={titulo} />
+  <VisorLecturaFromNodo nodo={nodo} tituloLibro={titulo} />
 </Layout>

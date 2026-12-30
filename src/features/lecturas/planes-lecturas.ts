@@ -2,7 +2,9 @@ import type {NodoXML} from '../xml/xmlParser';
 
 
 export type TemaLectura = {
+    id: number;
     idhtml: string;
+    idTemaLectura?: number;
     titulo: string;
     tipo: string;
     nivel: number;
@@ -67,6 +69,7 @@ export function NodoXMLToTemasLectura(
     const tipo = MAP_TAGS_TITULOS[nodo.etiqueta] ?? MAP_TAGS_TITULOS['*'];
 
     temas.push({
+      id: 0,
       idhtml: nodo.atributos.id,
       titulo: rutaTitulos.join(' -> '),
       tipo: tipo,

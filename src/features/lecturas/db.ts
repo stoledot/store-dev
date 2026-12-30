@@ -1,6 +1,7 @@
 //src/features/lecturas/db.ts - Database access functions for lecturas and related entities
 import type {D1Database} from '@cloudflare/workers-types';
-import type { Lectura } from './types';
+import type { Lectura, LecturaTemaInput, LecturaTema, PlanLectura2, TemasCustomerPlanLectura, CustomerPlanLecturaTemaInput } from './types';
+import { batchStatements } from '../shared/utils';
 
 export const createLectura = async (
   db: D1Database,
@@ -417,23 +418,25 @@ export const getPlanesEstudioCustomersLecturasByCustomerId = async (
 export const getPlanesEstudioConTemasLecturasByCustomerId = async (
   db: D1Database,
   customer_id: number
-): Promise<Array<{ id: number; name: string; description: string; customer_id: number; school_lectura_id: number; created: string; updated: string; temas: Array<{ id_html_tema_lectura: string; is_completed: boolean }> }>> => {
+): Promise<Array<{ id: number; name: string; description: string; customer_id: number; school_lectura_id: number; created: string; updated: string; temas: Array<{ id_html_tema_lectura: string; is_completed: boolean; lecturas_temas_id: number; }> }>> => {
   const result = await db.prepare(
-    `SELECT p.id, p.name, p.description, p.customer_id, p.school_lectura_id, p.created_at, p.updated_at, t.id_html_tema_lectura, t.is_completed
+    `SELECT p.id, p.name, p.description, p.customer_id, p.school_lectura_id, 
+      p.created_at, p.updated_at, ltids.html_id AS id_html_tema_lectura, t.is_completed, t.lecturas_temas_id
      FROM planes_estudio_customers_lecturas p
      LEFT JOIN temas_planes_estudio_customers_lecturas t ON p.id = t.planes_estudio_customer_lectura_id
+     LEFT JOIN lecturas_temas_ids ltids ON ltids.id = t.lecturas_temas_id
      WHERE p.customer_id = ?`
   )
   .bind(customer_id)
-  .all<{ id: number; name: string; description: string; customer_id: number; school_lectura_id: number; created_at: string; updated_at: string; id_html_tema_lectura: string; is_completed: boolean }>();
+  .all<{ id: number; name: string; description: string; customer_id: number; school_lectura_id: number; created_at: string; updated_at: string; id_html_tema_lectura: string; is_completed: boolean; lecturas_temas_id: number; }>();
 
-  const planesMap: Record<number, { id: number; name: string; description: string; customer_id: number; school_lectura_id: number; created: string; updated: string; temas: Array<{ id_html_tema_lectura: string; is_completed: boolean }> }> = {};
+  const planesMap: Record<number, { id: number; name: string; description: string; customer_id: number; school_lectura_id: number; created: string; updated: string; temas: Array<{ id_html_tema_lectura: string; is_completed: boolean; lecturas_temas_id: number; }> }> = {};
   for (const row of result.results ?? []) {
     if (!planesMap[row.id]) {
       planesMap[row.id] = { id: row.id, name: row.name, description: row.description, customer_id: row.customer_id, school_lectura_id: row.school_lectura_id, created: row.created_at, updated: row.updated_at, temas: [] };
     }
     if (row.id_html_tema_lectura) {
-      planesMap[row.id].temas.push({ id_html_tema_lectura: row.id_html_tema_lectura, is_completed: row.is_completed });
+      planesMap[row.id].temas.push({ id_html_tema_lectura: row.id_html_tema_lectura, is_completed: row.is_completed, lecturas_temas_id: row.lecturas_temas_id });
     }
   }
   return Object.values(planesMap);
@@ -534,17 +537,17 @@ export const createTemasPlanesEstudioCustomersLecturas = async (
 export const crearTemasPlanesEstudioCustomersLecturasByListTemas = async (
   db: D1Database,
   planes_estudio_customer_lectura_id: number,
-  temas: string[]
+  temas: CustomerPlanLecturaTemaInput[]
 ): Promise<boolean> => {
   if (temas.length === 0) return true;
 
   const stmt = db.prepare(
-    "INSERT INTO temas_planes_estudio_customers_lecturas (planes_estudio_customer_lectura_id, id_html_tema_lectura) VALUES (?, ?)"
+    "INSERT INTO temas_planes_estudio_customers_lecturas (planes_estudio_customer_lectura_id, lecturas_temas_id) VALUES (?, ?)"
   );
 
   // Prepara todas las inserciones sin ejecutarlas aún
   const batchStatements = temas.map((tema) =>
-    stmt.bind(planes_estudio_customer_lectura_id, tema)
+    stmt.bind(planes_estudio_customer_lectura_id, tema.lecturas_temas_id)
   );
 
   // Ejecuta todo el lote en una sola llamada a la base de datos
@@ -561,7 +564,7 @@ export const createPlanConTemas = async (
   lecturaId: number,
   name: string,
   description: string,
-  temas: string[]
+  temas: CustomerPlanLecturaTemaInput[]
 ): Promise<boolean> => {
   const result = await db.prepare(
     "INSERT INTO planes_estudio_customers_lecturas (customer_id, school_lectura_id, name, description) VALUES (?, ?, ?, ?)"
@@ -599,34 +602,45 @@ export const getPorcentajeAvanceTemasPlanesEstudioCustomersLecturas = async (
 export const updatePlanConTemas = async (
   db: D1Database,
   planId: number,
-  customerId: number,
   lecturaId: number,
   name: string,
   description: string,
-  temas: string[]
+  temas: number[]
 ): Promise<boolean> => {
   const result = await db.prepare(
-    "UPDATE planes_estudio_customers_lecturas SET customer_id = ?, school_lectura_id = ?, name = ?, description = ? WHERE id = ?"
+    `UPDATE planes_estudio_customers_lecturas 
+    SET name = ?, description = ? 
+    WHERE id = ?`
   )
-  .bind(customerId, lecturaId, name, description, planId)
+  .bind(name, description, planId)
   .run();
 
   if (!result.success) return false;
 
-  // Primero elimina los temas existentes
-  const deleteResult = await db.prepare(
-    "DELETE FROM temas_planes_estudio_customers_lecturas WHERE planes_estudio_customer_lectura_id = ?"
-  )
-  .bind(planId)
-  .run();
+  const syncId = crypto.randomUUID();
 
-  if (!deleteResult.success) return false;
+  const stmt = db.prepare(`
+    INSERT INTO temas_planes_estudio_customers_lecturas 
+        (planes_estudio_customer_lectura_id, is_completed, lecturas_temas_id, sync_id)
+    VALUES (?, ?, ?, ?) 
+    ON CONFLICT (planes_estudio_customer_lectura_id, lecturas_temas_id) DO UPDATE SET
+        sync_id = excluded.sync_id
+    `);
+  const operaciones = temas.map((id) => 
+  {
+      return stmt.bind(planId, 0, id, syncId);
+  });
 
-  // Luego inserta los nuevos temas
-  const resultTemas = await crearTemasPlanesEstudioCustomersLecturasByListTemas(db, planId, temas);
-  if (!resultTemas) return false;
-
-  return true;
+  const deleteStmt = db.prepare(`
+    DELETE FROM temas_planes_estudio_customers_lecturas
+    WHERE sync_id IS NOT ? AND planes_estudio_customer_lectura_id = ?
+    `).bind(syncId, planId);
+  
+  operaciones.push(deleteStmt);
+  
+  const conf = await batchStatements(db,operaciones);
+  
+  return conf.ok;
 };
 
 export const marcarTemaComoLeido = async (
@@ -644,3 +658,257 @@ export const marcarTemaComoLeido = async (
 };
 
 
+/**
+ * 
+ * CREATE TABLE IF NOT EXISTS lecturas_temas_ids (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    school_lectura_id INTEGER NOT NULL,
+    html_id TEXT NOT NULL,
+    name TEXT NOT NULL,
+    full_name TEXT NOT NULL,
+    FOREIGN KEY (school_lectura_id) REFERENCES school_lecturas(id) ON DELETE CASCADE
+);
+
+ALTER TABLE temas_planes_estudio_customers_lecturas
+ADD COLUMN lecturas_temas_id INTEGER REFERENCES lecturas_temas_ids(id) ON DELETE CASCADE;
+ */
+
+export async function crearLecturaTemaId(
+  db: D1Database,
+  schoolLecturaId: number,
+  htmlId: string,
+  name: string,
+  fullName: string
+): Promise<number | null> {
+  const result = await db.prepare(
+    "INSERT INTO lecturas_temas_ids (school_lectura_id, html_id, name, full_name) VALUES (?, ?, ?, ?) RETURNING id"
+  )
+  .bind(schoolLecturaId, htmlId, name, fullName)
+  .first<{ id: number }>();
+  return result?.id ?? null;
+}
+
+export async function crearLecturaTemaIdFromList(
+  db: D1Database,
+  schoolLecturaId: number,
+  temas: { htmlId: string; name: string; fullName: string }[]
+): Promise<number[]> {
+  const ids: number[] = [];
+  for (const tema of temas) {
+    const id = await crearLecturaTemaId(db, schoolLecturaId, tema.htmlId, tema.name, tema.fullName);
+    if (id !== null) ids.push(id);
+  }
+  return ids;
+}
+
+export async function obtenerLecturaTemaIdPorHtmlId(
+  db: D1Database,
+  schoolLecturaId: number,
+  htmlId: string
+): Promise<number | null> {
+  const result = await db.prepare(
+    "SELECT id FROM lecturas_temas_ids WHERE school_lectura_id = ? AND html_id = ?"
+  )
+  .bind(schoolLecturaId, htmlId)
+  .first<{ id: number }>();
+  return result?.id ?? null;
+}
+
+export async function setTemaIdForCustomerPlanEstudioLectura(
+  db: D1Database,
+  planId: number,
+  idHtml: string,
+  temaId: number
+): Promise<boolean> {
+  const result = await db.prepare(
+    "UPDATE temas_planes_estudio_customers_lecturas SET lecturas_temas_id = ? WHERE planes_estudio_customer_lectura_id = ? AND id_html_tema_lectura = ?"
+  )
+  .bind(temaId, planId, idHtml)
+  .run();
+  return result.success;
+}
+
+export async function createTemaLecturaItemByTemaId(
+  db: D1Database,
+  planEstudioId: number,
+  temaId: number,
+): Promise<boolean> {
+  const result = await db.prepare(
+    `INSERT INTO temas_planes_estudio_customers_lecturas 
+    (planes_estudio_customer_lectura_id, lecturas_temas_id) 
+    VALUES (?, ?)`
+  )
+  .bind(planEstudioId, temaId)
+  .run();
+  return result.success;
+}
+
+export const crearTemasLecturasByListTemas = async (
+  db: D1Database,
+  planes_estudio_customer_lectura_id: number,
+  temas_id: number[]
+): Promise<boolean> => {
+  if (temas_id.length === 0) return true;
+
+  const stmt = db.prepare(
+    "INSERT INTO temas_planes_estudio_customers_lecturas (planes_estudio_customer_lectura_id, lecturas_temas_id) VALUES (?, ?)"
+  );
+
+  // Prepara todas las inserciones sin ejecutarlas aún
+  const batchStatements = temas_id.map((temaId) =>
+    stmt.bind(planes_estudio_customer_lectura_id, temaId)
+  );
+
+  // Ejecuta todo el lote en una sola llamada a la base de datos
+  const results = await db.batch(batchStatements);
+
+  // Verifica que todas hayan sido exitosas
+  return results.every((res) => res.success);
+};
+
+
+export async function markTemaLecturaItemAsCompleted(
+  db: D1Database,
+  planEstudioId: number,
+  temaId: number
+): Promise<boolean> {
+  const result = await db.prepare(
+    `UPDATE temas_planes_estudio_customers_lecturas 
+    SET completed = 1 
+    WHERE planes_estudio_customer_lectura_id = ? AND lecturas_temas_id = ?`
+  )
+  .bind(planEstudioId, temaId)
+  .run();
+  return result.success;
+}
+
+
+export async function insertOrUpdateTema(
+  db: D1Database, 
+  lecturaTema: LecturaTemaInput 
+): Promise<boolean> 
+{
+  const result = await db.prepare(
+    `SELECT * FROM lecturas_temas_ids WHERE html_id = ? AND school_lectura_id = ?`
+  ).bind(lecturaTema.html_id, lecturaTema.school_lectura_id)
+  .first<{id: number}>();
+
+  const id = result?.id;
+
+  if(id)
+  {
+    const r = await db.prepare(
+      `UPDATE lecturas_temas_ids 
+      SET name = ?, full_name = ?
+      WHERE id = ?`
+    )
+    .bind(lecturaTema.name, lecturaTema.full_name, id)
+    .run();
+
+    if(r.success) return true;
+  }
+  else
+  {
+    const r = await db.prepare(
+      `INSERT INTO lecturas_temas_ids (school_lectura_id, html_id, name, full_name)
+      VALUES (?, ?, ?, ?)`
+    )
+    .bind(lecturaTema.school_lectura_id, lecturaTema.html_id, lecturaTema.name, lecturaTema.full_name)
+    .run();
+
+    if(r.success) return true;
+  }
+
+  
+  return false;
+}
+
+
+export async function getLecturasTemas(db: D1Database, idLectura: number):
+Promise<LecturaTema[]>
+{
+  const r = await db.prepare(`
+    SELECT id, school_lectura_id, html_id, name, full_name, orden, status
+    FROM lecturas_temas_ids WHERE school_lectura_id = ? AND status = 'active'
+    ORDER BY orden ASC
+    `).bind(idLectura).all<LecturaTema>();
+
+  return r.results ?? [];
+}
+
+
+export async function getPlanConTemasCustomer(
+  db: D1Database,
+  idPlan: number
+) : Promise<PlanLectura2>
+{
+  const [planRes, temasRes] = await db.batch([
+    db.prepare(`
+      SELECT id, name, description, customer_id, school_lectura_id, created_at, updated_at
+      FROM planes_estudio_customers_lecturas
+      WHERE id = ?
+      `).bind(idPlan),
+    db.prepare(`
+      SELECT ct.id AS id, ct.planes_estudio_customer_lectura_id, ct.is_completed, 
+        ct.created_at, ct.updated_at, ct.lecturas_temas_id, l.school_lectura_id, 
+        l.html_id, l.name, l.full_name, l.orden, l.status
+        FROM temas_planes_estudio_customers_lecturas ct
+        LEFT JOIN lecturas_temas_ids l
+        ON ct.lecturas_temas_id = l.id 
+        WHERE ct.planes_estudio_customer_lectura_id = ?
+        ORDER BY l.orden ASC
+      `).bind(idPlan)
+  ]);
+
+  const plan =  planRes.results[0] as Omit<PlanLectura2, 'temas'>;
+  const temas = temasRes.results as TemasCustomerPlanLectura[];
+
+  return {...plan, temas: temas} as PlanLectura2;
+  
+}
+
+export async function getPlanesConTemasCustomer(
+  db: D1Database,
+  idCustomer: number,
+  lecturaId: number
+) : Promise<PlanLectura2[]>
+{
+  const [planesRes, temasRes] = await db.batch([
+    db.prepare(`
+      SELECT id, name, description, customer_id, school_lectura_id, created_at, updated_at
+      FROM planes_estudio_customers_lecturas
+      WHERE customer_id = ? AND school_lectura_id = ?
+      `).bind(idCustomer, lecturaId),
+    db.prepare(`
+      SELECT ct.id AS id, ct.planes_estudio_customer_lectura_id, ct.is_completed, 
+        ct.created_at, ct.updated_at, ct.lecturas_temas_id, l.school_lectura_id, 
+        l.html_id, l.name, l.full_name, l.orden, l.status
+        FROM temas_planes_estudio_customers_lecturas ct
+        LEFT JOIN lecturas_temas_ids l
+        ON ct.lecturas_temas_id = l.id 
+        INNER JOIN planes_estudio_customers_lecturas plan
+        ON plan.id = ct.planes_estudio_customer_lectura_id
+        WHERE plan.customer_id = ? AND l.status = 'active'
+        ORDER BY l.orden ASC
+      `).bind(idCustomer)
+  ]);
+
+  const planes =  planesRes.results as Omit<PlanLectura2, 'temas'>[];
+  const temas = temasRes.results as TemasCustomerPlanLectura[];
+
+  const temasPorPlan = new Map<number, TemasCustomerPlanLectura[]>();
+
+  for(const tema of temas)
+  {
+    const lista = temasPorPlan.get(tema.planes_estudio_customer_lectura_id) ?? [];
+    lista.push(tema);
+    temasPorPlan.set(tema.planes_estudio_customer_lectura_id, lista);
+  }
+
+  const r = planes.map((plan) =>({
+    ...plan, 
+    temas: temasPorPlan.get(plan.id) ?? [] 
+  }));
+  return r;
+  
+}
