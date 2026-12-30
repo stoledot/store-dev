@@ -7,6 +7,7 @@ export type NodoXML =
       etiqueta: string;
       atributos: Record<string, string>;
       hijos: NodoXML[];
+      etiquetasPadres: string[];
     };
 
 export function parsearXML(xmlString: string): NodoXML {
@@ -67,12 +68,15 @@ function extractOnlySections(nodo: NodoXML): NodoXML {
 
 
 
-function convertirElemento(el: Element): NodoXML {
+function convertirElemento(el: Element, etiquetasPadres: string[] = []): NodoXML {
   // 1. Extraer atributos en un diccionario { clave: valor }
   const atributos: Record<string, string> = {};
+  
   for (const attr of Array.from(el.attributes)) {
     atributos[attr.name] = attr.value;
   }
+
+  const nuevoEtiquetasPadres = [...etiquetasPadres, el.tagName];
 
   // 2. Recorrer hijos (texto y sub-elementos) recursivamente
   const hijos: NodoXML[] = [];
@@ -83,7 +87,7 @@ function convertirElemento(el: Element): NodoXML {
         hijos.push({ tipo: "texto", valor: texto });
       }
     } else if (nodo.nodeType === 1) { // Node.ELEMENT_NODE === 1
-      hijos.push(convertirElemento(nodo as Element));
+      hijos.push(convertirElemento(nodo as Element, nuevoEtiquetasPadres));
     }
   }
 
@@ -92,6 +96,7 @@ function convertirElemento(el: Element): NodoXML {
     etiqueta: el.tagName,
     atributos,
     hijos,
+    etiquetasPadres: nuevoEtiquetasPadres,
   };
 }
 

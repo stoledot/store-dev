@@ -21,6 +21,7 @@ import { extractMetaXml } from "../../../../features/lecturas/utils";
 
 import VisorBlocNotas from "../../../../components/xml/VisorBlocNotas.astro";
 import { NodoXMLToTemasLectura, type PlanLectura, filtrarNodoPorTemas } from "../../../../features/lecturas/planes-lecturas";
+import VisorLecturaFromNodo from "../../../../components/xml/VisorLecturaFromNodo.astro";
     
 const { id, planId } = Astro.params;
 
@@ -164,5 +165,5 @@ const titulo = metaXml?.title ?? "Lectura";
 ---
 
 <Layout title={pageTitle} fullWidth={true}>
-  <VisorBlocNotas nodo={nodoFiltrado} tituloLibro={titulo} planLectura={planLectura} />
+  <VisorLecturaFromNodo nodo={nodo} tituloLibro={titulo} planLectura={planLectura} />
 </Layout>

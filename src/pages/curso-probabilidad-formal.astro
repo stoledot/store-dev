@@ -1,0 +1,258 @@
+---
+import { env } from 'cloudflare:workers';
+import { getProductBySlug } from '../features/products/db';
+import Layout from '../layouts/Layout.astro';
+
+const product = await getProductBySlug(env.DB, 'curso-probabilidad-formal-primer-pago');
+const imagen_evento_url = 'https://ik.imagekit.io/b03zfm4wd/Im%C3%A1genes%20mates/probabilidad-formal-branding';
+const precio = '\\$3,300 MXN cada 4 semanas';
+const inscripcion = '\\$1000 MXN';
+const correoInscripcion = 'hola@matebirllinuryysamuel.store';
+const whatsappInscripcion = '+523329656607';
+const productoUrl = product ? `/products/${product.slug}` : '#inscripcion';
+
+// Renderiza el Markdown común de la descripción sin permitir HTML arbitrario.
+function renderMarkdown(markdown: string) {
+  const escapeHtml = (value: string) => value
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+    .replaceAll("'", '&#39;');
+
+  const inline = (value: string) => escapeHtml(value)
+    .replace(/`([^`]+)`/g, '<code>$1</code>')
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/__(.+?)__/g, '<strong>$1</strong>')
+    .replace(/\*(.+?)\*/g, '<em>$1</em>')
+    .replace(/_(.+?)_/g, '<em>$1</em>');
+
+  const lines = markdown.replace(/\r\n?/g, '\n').split('\n');
+  const blocks: string[] = [];
+  let paragraph: string[] = [];
+  let list: string[] = [];
+  let listTag: 'ul' | 'ol' | null = null;
+
+  const flushParagraph = () => {
+    if (paragraph.length) blocks.push(`<p>${inline(paragraph.join(' '))}</p>`);
+    paragraph = [];
+  };
+  const flushList = () => {
+    if (listTag && list.length) blocks.push(`<${listTag}>${list.map((item) => `<li>${inline(item)}</li>`).join('')}</${listTag}>`);
+    list = [];
+    listTag = null;
+  };
+
+  for (const line of lines) {
+    const trimmed = line.trim();
+    const heading = trimmed.match(/^(#{1,6})\s+(.+)$/);
+    const unordered = trimmed.match(/^[-*+]\s+(.+)$/);
+    const ordered = trimmed.match(/^\d+[.)]\s+(.+)$/);
+
+    if (!trimmed) {
+      flushParagraph();
+      flushList();
+    } else if (heading) {
+      flushParagraph();
+      flushList();
+      const level = heading[1].length;
+      blocks.push(`<h${level}>${inline(heading[2])}</h${level}>`);
+    } else if (unordered || ordered) {
+      flushParagraph();
+      const nextTag = unordered ? 'ul' : 'ol';
+      if (listTag && listTag !== nextTag) flushList();
+      listTag = nextTag;
+      list.push((unordered || ordered)![1]);
+    } else {
+      flushList();
+      paragraph.push(trimmed);
+    }
+  }
+  flushParagraph();
+  flushList();
+  return blocks.join('');
+}
+
+const productDescriptionHtml = product?.description ? renderMarkdown(product.description) : '';
+---
+
+<Layout
+  title="Curso de probabilidad formal"
+  description="Curso de probabilidad matemática formal"
+>
+  <main class="bg-stone-50 text-slate-900">
+    <section class="relative isolate overflow-hidden">
+      <div class="absolute inset-0 -z-10 bg-gradient-to-br from-amber-50 via-stone-50 to-sky-100"></div>
+      <div class="mx-auto grid max-w-7xl items-center gap-12 px-6 py-16 sm:px-10 lg:grid-cols-[1.05fr_.95fr] lg:px-12 lg:py-24">
+        <div class="max-w-2xl">
+          <p class="mb-5 text-sm font-semibold uppercase tracking-[0.2em] text-teal-800"></p>
+          <h1 class="text-4xl font-semibold leading-tight tracking-tight sm:text-5xl lg:text-6xl">CURSO EN VIVO <span class="text-teal-800"> PROBABILIDAD FORMAL</span></h1>
+          <p class="mt-6 max-w-xl text-lg leading-8 text-slate-600">Tres horas a la semana + ejercicios de tarea son suficientes para sentar las bases matemáticas de probabilidad. </p>
+          <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+            <a href="#inscripcion" class="inline-flex items-center justify-center rounded-full bg-teal-800 px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-teal-900/15 transition hover:bg-teal-900 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2">Quiero inscribirme</a>
+            <a href="#experiencia" class="inline-flex items-center justify-center rounded-full border border-slate-300 bg-white/70 px-7 py-3.5 text-sm font-semibold text-slate-700 transition hover:border-slate-400 hover:bg-white">Conoce la dinámica</a>
+          </div>
+          <p class="mt-5 text-sm text-slate-500">En línea por videoconferencia · 3 horas a la semana · Inscripción: {inscripcion} · Mensualidad: {precio}</p>
+        </div>
+
+        <div class="relative mx-auto w-full max-w-xl">
+          <div class="absolute -inset-5 rounded-[2rem] bg-teal-900/5 blur-2xl"></div>
+          <div class="relative overflow-hidden rounded-[1.75rem] border border-white/80 bg-white p-3 shadow-2xl shadow-slate-900/10">
+            <img src={imagen_evento_url} alt="Material de los Ejercicios Matemáticos de Invierno" class="aspect-square w-full rounded-[1.25rem] object-cover" />
+            <!--
+            <div class="absolute bottom-7 left-7 right-7 rounded-2xl border border-white/70 bg-white/90 p-5 shadow-lg backdrop-blur">
+              <p class="text-xs font-semibold uppercase tracking-[0.18em] text-teal-800">El reto de cada día</p>
+              <p class="mt-2 text-lg font-medium text-slate-900">Una idea breve. Un problema que vale la pena pensar.</p>
+            </div>
+             -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="experiencia" class="mx-auto max-w-7xl px-6 py-16 sm:px-10 lg:px-12 lg:py-20">
+      <div class="grid gap-12 lg:grid-cols-[.8fr_1.2fr] lg:items-start">
+        <div>
+          <p class="text-sm font-semibold uppercase tracking-[0.2em] text-teal-800"></p>
+          <h2 class="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">Dinámica del curso</h2>
+          <p class="mt-5 leading-7 text-slate-600">
+            Cada sesión es una clase de matemáticas formales, desde sus fundamentos, con demostraciones 
+            acerca de los aspectos básicos de probabilidad.
+          </p>
+        </div>
+        <div class="grid gap-4 sm:grid-cols-3">
+          <article class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+            <p class="text-sm font-semibold text-teal-800">01 · Fundamentos</p>
+            <h3 class="mt-4 text-lg font-semibold">Axiomas y definiciones</h3>
+            <p class="mt-2 text-sm leading-6 text-slate-600">Exposición formal de los axiomas y definiciones, presentamos la idea y las herramientas necesarias para empezar.</p>
+          </article>
+          <article class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+            <p class="text-sm font-semibold text-teal-800">02 · Formalismo</p>
+            <h3 class="mt-4 text-lg font-semibold">Teoremas y demostraciones</h3>
+            <p class="mt-2 text-sm leading-6 text-slate-600">Utilizaremos las herramientas de lógica matemática para demostrar las proposiciones y teoremas básicos de probabilidad.</p>
+          </article>
+          <article class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+            <p class="text-sm font-semibold text-teal-800">03 · Ejercicio</p>
+            <h3 class="mt-4 text-lg font-semibold">Utilizando los resultados demostrados</h3>
+            <p class="mt-2 text-sm leading-6 text-slate-600">Al estudiante les dejamos ejercicios matemáticos de probabilidad para que ejercite sus habilidades. También explicamos las aplicaciones básicas de los conceptos.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="border-y border-slate-200 bg-white">
+      <div class="mx-auto grid max-w-7xl gap-8 px-6 py-14 sm:px-10 md:grid-cols-3 lg:px-12">
+        <div><p class="text-sm text-slate-500">Formato</p><p class="mt-2 text-xl font-semibold">En vivo videoconferencia</p></div>
+        <div><p class="text-sm text-slate-500">Horario</p><p class="mt-2 text-xl font-semibold">09:00 a. m. o 12:00 p. m. · Hora Ciudad de México</p></div>
+        <div><p class="text-sm text-slate-500">Inversión</p><p class="mt-2 text-xl font-semibold"> {inscripcion} (inscripción) + {precio}</p></div>
+      </div>
+    </section>
+
+    <section id="inscripcion" class="mx-auto max-w-7xl px-6 py-16 sm:px-10 lg:px-12 lg:py-20">
+      <div class="mx-auto max-w-3xl text-center">
+        <p class="text-sm font-semibold uppercase tracking-[0.2em] text-teal-800">Inscripción</p>
+        <h2 class="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">Hazle espacio a las matemáticas</h2>
+      </div>
+
+      <div class="mx-auto mt-10 grid max-w-5xl gap-5 md:grid-cols-2">
+        <article class="rounded-3xl border border-slate-200 bg-white p-7 shadow-sm sm:p-8">
+          <p class="text-sm font-semibold uppercase tracking-[0.16em] text-teal-800">Opción 1</p>
+          <h3 class="mt-3 text-2xl font-semibold">Transferencia bancaria</h3>
+          <p class="mt-2 text-sm leading-6 text-slate-600">Después de pagar, envíanos tu comprobante por correo o WhatsApp, te indicaremos el día de inicio del curso</p>
+          <dl class="mt-6 space-y-4 border-t border-slate-100 pt-5 text-sm">
+            <div class="flex justify-between gap-4"><dt class="text-slate-500">Titular</dt><dd class="text-right font-medium">Samuel Toledo</dd></div>
+            <div class="flex justify-between gap-4"><dt class="text-slate-500">Banco</dt><dd class="text-right font-medium">SPIN BY OXXO</dd></div>
+            <div class="flex justify-between gap-4"><dt class="text-slate-500">CLABE</dt><dd class="text-right font-medium">72 8969 0000 4785 8104</dd></div>
+            <div class="flex justify-between gap-4"><dt class="text-slate-500">Concepto</dt><dd class="text-right font-medium">probabilidad + correo</dd></div>
+            <div class="flex justify-between gap-4"><dt class="text-slate-500">PRIMER MONTO</dt><dd class="text-right font-medium">\$1000 (inscripción) + \$3300 MXN (primera mensualidad) = \$4,300 MXN</dd></div>
+            <div class="flex justify-between gap-4"><dt class="text-slate-500">SIGUIENTES MONTOS</dt><dd class="text-right font-medium">\$3300 MXN</dd></div>
+          </dl>
+          <div class="mt-6 rounded-2xl bg-slate-50 p-5">
+            <p class="text-sm font-semibold text-slate-900">Envía aquí tu comprobante</p>
+            <div class="mt-4 space-y-4 text-sm">
+              <div>
+                <p class="text-slate-500">Correo electrónico</p>
+                <div class="mt-1 flex flex-wrap items-center gap-2">
+                  <a class="break-all font-medium text-teal-800 underline decoration-teal-300 underline-offset-4" href={`mailto:${correoInscripcion}`}>{correoInscripcion}</a>
+                  <button type="button" data-copy={correoInscripcion} class="rounded-full border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-white" aria-label="Copiar correo electrónico">Copiar correo</button>
+                </div>
+              </div>
+              <div>
+                <p class="text-slate-500">WhatsApp</p>
+                <div class="mt-1 flex flex-wrap items-center gap-2">
+                  <a class="font-medium text-teal-800 underline decoration-teal-300 underline-offset-4" href="https://wa.me/523329656607" target="_blank" rel="noreferrer">+52 33 2965 6607</a>
+                  <button type="button" data-copy={whatsappInscripcion} class="rounded-full border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-white" aria-label="Copiar número de WhatsApp">Copiar WhatsApp</button>
+                </div>
+              </div>
+            </div>
+            <p class="mt-4 text-sm leading-6 text-slate-600">Una vez recibido y confirmado tu comprobante, te enviaremos por correo los enlaces de videoconferencia para las sesiones.</p>
+          </div>
+        </article>
+
+        <article class="flex flex-col rounded-3xl bg-slate-900 p-7 text-white shadow-xl shadow-slate-900/10 sm:p-8">
+          <p class="text-sm font-semibold uppercase tracking-[0.16em] text-teal-300">Opción 2</p>
+          <h3 class="mt-3 text-2xl font-semibold">Pago en la plataforma</h3>
+          <p class="mt-2 text-sm leading-6 text-slate-300">Pagarás el precio publicado del producto la inscripción y la primer mensualidad.</p>
+          {product ? (
+            <div class="mt-6 rounded-2xl border border-white/10 bg-white/5 p-5">
+              <p class="text-xs uppercase tracking-[0.16em] text-slate-400">Producto disponible</p>
+              <p class="mt-2 text-lg font-semibold">{product.name}</p>
+              {/*productDescriptionHtml && <div class="product-description mt-2 text-sm leading-6 text-slate-300" set:html={productDescriptionHtml} /> */}
+              <p class="mt-4 text-sm font-medium text-teal-300">{(product.price_cents / 100).toLocaleString('es-MX', { style: 'currency', currency: product.currency || 'MXN' })}</p>
+            </div>
+          ) : (
+            <div class="mt-6 rounded-2xl border border-amber-300/30 bg-amber-300/10 p-5 text-sm leading-6 text-amber-100">El producto no está disponible ahora. Puedes escribirnos para completar tu inscripción.</div>
+          )}
+          <a href={productoUrl} class="mt-auto inline-flex w-full items-center justify-center rounded-full bg-teal-400 px-6 py-3 text-sm font-semibold text-slate-950 transition hover:bg-teal-300 focus:outline-none focus:ring-2 focus:ring-teal-200 focus:ring-offset-2 focus:ring-offset-slate-900">{product ? 'Pagar en la plataforma' : 'Consultar por correo'}</a>
+          <p class="mt-4 text-center text-xs text-slate-400">Al completar el pago, recibirás por correo los enlaces de video conferencia. Revisa también tu carpeta de correo no deseado.</p>
+        </article>
+      </div>
+      <p class="mt-8 text-center text-sm text-slate-500">¿Tienes alguna duda? Escríbenos a <a class="font-medium text-teal-800 underline decoration-teal-300 underline-offset-4" href={`mailto:${correoInscripcion}`}>{correoInscripcion}</a> o por <a class="font-medium text-teal-800 underline decoration-teal-300 underline-offset-4" href="https://wa.me/523329656607" target="_blank" rel="noreferrer">WhatsApp</a>.</p>
+    </section>
+
+    <footer class="border-t border-slate-200 bg-white">
+      <div class="mx-auto flex max-w-7xl flex-col gap-2 px-6 py-7 text-sm text-slate-500 sm:flex-row sm:items-center sm:justify-between sm:px-10 lg:px-12">
+        <p>Curso de Probabilidad Formal</p>
+        
+      </div>
+    </footer>
+  </main>
+</Layout>
+
+<script>
+  document.addEventListener('click', async (event) => {
+    const target = event.target;
+    if (!(target instanceof HTMLElement)) return;
+    const button = target.closest<HTMLButtonElement>('[data-copy]');
+    if (!button) return;
+
+    const value = button.dataset.copy;
+    if (!value) return;
+    const originalText = button.textContent;
+    try {
+      await navigator.clipboard.writeText(value);
+      button.textContent = 'Copiado';
+      window.setTimeout(() => { button.textContent = originalText; }, 1800);
+    } catch {
+      button.textContent = 'No se pudo copiar';
+      window.setTimeout(() => { button.textContent = originalText; }, 1800);
+    }
+  });
+</script>
+
+<style>
+  .product-description :global(p) { margin-top: 0.75rem; }
+  .product-description :global(h1),
+  .product-description :global(h2),
+  .product-description :global(h3),
+  .product-description :global(h4) { margin-top: 1rem; font-weight: 600; color: white; }
+  .product-description :global(h1) { font-size: 1.25rem; }
+  .product-description :global(h2) { font-size: 1.125rem; }
+  .product-description :global(ul),
+  .product-description :global(ol) { margin: 0.75rem 0; padding-left: 1.25rem; }
+  .product-description :global(ul) { list-style: disc; }
+  .product-description :global(ol) { list-style: decimal; }
+  .product-description :global(li + li) { margin-top: 0.35rem; }
+  .product-description :global(strong) { color: white; font-weight: 600; }
+  .product-description :global(code) { border-radius: 0.25rem; background: rgb(255 255 255 / 0.1); padding: 0.1rem 0.3rem; }
+</style>

@@ -3,6 +3,7 @@ import { env } from 'cloudflare:workers';
 import { getAllLecturas, getLecturaById } from '../../../features/lecturas/db';
 import AdminLayout from '../../../layouts/AdminLayout.astro';
 import {validateLecturaXml, lecturaXmlToHtml} from '../../../features/lecturas/lectura_xml_to_html';
+import { actualizarTemas } from '../../../features/lecturas/saveTemasXml';
 
 export const prerender = false;
 
@@ -20,7 +21,8 @@ function validId(value: string): boolean {
   return /^[1-9]\d*$/.test(value) && Number.isSafeInteger(Number(value));
 }
 
-if (Astro.request.method === "POST") {
+if (Astro.request.method === "POST") 
+{
   const form = await Astro.request.formData();
 
   xml = String(form.get("xml") ?? "");
@@ -40,7 +42,8 @@ if (Astro.request.method === "POST") {
     errors = [e instanceof Error ? e.message : String(e)];
   }
 
-  if (action === "save") {
+  if (action === "save") 
+  {
     if (errors.length) {
       message = "No se guardó: corrige los errores de validación.";
     } else if (!titulo.trim()) {
@@ -53,22 +56,39 @@ if (Astro.request.method === "POST") {
     } else {
       try {
         const result = id
-          ? await env.DB.prepare(
+
+          ? 
+          
+            await env.DB.prepare(
               'UPDATE school_lecturas SET title = ?, content_xml = ?, content_html = ?, updated_at = ?, image_url = ?, type = ?, description = ? WHERE id = ? RETURNING id'
             ).bind(titulo, xml, html, new Date().toISOString(), image_url, type, description, Number(id)).first<{ id: number }>()
-          : await env.DB.prepare(
+          
+          : 
+          
+            await env.DB.prepare(
               "INSERT INTO school_lecturas (title, id_from_xml, content_xml, content_html, image_url, type, description) VALUES (?, '', ?, ?, ?, ?, ?) RETURNING id"
-            ).bind(titulo, xml, html, image_url, type, description).first<{ id: number }>();
+            ).bind(titulo, xml, html, image_url, type, description).first<{ id: number }>()
+          
         if (!result) {
           message = id ? "No se guardó: la lectura ya no existe." : "No se pudo crear la lectura.";
         } else {
+
+          const r = await actualizarTemas(env.DB, result.id, xml);
+
+          if(! r.ok) throw Error(r.error ?? "Error inesperado al guardar los temas");
           return Astro.redirect(`${Astro.url.pathname}?id=${result.id}&guardado=1`, 303);
         }
       } catch (e: unknown) {
         message = "Error al guardar: " + (e instanceof Error ? e.message : String(e));
       }
     }
-  } else if (action !== "validate") {
+  } 
+  else if(action === "save-ids")
+  {
+    
+  } 
+  else if (action !== "validate") 
+  {
     message = "Acción no reconocida.";
   }
 } else {
@@ -107,7 +127,26 @@ const lecturas = await getAllLecturas(env.DB);
     <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 text-zinc-800">
   <form method="post" class="space-y-6">
     <input type="hidden" name="id" value={id} />
-    
+
+    <!-- MENSAJE DE ESTADO GLOBAL -->
+    {message && (
+      <div
+        role="alert"
+        class={`flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium border ${
+          message.startsWith("Guardado")
+            ? "bg-teal-50/80 border-teal-200 text-teal-900"
+            : "bg-red-50/80 border-red-200 text-red-900"
+        }`}
+      >
+        <span
+          class={`w-2 h-2 rounded-full shrink-0 ${
+            message.startsWith("Guardado") ? "bg-teal-500" : "bg-red-500"
+          }`}
+        />
+        <p>{message}</p>
+      </div>
+    )}
+
 
     <!-- BARRA SUPERIOR DE ACCIONES -->
     <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-5 border-b border-zinc-200">
@@ -240,25 +279,7 @@ const lecturas = await getAllLecturas(env.DB);
 
     </section>
 
-    <!-- MENSAJE DE ESTADO GLOBAL -->
-    {message && (
-      <div
-        role="alert"
-        class={`flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium border ${
-          message.startsWith("Guardado")
-            ? "bg-teal-50/80 border-teal-200 text-teal-900"
-            : "bg-red-50/80 border-red-200 text-red-900"
-        }`}
-      >
-        <span
-          class={`w-2 h-2 rounded-full shrink-0 ${
-            message.startsWith("Guardado") ? "bg-teal-500" : "bg-red-500"
-          }`}
-        />
-        <p>{message}</p>
-      </div>
-    )}
-
+    
     <!-- ESPACIO DE TRABAJO PRINCIPAL -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
       

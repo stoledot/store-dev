@@ -1,0 +1,41 @@
+---
+interface Props {
+  pageNumber: number;
+}
+const { pageNumber} = Astro.props;
+---
+<div 
+  class="control-next-back-pages-content mt-8 flex items-center justify-between gap-4 border-t border-slate-200 pt-6" 
+  data-page-number={pageNumber}
+>
+  {pageNumber > 1 ? (
+    <button 
+      type="button"
+      class="back-page-button inline-flex cursor-pointer items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 shadow-xs transition-all duration-200 hover:bg-slate-50 hover:text-slate-900 active:scale-95 focus:outline-none focus:ring-2 focus:ring-slate-400 focus:ring-offset-2" 
+      data-button-page-previous 
+      data-goto-page-number={pageNumber - 1}
+    >
+      <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+      </svg>
+      <span>Página anterior</span>
+    </button>
+  ) : (
+    <div />
+  )}
+
+  {pageNumber && (
+    <button 
+      type="button"
+      class="next-page-button inline-flex cursor-pointer items-center gap-2 rounded-lg bg-slate-900 px-4 py-2.5 text-sm font-medium text-white shadow-xs transition-all duration-200 hover:bg-slate-800 active:scale-95 focus:outline-none focus:ring-2 focus:ring-slate-900 focus:ring-offset-2" 
+      data-button-page-next 
+      data-goto-page-number={pageNumber + 1}
+    >
+      <span>Página siguiente</span>
+      <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+      </svg>
+    </button>
+  )}
+</div>
+

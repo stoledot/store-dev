@@ -1,0 +1,345 @@
+---
+// src/pages/lecturas/[id].astro (o componente integrado)
+import { env } from 'cloudflare:workers';
+export const prerender = false;
+import {getLecturasTemas } from '../../../features/lecturas/db';
+
+import Layout from '../../../layouts/Layout.astro';
+import { getCustomerByEmail } from '../../../features/customers_new/db';
+import { getCustomerEmail} from '../../../features/auth/customer';
+
+
+const {id} = Astro.params;
+
+const lecturaId = Number(id) ?? 0;
+
+const email = await getCustomerEmail(Astro.cookies); 
+const customerId = (await getCustomerByEmail(env.DB, email ?? ""))?.id;
+
+if (customerId === 0) return Astro.redirect('/account/lecturas', 303);
+
+const temasLecturas = await getLecturasTemas(env.DB, lecturaId);
+
+---
+
+<Layout title="Crear plan de estudio">
+
+  <a
+      href=`/lecturas/${lecturaId}`
+      class="mb-6 inline-flex items-center gap-2 text-sm font-medium text-muted transition hover:text-brand"
+    >
+      <span aria-hidden="true">←</span>
+      Regresar al estudio
+    </a>
+
+  <section 
+    id="planes-lectura-wrapper" 
+    data-customer-id={customerId} 
+    data-lectura-id={lecturaId}
+    class="flex flex-col gap-6"
+  >
+    {/* Panel desplegable para crear un plan nuevo */}
+    <details id="acordeon-crear-plan" class="group overflow-hidden rounded-2xl border border-indigo-200 bg-indigo-50/40 shadow-sm">
+
+      <summary class="flex cursor-pointer list-none items-center justify-between px-6 py-4 text-base font-bold text-indigo-950 select-none hover:bg-indigo-50/80 [&::-webkit-details-marker]:hidden">
+      <div class="flex items-center gap-2.5">
+        <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-indigo-600 text-white shadow-xs">
+          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+          </svg>
+        </span>
+        <span>Crear nuevo plan de lectura</span>
+      </div>
+      <svg class="h-5 w-5 text-indigo-600 transition-transform duration-200 group-open:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+      </svg>
+    </summary>
+
+      <form id="form-crear-plan" class="flex flex-col gap-4 border-t border-indigo-100 bg-white p-6">
+        <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+          <div class="flex flex-col gap-1.5">
+            <label for="nuevo-plan-nombre" class="text-xs font-semibold uppercase tracking-wide text-slate-600">
+              Nombre del plan *
+            </label>
+            <input 
+              id="nuevo-plan-nombre"
+              name="name"
+              type="text" 
+              required
+              placeholder="Ej. Repaso Módulo 1"
+              class="rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+            />
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label for="nuevo-plan-desc" class="text-xs font-semibold uppercase tracking-wide text-slate-600">
+              Descripción
+            </label>
+            <input 
+              id="nuevo-plan-desc"
+              name="description"
+              type="text" 
+              placeholder="Breve objetivo de este plan..."
+              class="rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+            />
+          </div>
+        </div>
+
+          {temasLecturas.length > 0 && (
+          <div class="flex flex-col gap-2">
+              <span class="text-xs font-semibold uppercase tracking-wide text-slate-600">
+              Selecciona los temas iniciales
+              </span>
+              
+              {/* Cambiamos a grid-cols-1 (y máximo md:grid-cols-2) y damos un poco más de altura máxima (max-h-64) */}
+              <ul class="grid max-h-64 grid-cols-1 gap-2 overflow-y-auto rounded-xl border border-slate-200 bg-slate-50/70 p-3 md:grid-cols-2">
+              {temasLecturas.map((tema) => (
+                  <li>
+                  {/* items-start alinea el checkbox con la primera línea cuando el texto ocupa varios renglones */}
+                  <label class="check-crear-item flex h-full cursor-pointer items-start gap-2.5 rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-700 transition-colors hover:border-indigo-300 hover:bg-slate-50">
+                      
+                      {/* shrink-0 evita que el cuadro del checkbox se aplaste si el texto es muy largo */}
+                      <input
+                      type="checkbox"
+                      name="nuevos_temas"
+                      value={tema.id + "|" + tema.html_id}
+                      class="mt-0.5 h-4 w-4 shrink-0 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500"
+                      />
+                      
+                      {/* Eliminamos 'truncate' y usamos 'leading-snug' para un interlineado cómodo */}
+                      <span
+                      class="leading-snug break-words"
+                      >
+                      {tema.full_name}
+                      </span>
+                  </label>
+                  </li>
+              ))}
+              </ul>
+          </div>
+          )}
+
+
+        <div class="flex items-center justify-end gap-3 pt-1">
+          <span id="crear-plan-feedback" class="text-xs font-medium text-slate-500"></span>
+          <button 
+            type="submit" 
+            id="btn-crear-plan"
+            class="rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-indigo-700 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60"
+          >
+            Guardar nuevo plan
+          </button>
+
+        </div>
+
+      </form>
+
+    </details>
+
+  </section>
+
+
+</Layout>
+
+<script>
+  const planesGrid = document.getElementById('planes-grid');
+
+  function renderPlanField(field: HTMLElement, value: string) {
+    field.dataset.value = value;
+    if (value) {
+      field.textContent = value;
+      return;
+    }
+
+    const hint = document.createElement('span');
+    hint.className = 'inline-flex items-center gap-1.5 text-sm font-medium italic text-slate-400';
+    hint.innerHTML = '<svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m16.862 4.487 2.651 2.651M4 20l4.5-1 11-11a1.875 1.875 0 0 0-2.65-2.65l-11 11L4 20Z" /></svg>';
+    const label = document.createElement('span');
+    label.textContent = field.dataset.planField === 'title' ? 'Editar nombre' : 'Editar descripción';
+    hint.appendChild(label);
+    field.replaceChildren(hint);
+  }
+
+  planesGrid?.addEventListener('dblclick', (event) => {
+    const field = (event.target as HTMLElement).closest<HTMLElement>('[data-plan-field]');
+    if (!field || field.querySelector('[data-inline-editor]')) return;
+
+    const isDescription = field.dataset.planField === 'description';
+    const editor = document.createElement(isDescription ? 'textarea' : 'input');
+    editor.dataset.inlineEditor = 'true';
+    editor.value = field.textContent?.trim() ?? '';
+    editor.dataset.originalValue = editor.value;
+    editor.className = 'w-full rounded-md border border-indigo-400 bg-white px-2 py-1 text-inherit outline-none focus:ring-2 focus:ring-indigo-500/20';
+    if (editor instanceof HTMLTextAreaElement) {
+      editor.rows = 3;
+      editor.classList.add('resize-y');
+    }
+
+    field.replaceChildren(editor);
+    editor.focus();
+    editor.select();
+  });
+
+  planesGrid?.addEventListener('focusout', (event) => {
+    const editor = event.target as HTMLInputElement | HTMLTextAreaElement;
+    if (!editor.matches('[data-inline-editor]')) return;
+
+    const field = editor.closest<HTMLElement>('[data-plan-field]');
+    if (!field) return;
+    const value = editor.value.trim();
+    renderPlanField(field, value);
+
+    field.closest<HTMLElement>('[data-plan-id]')?.dispatchEvent(new CustomEvent('plan:field-updated', {
+      bubbles: true,
+      detail: {
+        planId: field.dataset.planId,
+        field: field.dataset.planField,
+        value
+      }
+    }));
+  });
+
+  planesGrid?.addEventListener('keydown', (event) => {
+    const editor = event.target as HTMLInputElement | HTMLTextAreaElement;
+    if (!editor.matches('[data-inline-editor]')) return;
+    const field = editor.closest<HTMLElement>('[data-plan-field]');
+    const shouldSave = editor instanceof HTMLInputElement
+      ? event.key === 'Enter'
+      : event.key === 'Enter' && (event.ctrlKey || event.metaKey);
+
+    if (shouldSave) {
+      event.preventDefault();
+      editor.blur();
+    } else if (event.key === 'Escape') {
+      event.preventDefault();
+      editor.value = editor.dataset.originalValue ?? editor.value;
+      editor.blur();
+    }
+  });
+</script>
+
+
+
+
+<script>
+  document.querySelectorAll<HTMLInputElement>('[data-topic-search]').forEach((input) => {
+    input.addEventListener('input', () => {
+      const query = input.value.trim().toLocaleLowerCase();
+      const list = input.closest('div')?.querySelector('ul');
+      list?.querySelectorAll<HTMLLIElement>(':scope > li[data-topic-name]').forEach((item) => {
+        item.hidden = !item.dataset.topicName?.toLocaleLowerCase().includes(query);
+      });
+    });
+  });
+</script>
+
+<script>
+  import { idText } from "typescript";
+  import { navigate } from 'astro:transitions/client';
+
+  const wrapper = document.getElementById('planes-lectura-wrapper');
+  const customerId = wrapper?.dataset.customerId;
+  const lecturaId = wrapper?.dataset.lecturaId;
+
+  document.getElementById('planes-grid')?.addEventListener('plan:field-updated', (event) => {
+    const detail = (event as CustomEvent<{ planId: string; field: string; value: string }>).detail;
+    const button = document.querySelector<HTMLButtonElement>(`#plan-${detail.planId} .btn-actualizar`);
+    if (!button) return;
+
+    if (detail.field === 'title') button.dataset.title = detail.value;
+    if (detail.field === 'description') button.dataset.description = detail.value;
+  });
+
+  // Función auxiliar para alternar clases Tailwind en checkboxes
+  function bindCheckboxStyles(selector: string) {
+    document.querySelectorAll<HTMLInputElement>(selector).forEach(input => {
+      input.addEventListener('change', (e) => {
+        const target = e.target as HTMLInputElement;
+        const label = target.closest('label');
+        if (!label) return;
+
+        if (target.checked) {
+          label.classList.remove('border-slate-200', 'bg-white', 'text-slate-700', 'hover:bg-slate-50');
+          label.classList.add('border-indigo-200', 'bg-indigo-50/70', 'font-medium', 'text-indigo-950');
+        } else {
+          label.classList.remove('border-indigo-200', 'bg-indigo-50/70', 'font-medium', 'text-indigo-950');
+          label.classList.add('border-slate-200', 'bg-white', 'text-slate-700', 'hover:bg-slate-50');
+        }
+      });
+    });
+  }
+
+  bindCheckboxStyles('input[name="temas"]');
+  bindCheckboxStyles('input[name="nuevos_temas"]');
+
+  // 1. Machote POST para CREAR un plan nuevo
+  const formCrear = document.getElementById('form-crear-plan') as HTMLFormElement | null;
+  const btnCrear = document.getElementById('btn-crear-plan') as HTMLButtonElement | null;
+  const feedbackCrear = document.getElementById('crear-plan-feedback');
+
+  formCrear?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!btnCrear) return;
+
+    const formData = new FormData(formCrear);
+
+
+
+    const name = String(formData.get('name') ?? '').trim();
+    const description = String(formData.get('description') ?? '').trim();
+    const temasSeleccionados = Array.from(
+        formCrear.querySelectorAll<HTMLInputElement>('input[name="nuevos_temas"]:checked')
+      ).map(cb => 
+      {
+        const vals = cb.value.split("|"); 
+        const id = Number(vals[0]);
+        const idhtml = String(vals[1]);
+        return {
+          planes_estudio_customer_lectura_id: 0, 
+          id_html_tema_lectura:idhtml,
+          is_completed : false,
+          lecturas_temas_id: id
+        }
+      });
+
+    if (!name) return;
+
+    const textoOriginal = btnCrear.textContent;
+    btnCrear.disabled = true;
+    btnCrear.textContent = 'Creando...';
+    if (feedbackCrear) feedbackCrear.textContent = '';
+
+    try {
+      // --- AQUÍ VA TU ENDPOINT REAL PARA CREAR ---
+      const response = await fetch('/api/lecturas/planes/crear', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          plan : {
+            customer_id: Number(customerId),
+            school_lectura_id: Number(lecturaId),
+            name,
+            description,
+          },
+          temas: temasSeleccionados
+        })
+      });
+
+      if (!response.ok) throw new Error('Error al crear el plan');
+
+      // Recargar la página o actualizar la lista de planes después de crear uno nuevo
+      navigate(`/lecturas/${lecturaId}`);
+
+    } catch (error) {
+      console.error(error);
+      if (feedbackCrear) {
+        feedbackCrear.textContent = 'No se pudo crear el plan.';
+        console.log(error);
+        feedbackCrear.className = 'text-xs font-medium text-rose-600';
+      }
+      btnCrear.textContent = textoOriginal;
+      btnCrear.disabled = false;
+    }
+  });
+
+  </script>
